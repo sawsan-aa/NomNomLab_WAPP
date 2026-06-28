@@ -71,6 +71,65 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <!-- shared helper classes -->
+    <Compile Include="Code\Db.cs" />
+    <Compile Include="Code\PasswordHelper.cs" />
+    <Compile Include="Code\Current.cs" />
+    <Compile Include="Code\Gamification.cs" />
+    <!-- application + home page -->
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <!-- master page code-behind -->
+    <Compile Include="MasterPages\Public.master.cs">
+      <DependentUpon>Public.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\Kid.master.cs">
+      <DependentUpon>Kid.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\Parent.master.cs">
+      <DependentUpon>Parent.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\Chef.master.cs">
+      <DependentUpon>Chef.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\Admin.master.cs">
+      <DependentUpon>Admin.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="MasterPages\Print.master.cs">
+      <DependentUpon>Print.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Global.asax" />
+    <Content Include="Default.aspx" />
+    <Content Include="Error.aspx" />
+    <Content Include="Content\site.css" />
+    <Content Include="Setup-Database.bat" />
+    <Content Include="App_Data\Database.sql" />
+    <Content Include="MasterPages\Public.master" />
+    <Content Include="MasterPages\Kid.master" />
+    <Content Include="MasterPages\Parent.master" />
+    <Content Include="MasterPages\Chef.master" />
+    <Content Include="MasterPages\Admin.master" />
+    <Content Include="MasterPages\Print.master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Uploads\" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

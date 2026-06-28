@@ -1,0 +1,36 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Kid.master.cs" Inherits="NomNomLab_WAPP.MasterPages.Kid" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nom Nom Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href='<%= ResolveUrl("~/Content/site.css") %>' rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="kid-header">
+            <span class="mascot">🦊</span>
+            <span>Hi <%= System.Web.HttpUtility.HtmlEncode(KidName) %>!</span>
+            <span class="stat">⭐ <%= Points %></span>
+            <span class="stat">🔥 <%= Streak %></span>
+            <span class="right"><a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a></span>
+        </div>
+
+        <div class="kid-body">
+            <div class="page">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+            </div>
+        </div>
+
+        <div class="tabbar">
+            <a href='<%= ResolveUrl("~/Kid/Path.aspx") %>'><span class="ico">🗺️</span>Path</a>
+            <a href='<%= ResolveUrl("~/Kid/Gallery.aspx") %>'><span class="ico">🖼️</span>Gallery</a>
+            <a href='<%= ResolveUrl("~/Kid/RecipeBook.aspx") %>'><span class="ico">📖</span>Recipes</a>
+            <a href='<%= ResolveUrl("~/Kid/Profile.aspx") %>'><span class="ico">😀</span>Profile</a>
+        </div>
+    </form>
+</body>
+</html>

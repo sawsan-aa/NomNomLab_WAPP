@@ -1,0 +1,28 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Print.master.cs" Inherits="NomNomLab_WAPP.MasterPages.Print" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nom Nom Lab</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href='<%= ResolveUrl("~/Content/site.css") %>' rel="stylesheet" />
+    <style>
+        /* this master has no menus so a printout is clean */
+        body { background: #fff; }
+        .print-page { max-width: 800px; margin: 0 auto; padding: 30px; }
+        .no-print { }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="print-page">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+</body>
+</html>

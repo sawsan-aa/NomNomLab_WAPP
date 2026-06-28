@@ -1,0 +1,31 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Chef.master.cs" Inherits="NomNomLab_WAPP.MasterPages.Chef" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nom Nom Lab - Chef Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href='<%= ResolveUrl("~/Content/site.css") %>' rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="topbar chef">
+            <span class="brand">👨‍🍳 Chef Studio</span>
+            <a href='<%= ResolveUrl("~/Chef/Dashboard.aspx") %>'>Dashboard</a>
+            <a href='<%= ResolveUrl("~/Chef/Review.aspx") %>'>Review Dishes</a>
+            <a href='<%= ResolveUrl("~/Chef/Inbox.aspx") %>'>Inbox</a>
+            <a href='<%= ResolveUrl("~/Chef/Author.aspx") %>'>Author</a>
+            <span class="right">
+                <%= System.Web.HttpUtility.HtmlEncode(Current.Name) %> |
+                <a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a>
+            </span>
+        </div>
+
+        <div class="page">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+</body>
+</html>

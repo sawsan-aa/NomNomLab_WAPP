@@ -1,0 +1,31 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Parent.master.cs" Inherits="NomNomLab_WAPP.MasterPages.Parent" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nom Nom Lab - Parent Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href='<%= ResolveUrl("~/Content/site.css") %>' rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="topbar parent">
+            <span class="brand">👪 Parent Hub</span>
+            <a href='<%= ResolveUrl("~/Parent/Dashboard.aspx") %>'>Dashboard</a>
+            <a href='<%= ResolveUrl("~/Parent/Verify.aspx") %>'>Verify<% if (PendingCount > 0) { %><span class="badge-count"><%= PendingCount %></span><% } %></a>
+            <a href='<%= ResolveUrl("~/Parent/MessageChef.aspx") %>'>Message Chef</a>
+            <a href='<%= ResolveUrl("~/Parent/Gallery.aspx") %>'>Gallery</a>
+            <span class="right">
+                <%= System.Web.HttpUtility.HtmlEncode(Current.Name) %> |
+                <a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a>
+            </span>
+        </div>
+
+        <div class="page">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+</body>
+</html>
