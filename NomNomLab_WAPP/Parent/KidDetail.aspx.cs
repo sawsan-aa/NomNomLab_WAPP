@@ -1,0 +1,83 @@
+using System;
+using System.Data;
+using System.Text;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+namespace NomNomLab_WAPP.Parent
+{
+    public partial class KidDetail : Page
+    {
+        protected Literal litName;
+        protected Literal litPoints;
+        protected Literal litStreak;
+        protected Literal litBadges;
+        protected Literal litDishes;
+
+        protected void Page_Load(object sender, EventArgs e)
+        {
+            int parentId = Current.UserId;
+
+            int kidId;
+            if (!int.TryParse(Request.QueryString["id"], out kidId))
+            {
+                Response.Redirect("~/Parent/Dashboard.aspx");
+                return;
+            }
+
+            // ownership check - this kid must really belong to this parent
+            DataTable kid = Db.GetTable(
+                "SELECT Name, Points, StreakDays FROM Users WHERE UserId=@k AND LinkedParentId=@p AND Role='kid'",
+                Db.P("@k", kidId), Db.P("@p", parentId));
+            if (kid.Rows.Count == 0)
+            {
+                Response.Redirect("~/Parent/Dashboard.aspx");
+                return;
+            }
+
+            litName.Text = HttpUtility.HtmlEncode(kid.Rows[0]["Name"].ToString());
+            litPoints.Text = kid.Rows[0]["Points"].ToString();
+            litStreak.Text = kid.Rows[0]["StreakDays"].ToString();
+
+            // badges
+            DataTable badges = Db.GetTable(
+                "SELECT b.Title, b.IconName FROM UserBadges ub JOIN Badges b ON ub.BadgeId=b.BadgeId WHERE ub.UserId=@k",
+                Db.P("@k", kidId));
+            if (badges.Rows.Count == 0)
+            {
+                litBadges.Text = "<p class='muted'>No badges yet.</p>";
+            }
+            else
+            {
+                StringBuilder bs = new StringBuilder();
+                foreach (DataRow b in badges.Rows)
+                {
+                    bs.Append("<div class='badge-item'><div class='ico'>" + b["IconName"] + "</div><div>" +
+                        HttpUtility.HtmlEncode(b["Title"].ToString()) + "</div></div>");
+                }
+                litBadges.Text = bs.ToString();
+            }
+
+            // dishes
+            DataTable dishes = Db.GetTable(
+                "SELECT s.Title, d.Status, d.ParentRating FROM DishSubmissions d JOIN Sessions s ON d.SessionId=s.SessionId " +
+                "WHERE d.KidId=@k ORDER BY d.SubmittedAt DESC", Db.P("@k", kidId));
+            if (dishes.Rows.Count == 0)
+            {
+                litDishes.Text = "<p class='muted'>No dishes submitted yet.</p>";
+            }
+            else
+            {
+                StringBuilder ds = new StringBuilder();
+                foreach (DataRow d in dishes.Rows)
+                {
+                    ds.Append("<div class='session-row'><span style='flex:1'>" +
+                        HttpUtility.HtmlEncode(d["Title"].ToString()) + "</span><span>" +
+                        (d["Status"].ToString() == "verified" ? "✅ verified" : "⏳ pending") + "</span></div>");
+                }
+                litDishes.Text = ds.ToString();
+            }
+        }
+    }
+}
