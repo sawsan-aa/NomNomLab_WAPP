@@ -131,6 +131,36 @@
   <ItemGroup>
     <Folder Include="Uploads\" />
   </ItemGroup>
+  <!-- ===== Sirui: Parent area ===== -->
+  <ItemGroup>
+    <Compile Include="Parent\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Parent\KidDetail.aspx.cs">
+      <DependentUpon>KidDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Parent\Verify.aspx.cs">
+      <DependentUpon>Verify.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Parent\MessageChef.aspx.cs">
+      <DependentUpon>MessageChef.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Parent\Gallery.aspx.cs">
+      <DependentUpon>Gallery.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Parent\Dashboard.aspx" />
+    <Content Include="Parent\KidDetail.aspx" />
+    <Content Include="Parent\Verify.aspx" />
+    <Content Include="Parent\MessageChef.aspx" />
+    <Content Include="Parent\Gallery.aspx" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
