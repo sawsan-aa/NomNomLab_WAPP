@@ -8,7 +8,18 @@
 USE [master];
 GO
 
--- start fresh every time we run the setup
+-- start fresh every time we run the setup.
+-- if the .mdf is sitting on disk but not attached, attach it first so we can
+-- drop it cleanly (DROP DATABASE deletes the files for us).
+IF DB_ID('NomNomLab') IS NULL
+BEGIN
+    BEGIN TRY
+        CREATE DATABASE [NomNomLab] ON (FILENAME = '$(DbPath)\NomNomLab.mdf') FOR ATTACH;
+    END TRY
+    BEGIN CATCH
+    END CATCH
+END
+
 IF DB_ID('NomNomLab') IS NOT NULL
 BEGIN
     ALTER DATABASE [NomNomLab] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;

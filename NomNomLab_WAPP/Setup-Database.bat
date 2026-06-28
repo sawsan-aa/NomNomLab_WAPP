@@ -6,8 +6,14 @@ REM  Just double click this file once before running the website.
 REM ===========================================================
 
 echo Setting up the Nom Nom Lab database...
+echo (If the website is running, please stop it first.)
 
 set "DbPath=%~dp0App_Data"
+
+REM remove old database files so we can make a fresh one
+if exist "%DbPath%\NomNomLab.mdf" del "%DbPath%\NomNomLab.mdf"
+if exist "%DbPath%\NomNomLab_log.ldf" del "%DbPath%\NomNomLab_log.ldf"
+
 sqlcmd -S "(LocalDB)\MSSQLLocalDB" -i "%~dp0App_Data\Database.sql"
 
 echo.
