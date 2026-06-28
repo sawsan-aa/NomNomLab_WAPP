@@ -1,4 +1,6 @@
 using System;
+using System.Data;
+using System.Web.Security;
 using System.Web.UI;
 
 namespace NomNomLab_WAPP
@@ -13,6 +15,24 @@ namespace NomNomLab_WAPP
             {
                 Response.Redirect("~/Account/Login.aspx");
                 return;
+            }
+
+            // The login cookie can live longer than the session (e.g. "remember me").
+            // If the session was lost, rebuild it from the cookie so we don't bounce
+            // back and forth with the login page.
+            if (Current.UserId == 0)
+            {
+                DataTable u = Db.GetTable("SELECT UserId, Name, Role FROM Users WHERE Email=@e",
+                    Db.P("@e", User.Identity.Name));
+                if (u.Rows.Count == 0)
+                {
+                    FormsAuthentication.SignOut();
+                    Response.Redirect("~/Account/Login.aspx");
+                    return;
+                }
+                Session["UserId"] = Convert.ToInt32(u.Rows[0]["UserId"]);
+                Session["Role"] = u.Rows[0]["Role"].ToString();
+                Session["Name"] = u.Rows[0]["Name"].ToString();
             }
 
             string role = Current.Role;
