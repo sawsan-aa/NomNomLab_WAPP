@@ -97,6 +97,9 @@ namespace NomNomLab_WAPP.Kid
                 pnlCooking.Visible = true;
                 pnlPhoto.Visible = Convert.ToBoolean(row["AllowsDishPhoto"]);
 
+                // the form lives in the master page; make sure it can carry a file upload
+                Page.Form.Enctype = "multipart/form-data";
+
                 DataTable r = Db.GetTable(
                     "SELECT RecipeId, Title, Servings FROM Recipes WHERE SessionId=@s", Db.P("@s", sid));
                 if (r.Rows.Count > 0)
