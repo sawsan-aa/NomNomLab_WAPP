@@ -131,6 +131,31 @@
   <ItemGroup>
     <Folder Include="Uploads\" />
   </ItemGroup>
+  <!-- ===== Candy: Chef area ===== -->
+  <ItemGroup>
+    <Compile Include="Chef\Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Chef\Review.aspx.cs">
+      <DependentUpon>Review.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Chef\Inbox.aspx.cs">
+      <DependentUpon>Inbox.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Chef\Author.aspx.cs">
+      <DependentUpon>Author.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Chef\Dashboard.aspx" />
+    <Content Include="Chef\Review.aspx" />
+    <Content Include="Chef\Inbox.aspx" />
+    <Content Include="Chef\Author.aspx" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
     <None Include="Web.Debug.config">
