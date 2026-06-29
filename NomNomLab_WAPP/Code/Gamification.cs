@@ -3,7 +3,7 @@ using System.Data;
 
 namespace NomNomLab_WAPP
 {
-    // All the "game" rules live here (points, streaks, badges, unlocking labs)
+    // All the "game" rules are here (points, streaks, badges, unlocking labs)
     // so the pages don't have to repeat them. Keeping them in one place means
     // a kid gets the same rewards no matter which page finishes a session.
     public static class Gamification

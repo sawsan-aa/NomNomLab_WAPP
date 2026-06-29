@@ -17,7 +17,7 @@
         </span>
     </div>
 
-    <audio id="flipSound" src='<%= ResolveUrl("~/soundEffects/pageFlip.mp3") %>' preload="auto"></audio>
+    <audio id="flipSound" src='<%= ResolveUrl("~/soundEffects/pageFlip_v2.mp3") %>' preload="auto"></audio>
 
     <script type="text/javascript">
         var bookPages = document.querySelectorAll('.book-page');

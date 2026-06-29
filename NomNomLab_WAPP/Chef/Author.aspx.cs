@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Text;
 using System.Web;
@@ -14,20 +15,18 @@ namespace NomNomLab_WAPP.Chef
         protected TextBox txtSummary;
         protected TextBox txtRecipe;
         protected TextBox txtServings;
+        protected DropDownList ddlIcon;
         protected CheckBox chkPhoto;
         protected CheckBox chkVerify;
-        protected CustomValidator cvIngredients;
-        protected CustomValidator cvSteps;
-        protected TextBox txtIng1, txtIng2, txtIng3, txtIng4;
-        protected TextBox txtAmt1, txtAmt2, txtAmt3, txtAmt4;
-        protected TextBox txtUnit1, txtUnit2, txtUnit3, txtUnit4;
-        protected TextBox txtStep1, txtStep2, txtStep3, txtStep4;
         protected Button btnCreate;
         protected Label lblDone;
+        protected Label lblError;
         protected Literal litExisting;
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            Page.Form.Enctype = "multipart/form-data";   // for the step videos
+
             if (!IsPostBack)
             {
                 ddlLab.DataSource = Db.GetTable("SELECT LabId, Title FROM Labs ORDER BY OrderNo");
@@ -39,89 +38,112 @@ namespace NomNomLab_WAPP.Chef
             }
         }
 
-        // ----- the two custom checks -----
-        protected void cvIngredients_ServerValidate(object source, ServerValidateEventArgs args)
-        {
-            args.IsValid = txtIng1.Text.Trim() != "" || txtIng2.Text.Trim() != "" ||
-                           txtIng3.Text.Trim() != "" || txtIng4.Text.Trim() != "";
-        }
-
-        protected void cvSteps_ServerValidate(object source, ServerValidateEventArgs args)
-        {
-            args.IsValid = txtStep1.Text.Trim() != "" || txtStep2.Text.Trim() != "" ||
-                           txtStep3.Text.Trim() != "" || txtStep4.Text.Trim() != "";
-        }
-
         protected void btnCreate_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 
-            int labId = Convert.ToInt32(ddlLab.SelectedValue);
+            // the ingredient + step rows are plain html inputs, so we read them as arrays
+            string[] ingName = Request.Form.GetValues("ingName");
+            string[] ingAmount = Request.Form.GetValues("ingAmount");
+            string[] ingUnit = Request.Form.GetValues("ingUnit");
+            string[] stepText = Request.Form.GetValues("stepText");
 
-            // put the new session at the end of the lab
+            if (!HasAny(ingName))
+            {
+                lblError.Text = "Please add at least one ingredient.";
+                BindExisting();
+                return;
+            }
+            if (!HasAny(stepText))
+            {
+                lblError.Text = "Please add at least one step.";
+                BindExisting();
+                return;
+            }
+
+            int labId = Convert.ToInt32(ddlLab.SelectedValue);
             int nextOrder = Convert.ToInt32(Db.GetValue(
                 "SELECT ISNULL(MAX(OrderNo),0)+1 FROM Sessions WHERE LabId=@l", Db.P("@l", labId)));
 
-            // insert the session and get its new id back
             int sessionId = Convert.ToInt32(Db.GetValue(
                 "INSERT INTO Sessions (LabId, OrderNo, Title, Summary, Type, RequiresParentVerification, AllowsDishPhoto, AuthorChefId, IconName) " +
-                "VALUES (@l,@o,@t,@s,'activeCooking',@rv,@ap,@chef,'shallow-pan-of-food'); SELECT CAST(SCOPE_IDENTITY() AS INT);",
+                "VALUES (@l,@o,@t,@s,'activeCooking',@rv,@ap,@chef,@ic); SELECT CAST(SCOPE_IDENTITY() AS INT);",
                 Db.P("@l", labId),
                 Db.P("@o", nextOrder),
                 Db.P("@t", txtTitle.Text.Trim()),
                 Db.P("@s", txtSummary.Text.Trim()),
                 Db.P("@rv", chkVerify.Checked),
                 Db.P("@ap", chkPhoto.Checked),
-                Db.P("@chef", Current.UserId)));
+                Db.P("@chef", Current.UserId),
+                Db.P("@ic", ddlIcon.SelectedValue)));
 
-            // the recipe for this session
             int recipeId = Convert.ToInt32(Db.GetValue(
                 "INSERT INTO Recipes (SessionId, Title, Servings) VALUES (@s,@t,@v); SELECT CAST(SCOPE_IDENTITY() AS INT);",
                 Db.P("@s", sessionId),
                 Db.P("@t", txtRecipe.Text.Trim()),
                 Db.P("@v", Convert.ToInt32(txtServings.Text))));
 
-            // ingredients (only the rows that were filled)
-            AddIngredient(recipeId, txtIng1, txtAmt1, txtUnit1);
-            AddIngredient(recipeId, txtIng2, txtAmt2, txtUnit2);
-            AddIngredient(recipeId, txtIng3, txtAmt3, txtUnit3);
-            AddIngredient(recipeId, txtIng4, txtAmt4, txtUnit4);
+            // ingredients (skip blank rows)
+            for (int i = 0; i < ingName.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(ingName[i])) continue;
+                Db.Run("INSERT INTO RecipeIngredients (RecipeId, Name, Amount, Unit) VALUES (@r,@n,@a,@u)",
+                    Db.P("@r", recipeId),
+                    Db.P("@n", ingName[i].Trim()),
+                    Db.P("@a", Pick(ingAmount, i)),
+                    Db.P("@u", Pick(ingUnit, i)));
+            }
 
-            // steps
-            int stepOrder = 1;
-            stepOrder = AddStep(sessionId, txtStep1, stepOrder);
-            stepOrder = AddStep(sessionId, txtStep2, stepOrder);
-            stepOrder = AddStep(sessionId, txtStep3, stepOrder);
-            stepOrder = AddStep(sessionId, txtStep4, stepOrder);
+            // step videos arrive in the same order as the step text rows
+            List<HttpPostedFile> vids = new List<HttpPostedFile>();
+            for (int i = 0; i < Request.Files.Count; i++)
+            {
+                if (Request.Files.GetKey(i) == "stepVid") vids.Add(Request.Files[i]);
+            }
+
+            int order = 1;
+            for (int i = 0; i < stepText.Length; i++)
+            {
+                if (string.IsNullOrWhiteSpace(stepText[i])) continue;
+
+                string vidUrl = "";
+                if (i < vids.Count && vids[i] != null && vids[i].ContentLength > 0)
+                {
+                    HttpPostedFile f = vids[i];
+                    string ext = System.IO.Path.GetExtension(f.FileName).ToLower();
+                    if (ext == ".mp4" || ext == ".webm" || ext == ".mov" || ext == ".ogg")
+                    {
+                        string fn = "stepvid_" + sessionId + "_" + order + "_" + DateTime.Now.Ticks + ext;
+                        f.SaveAs(Server.MapPath("~/Uploads/" + fn));
+                        vidUrl = "~/Uploads/" + fn;
+                    }
+                }
+
+                Db.Run("INSERT INTO StepVideos (SessionId, OrderNo, StepText, VideoUrl, IllustrationRef) VALUES (@s,@o,@t,@v,@ic)",
+                    Db.P("@s", sessionId),
+                    Db.P("@o", order),
+                    Db.P("@t", stepText[i].Trim()),
+                    Db.P("@v", vidUrl),
+                    Db.P("@ic", ddlIcon.SelectedValue));
+                order++;
+            }
 
             lblDone.Visible = true;
-            ClearForm();
             BindExisting();
         }
 
-        private void AddIngredient(int recipeId, TextBox name, TextBox amount, TextBox unit)
+        private static bool HasAny(string[] arr)
         {
-            if (name.Text.Trim() == "") return;
-            Db.Run("INSERT INTO RecipeIngredients (RecipeId, Name, Amount, Unit) VALUES (@r,@n,@a,@u)",
-                Db.P("@r", recipeId), Db.P("@n", name.Text.Trim()),
-                Db.P("@a", amount.Text.Trim()), Db.P("@u", unit.Text.Trim()));
+            if (arr == null) return false;
+            foreach (string s in arr) if (!string.IsNullOrWhiteSpace(s)) return true;
+            return false;
         }
 
-        private int AddStep(int sessionId, TextBox step, int order)
+        // safely read the i-th value from an array that might be shorter/null
+        private static string Pick(string[] arr, int i)
         {
-            if (step.Text.Trim() == "") return order;
-            Db.Run("INSERT INTO StepVideos (SessionId, OrderNo, StepText, IllustrationRef) VALUES (@s,@o,@t,'shallow-pan-of-food')",
-                Db.P("@s", sessionId), Db.P("@o", order), Db.P("@t", step.Text.Trim()));
-            return order + 1;
-        }
-
-        private void ClearForm()
-        {
-            txtTitle.Text = ""; txtSummary.Text = ""; txtRecipe.Text = ""; txtServings.Text = "1";
-            txtIng1.Text = txtIng2.Text = txtIng3.Text = txtIng4.Text = "";
-            txtAmt1.Text = txtAmt2.Text = txtAmt3.Text = txtAmt4.Text = "";
-            txtUnit1.Text = txtUnit2.Text = txtUnit3.Text = txtUnit4.Text = "";
-            txtStep1.Text = txtStep2.Text = txtStep3.Text = txtStep4.Text = "";
+            if (arr == null || i >= arr.Length || arr[i] == null) return "";
+            return arr[i].Trim();
         }
 
         private void BindExisting()

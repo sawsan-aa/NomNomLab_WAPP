@@ -58,6 +58,8 @@
             <a href='<%= ResolveUrl("~/Kid/RecipeBook.aspx") %>'><span class="ico"><%= NomNomLab_WAPP.Ico.FilePx("open-book", 24) %></span>Recipes</a>
             <a href='<%= ResolveUrl("~/Kid/Profile.aspx") %>'><span class="ico"><%= NomNomLab_WAPP.Ico.FilePx("child", 24) %></span>Me</a>
         </div>
+        <audio id="btnSound" src='<%= ResolveUrl("~/soundEffects/button_v2.mp3") %>' preload="auto"></audio>
+        <script src='<%= ResolveUrl("~/Scripts/sounds.js") %>'></script>
     </form>
 </body>
 </html>

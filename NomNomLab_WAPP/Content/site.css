@@ -854,3 +854,38 @@ hr.dashed {
     border-top: 2px dashed #e4d5c6;
     margin: 14px 0;
 }
+
+/* dashboard stat cards + chef author rows */
+.stat-card {
+    width: 150px;
+    text-align: center;
+}
+
+.row-ing, .row-step {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.row-ing input, .row-step input[type=text] {
+    padding: 8px;
+    border: 2px solid #e4d5c6;
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+.row-ing input { flex: 1; min-width: 120px; }
+.row-step input[type=text] { flex: 1; min-width: 200px; }
+
+.rec-note { color: green; font-size: 13px; }
+
+/* uploaded step video fills the step card */
+.step-video {
+    width: 100%;
+    height: 210px;
+    border-radius: 16px 16px 0 0;
+    background: #000;
+    object-fit: cover;
+}

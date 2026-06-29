@@ -1,11 +1,16 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Admin.master" AutoEventWireup="true" CodeBehind="Dashboard.aspx.cs" Inherits="NomNomLab_WAPP.Admin.Dashboard" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
-    <h2>Admin Dashboard</h2>
+
+    <h2><%= NomNomLab_WAPP.Ico.File("bar-chart") %> Admin Dashboard</h2>
+
+    <h3 class="sect"><%= NomNomLab_WAPP.Ico.File("open-book") %> Overview</h3>
     <div class="gallery-grid">
-        <div class="card"><h3><asp:Literal ID="litUsers" runat="server" /></h3><p class="muted">Users</p></div>
-        <div class="card"><h3><asp:Literal ID="litKids" runat="server" /></h3><p class="muted">Kids</p></div>
-        <div class="card"><h3><asp:Literal ID="litSessions" runat="server" /></h3><p class="muted">Sessions</p></div>
-        <div class="card"><h3><asp:Literal ID="litSubs" runat="server" /></h3><p class="muted">Dish submissions</p></div>
-        <div class="card"><h3><asp:Literal ID="litPending" runat="server" /></h3><p class="muted">Pending dishes</p></div>
+        <asp:Literal ID="litOverview" runat="server" />
     </div>
+
+    <h3 class="sect"><%= NomNomLab_WAPP.Ico.File("child") %> Children &amp; Parents</h3>
+    <div class="gallery-grid">
+        <asp:Literal ID="litFamily" runat="server" />
+    </div>
+
 </asp:Content>

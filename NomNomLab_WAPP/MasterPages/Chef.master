@@ -26,6 +26,8 @@
         <div class="page">
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </div>
+        <audio id="btnSound" src='<%= ResolveUrl("~/soundEffects/button_v2.mp3") %>' preload="auto"></audio>
+        <script src='<%= ResolveUrl("~/Scripts/sounds.js") %>'></script>
     </form>
 </body>
 </html>

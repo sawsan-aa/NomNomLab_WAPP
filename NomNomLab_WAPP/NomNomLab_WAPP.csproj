@@ -121,7 +121,9 @@
     <Content Include="Default.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="Content\site.css" />
-    <Content Include="soundEffects\pageFlip.mp3" />
+    <Content Include="soundEffects\pageFlip_v2.mp3" />
+    <Content Include="soundEffects\button_v1.mp3" />
+    <Content Include="soundEffects\button_v2.mp3" />
     <Content Include="Setup-Database.bat" />
     <Content Include="App_Data\Database.sql" />
     <Content Include="MasterPages\Public.master" />
@@ -215,6 +217,7 @@
     <Content Include="Account\Logout.aspx" />
     <Content Include="Controls\MiniGame.ascx" />
     <Content Include="Scripts\minigames.js" />
+    <Content Include="Scripts\sounds.js" />
     <Content Include="Kid\Path.aspx" />
     <Content Include="Kid\Lab.aspx" />
     <Content Include="Kid\Session.aspx" />

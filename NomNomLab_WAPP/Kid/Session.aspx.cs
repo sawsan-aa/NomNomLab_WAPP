@@ -148,7 +148,7 @@ namespace NomNomLab_WAPP.Kid
 
                 // steps (shown both as the watch-and-cook cards and the recipe steps)
                 DataTable steps = Db.GetTable(
-                    "SELECT StepText, IllustrationRef FROM StepVideos WHERE SessionId=@s ORDER BY OrderNo",
+                    "SELECT StepText, IllustrationRef, VideoUrl FROM StepVideos WHERE SessionId=@s ORDER BY OrderNo",
                     Db.P("@s", sid));
                 StepCount = steps.Rows.Count;
                 TimeText = "~" + (5 + StepCount * 2) + " min";
@@ -172,6 +172,18 @@ namespace NomNomLab_WAPP.Kid
         private void BindChat()
         {
             litChat.Text = Chat.Render(Current.UserId, Current.Name, ParentName);
+        }
+
+        // a step shows its real video if the chef uploaded one, else a play picture
+        protected string StepMedia(object videoUrl, object illus)
+        {
+            string vid = videoUrl == null ? "" : videoUrl.ToString();
+            if (!string.IsNullOrEmpty(vid))
+            {
+                return "<video class='step-video' controls src='" + ResolveUrl(vid) + "'></video>";
+            }
+            string icon = illus == null ? "shallow-pan-of-food" : illus.ToString();
+            return "<span class='play-stack'>" + Ico.FilePx(icon, 64) + "<span class='play-btn'></span></span>";
         }
 
         // a quick-message chip: send it and add the matching parent auto-reply

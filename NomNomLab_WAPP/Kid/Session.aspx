@@ -43,10 +43,7 @@
                 <div class="step-card">
                     <div class="step-vid">
                         <span class="step-badge">Step <%# Container.ItemIndex + 1 %>/<%# StepCount %></span>
-                        <span class="play-stack">
-                            <%# NomNomLab_WAPP.Ico.FilePx(Eval("IllustrationRef").ToString(), 64) %>
-                            <span class="play-btn"></span>
-                        </span>
+                        <%# StepMedia(Eval("VideoUrl"), Eval("IllustrationRef")) %>
                     </div>
                     <div class="step-strip">
                         <button type="button" class="spk" onclick="speakStep(this)"><%# NomNomLab_WAPP.Ico.FilePx("speaker-on-volume", 18) %></button>
