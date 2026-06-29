@@ -643,9 +643,14 @@ table.grid th {
     border-radius: 12px;
 }
 
-/* the chat label renders a <span> wrapper; let its message bubbles act as
-   direct children of the flex thread so left/right alignment still works */
-.chat-thread > span {
+/* These Labels render a <span> wrapper around HTML built in the code-behind.
+   When that span sits inside a flex/grid row it becomes the only item and the
+   boxes inside it stack vertically. display:contents removes the span from the
+   layout so the cards/badges/bubbles flow as direct children again. */
+.chat-thread > span,
+.gallery-grid > span,
+.badge-grid > span,
+.avatar-grid > span {
     display: contents;
 }
 
