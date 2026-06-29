@@ -235,13 +235,13 @@ SET IDENTITY_INSERT Users OFF;
 SET IDENTITY_INSERT Badges ON;
 INSERT INTO Badges (BadgeId, Title, Description, IconName, UnlockCondition) VALUES
  (1,'Safety Star','Finished the Kitchen Safety lessons','star','LAB_1'),
- (2,'Quiz Whiz','Got 100% on a quiz','brain','PERFECT_QUIZ'),
- (3,'First Dish','Submitted your first dish photo','shallow-pan-of-food','FIRST_DISH'),
- (4,'Explorer Badge','Passed the Kitchen Explorer lab','compass','LAB_1'),
- (5,'Cold Kitchen Badge','Passed the Cold Kitchen lab','snowflake','LAB_2'),
- (6,'Warm Kitchen Badge','Passed the Warm Kitchen lab','fire','LAB_3'),
- (7,'Junior Chef','Finished all four labs','trophy','ALL_LABS'),
- (8,'Streak Star','Kept a 3 day streak','fire','STREAK_3');
+ (2,'Squeaky Clean','Learned to wash up properly','soap','LAB_1'),
+ (3,'Measuring Master','Got measuring just right','ruler','LAB_2'),
+ (4,'First Recipe','Submitted your first dish photo','shallow-pan-of-food','FIRST_DISH'),
+ (5,'Quiz Whiz','Got 100% on a quiz','brain','PERFECT_QUIZ'),
+ (6,'Cold Kitchen Pro','Passed the Cold Kitchen lab','snowflake','LAB_2'),
+ (7,'Warm Kitchen Pro','Passed the Warm Kitchen lab','fire','LAB_3'),
+ (8,'Junior Chef','Finished all four labs','graduation-cap','ALL_LABS');
 SET IDENTITY_INSERT Badges OFF;
 
 SET IDENTITY_INSERT Labs ON;

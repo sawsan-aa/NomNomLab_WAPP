@@ -29,6 +29,18 @@ namespace NomNomLab_WAPP
             return Build(name, px);
         }
 
+        // a round avatar - either an uploaded photo or one of the icon avatars
+        public static string Avatar(string type, string value, int px)
+        {
+            if (type == "photo" && !string.IsNullOrEmpty(value))
+            {
+                string url = VirtualPathUtility.ToAbsolute(value);
+                return "<img src='" + url + "' alt='' style='height:" + px + "px;width:" + px +
+                       "px;border-radius:50%;object-fit:cover;vertical-align:-0.2em' />";
+            }
+            return Build(string.IsNullOrEmpty(value) ? "child" : value, px);
+        }
+
         // a row of 5 star pictures, filled up to 'rating'
         public static string Stars(int rating)
         {

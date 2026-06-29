@@ -721,3 +721,136 @@ table.grid th {
     opacity: 0.4;
     cursor: default;
 }
+
+/* ============================================================
+   Kid profile ("Me") page + avatar picker modal
+   ============================================================ */
+
+.profile-hero {
+    text-align: center;
+    background: linear-gradient(135deg, #ffe3d6, #ffd3e2);
+}
+
+.avatar-big {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 6px rgba(255,255,255,0.4);
+}
+
+.profile-hero h2 { margin: 6px 0 0; }
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 14px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+}
+
+.stat b { font-size: 22px; color: var(--coral-dark); }
+.stat span { font-size: 12px; color: #8a7a6c; }
+
+/* progress bar + lab chips */
+.pbar {
+    height: 14px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.pbar-fill {
+    height: 100%;
+    background: #43c06a;
+    border-radius: 10px;
+}
+
+.lab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.lab-chip {
+    background: #fff;
+    border: 1px solid #e4d5c6;
+    border-radius: 18px;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+.lab-chip.done { border-color: #43c06a; background: #eafaef; }
+
+/* certificate banner */
+.cert-banner {
+    display: block;
+    background: linear-gradient(135deg, #ffb15c, #ff8a4c);
+    color: #fff;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin: 16px 0;
+    text-decoration: none;
+}
+
+.cert-banner:hover { text-decoration: none; color: #fff; opacity: 0.95; }
+.cert-banner b { font-size: 18px; }
+
+/* avatar picker modal */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+}
+
+.modal-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.avatar-opt {
+    border: 2px solid #eee;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff8f2;
+}
+
+.avatar-opt:hover { border-color: #f0c4ad; }
+
+.avatar-opt.sel {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 2px rgba(255,111,78,0.3);
+}
+
+hr.dashed {
+    border: none;
+    border-top: 2px dashed #e4d5c6;
+    margin: 14px 0;
+}
