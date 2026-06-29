@@ -353,6 +353,7 @@
     <Content Include="Icons\man.ico" />
     <Content Include="Icons\map.ico" />
     <Content Include="Icons\medal.ico" />
+    <Content Include="Icons\mic.ico" />
     <Content Include="Icons\muted-speaker.ico" />
     <Content Include="Icons\open-book.ico" />
     <Content Include="Icons\pancakes.ico" />

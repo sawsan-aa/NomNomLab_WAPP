@@ -201,6 +201,7 @@ CREATE TABLE ChatMessages (
     KidId INT NOT NULL,
     FromRole NVARCHAR(20),        -- 'kid' or 'parent'
     Body NVARCHAR(500),
+    AudioUrl NVARCHAR(200) NULL,  -- set when it's a recorded voice message
     CreatedAt DATETIME NOT NULL DEFAULT GETDATE()
 );
 GO

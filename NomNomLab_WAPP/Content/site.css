@@ -85,6 +85,14 @@ h1, h2, h3 {
     background: #9c8b7d;
 }
 
+.btn.cream {
+    background: #FFF3E6;
+}
+
+.btn.cream:hover {
+    background: #9c8b7d;
+}
+
 /* ---------- general layout ---------- */
 .page {
     max-width: 980px;
@@ -888,4 +896,13 @@ hr.dashed {
     border-radius: 16px 16px 0 0;
     background: #000;
     object-fit: cover;
+}
+
+/* read-aloud button on a chat message */
+.msg-spk {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0 2px;
+    vertical-align: middle;
 }

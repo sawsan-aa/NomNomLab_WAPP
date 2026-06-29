@@ -36,6 +36,8 @@ namespace NomNomLab_WAPP.Kid
         protected Literal litChat;
         protected TextBox txtChat;
         protected Button btnSend;
+        protected FileUpload fileVoice;
+        protected Button btnVoice;
         protected string ParentName = "your grown-up";
 
         // little values the cooking markup reads
@@ -213,6 +215,23 @@ namespace NomNomLab_WAPP.Kid
             {
                 Chat.Send(Current.UserId, "kid", msg);
                 txtChat.Text = "";
+            }
+            BindChat();
+        }
+
+        // kid recorded a voice message
+        protected void btnVoice_Click(object sender, EventArgs e)
+        {
+            if (fileVoice.HasFile)
+            {
+                string ext = System.IO.Path.GetExtension(fileVoice.FileName).ToLower();
+                if (ext == "") ext = ".webm";
+                if (ext == ".webm" || ext == ".ogg" || ext == ".mp4" || ext == ".m4a" || ext == ".wav")
+                {
+                    string fn = "voice_" + Current.UserId + "_" + DateTime.Now.Ticks + ext;
+                    fileVoice.SaveAs(Server.MapPath("~/Uploads/" + fn));
+                    Chat.SendVoice(Current.UserId, "kid", "~/Uploads/" + fn);
+                }
             }
             BindChat();
         }

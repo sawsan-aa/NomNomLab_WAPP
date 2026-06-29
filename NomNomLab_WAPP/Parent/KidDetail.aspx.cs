@@ -18,12 +18,15 @@ namespace NomNomLab_WAPP.Parent
         protected Literal litChat;
         protected TextBox txtChat;
         protected Button btnSend;
+        protected FileUpload fileVoice;
+        protected Button btnVoice;
 
         private int _kidId;
         private string _kidName = "";
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            Page.Form.Enctype = "multipart/form-data";   // for the voice messages
             int parentId = Current.UserId;
 
             int kidId;
@@ -105,6 +108,22 @@ namespace NomNomLab_WAPP.Parent
             {
                 Chat.Send(_kidId, "parent", msg);
                 txtChat.Text = "";
+            }
+            BindChat();
+        }
+
+        protected void btnVoice_Click(object sender, EventArgs e)
+        {
+            if (_kidId > 0 && fileVoice.HasFile)
+            {
+                string ext = System.IO.Path.GetExtension(fileVoice.FileName).ToLower();
+                if (ext == "") ext = ".webm";
+                if (ext == ".webm" || ext == ".ogg" || ext == ".mp4" || ext == ".m4a" || ext == ".wav")
+                {
+                    string fn = "voice_p" + Current.UserId + "_" + DateTime.Now.Ticks + ext;
+                    fileVoice.SaveAs(Server.MapPath("~/Uploads/" + fn));
+                    Chat.SendVoice(_kidId, "parent", "~/Uploads/" + fn);
+                }
             }
             BindChat();
         }
