@@ -17,8 +17,9 @@ namespace NomNomLab_WAPP.Kid
         protected Label lblSaved;
         protected Literal litBadges;
 
-        // the only avatars a kid is allowed to pick
-        private static readonly string[] AllowedAvatars = { "🐰", "🐱", "🐶", "🦊", "🐼", "🐯" };
+        // the only avatars a kid is allowed to pick (icon file names)
+        private static readonly string[] AllowedAvatars =
+            { "fox", "cat", "dog", "panda", "tiger", "lion", "frog", "penguin", "unicorn" };
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -35,10 +36,10 @@ namespace NomNomLab_WAPP.Kid
             if (u.Rows.Count > 0)
             {
                 string avatar = u.Rows[0]["AvatarValue"].ToString();
-                litAvatar.Text = HttpUtility.HtmlEncode(avatar);
+                litAvatar.Text = Ico.FilePx(avatar, 64);
                 litPoints.Text = u.Rows[0]["Points"].ToString();
                 litStreak.Text = u.Rows[0]["StreakDays"].ToString();
-                ddlAvatar.SelectedValue = avatar;
+                if (ddlAvatar.Items.FindByValue(avatar) != null) ddlAvatar.SelectedValue = avatar;
             }
 
             BuildBadges();
@@ -55,7 +56,7 @@ namespace NomNomLab_WAPP.Kid
                 bool has = Gamification.HasBadge(Current.UserId, badgeId);
 
                 sb.Append("<div class='badge-item" + (has ? "" : " locked") + "'>");
-                sb.Append("<div class='ico'>" + b["IconName"] + "</div>");
+                sb.Append("<div class='ico'>" + Ico.Big(b["IconName"].ToString()) + "</div>");
                 sb.Append("<div><b>" + HttpUtility.HtmlEncode(b["Title"].ToString()) + "</b></div>");
                 sb.Append("<div class='muted' style='font-size:12px'>" +
                     HttpUtility.HtmlEncode(b["Description"].ToString()) + "</div>");

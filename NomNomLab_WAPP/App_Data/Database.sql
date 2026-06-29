@@ -214,11 +214,11 @@ SET IDENTITY_INSERT Roles OFF;
 -- kid@nomnomlab.com / Kid123!
 SET IDENTITY_INSERT Users ON;
 INSERT INTO Users (UserId, Name, Email, PasswordHash, Salt, Role, Age, AvatarType, AvatarValue, Points, StreakDays, LinkedParentId, IsActive, LastActiveDate) VALUES
- (1,'Site Admin','admin@nomnomlab.com','a99167ee90a2ecd5785880cb8a6911144cd4259ecbc3be1902f6f1fad818bc7c','a1b2c3','admin',NULL,'emoji','🦊',0,0,NULL,1,GETDATE()),
- (2,'Chef Ramy','chef@nomnomlab.com','4f75b22676069379f6ed7c2b784ae64e35114603ab2a3410b74c29111a34e5aa','d4e5f6','chef',NULL,'emoji','👨‍🍳',0,0,NULL,1,GETDATE()),
- (3,'Parent Pat','parent@nomnomlab.com','19e1436835b8d041e4dde33e56cdd0c2f38fc08d7a33d9886511eec51cd187ae','11aa22','parent',NULL,'emoji','🧑',0,0,NULL,1,GETDATE()),
- (4,'Kiddo Kim','kid@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',9,'emoji','🐰',150,3,3,1,GETDATE()),
- (5,'Sammy Sam','sam@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',11,'emoji','🐱',50,1,3,1,GETDATE());
+ (1,'Site Admin','admin@nomnomlab.com','a99167ee90a2ecd5785880cb8a6911144cd4259ecbc3be1902f6f1fad818bc7c','a1b2c3','admin',NULL,'emoji','fox',0,0,NULL,1,GETDATE()),
+ (2,'Chef Ramy','chef@nomnomlab.com','4f75b22676069379f6ed7c2b784ae64e35114603ab2a3410b74c29111a34e5aa','d4e5f6','chef',NULL,'emoji','cook_Male',0,0,NULL,1,GETDATE()),
+ (3,'Parent Pat','parent@nomnomlab.com','19e1436835b8d041e4dde33e56cdd0c2f38fc08d7a33d9886511eec51cd187ae','11aa22','parent',NULL,'emoji','child',0,0,NULL,1,GETDATE()),
+ (4,'Kiddo Kim','kid@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',9,'emoji','cat',150,3,3,1,GETDATE()),
+ (5,'Sammy Sam','sam@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',11,'emoji','tiger',50,1,3,1,GETDATE());
 SET IDENTITY_INSERT Users OFF;
 -- note: Sammy uses the same password as Kiddo just for easy testing (Kid123!)
 
@@ -266,7 +266,7 @@ SET IDENTITY_INSERT Sessions OFF;
 SET IDENTITY_INSERT Interactions ON;
 INSERT INTO Interactions (InteractionId, SessionId, Kind, Prompt, DataJson) VALUES
  (1,1,'dragDrop','Drag the handwashing steps into the right order.','{"items":[{"emoji":"💧","label":"Wet hands"},{"emoji":"🧼","label":"Add soap"},{"emoji":"🤲","label":"Scrub for 20 seconds"},{"emoji":"🚿","label":"Rinse"},{"emoji":"🧻","label":"Dry hands"}]}'),
- (2,2,'tapSequence','Tap each tool to hear what it does.','{"items":[{"emoji":"🔪","label":"Knife - cuts food"},{"emoji":"🥄","label":"Spoon - stirs and scoops"},{"emoji":"🍴","label":"Fork - holds and mixes"},{"emoji":"🥣","label":"Bowl - holds food"}]}'),
+ (2,2,'tapSequence','Tap each tool to hear what it does.','{"items":[{"icon":"knife","label":"Knife - cuts food"},{"icon":"shallow-pan-of-food","label":"Spoon - stirs and scoops"},{"icon":"knife","label":"Fork - holds and mixes"},{"icon":"pot-of-food","label":"Bowl - holds food"}]}'),
  (3,3,'sequencing','Put the safety steps in the correct order.','{"items":["Tie back long hair","Wash your hands","Put on an apron","Ask an adult to help"]}'),
  (4,5,'liquidMeasure','Fill the jug to 250 ml.','{"targetMl":250,"maxMl":500}'),
  (5,8,'ovenDial','Turn the dial to 180 C.','{"targetC":180,"minC":100,"maxC":250}'),

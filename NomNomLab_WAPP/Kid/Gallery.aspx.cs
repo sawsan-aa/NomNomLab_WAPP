@@ -21,7 +21,7 @@ namespace NomNomLab_WAPP.Kid
 
             if (dt.Rows.Count == 0)
             {
-                litDishes.Text = "<p>You have not made any dishes yet. Go cook something! 🍳</p>";
+                litDishes.Text = "<p>You have not made any dishes yet. Go cook something! " + Ico.Tag("🍳") + "</p>";
                 return;
             }
 
@@ -42,11 +42,11 @@ namespace NomNomLab_WAPP.Kid
                     if (row["ParentComment"] != DBNull.Value)
                         sb.Append("<p>" + HttpUtility.HtmlEncode(row["ParentComment"].ToString()) + "</p>");
                     if (row["ChefFeedback"] != DBNull.Value)
-                        sb.Append("<p class='muted'>👨‍🍳 " + HttpUtility.HtmlEncode(row["ChefFeedback"].ToString()) + "</p>");
+                        sb.Append("<p class='muted'>" + Ico.Tag("👨‍🍳") + " " + HttpUtility.HtmlEncode(row["ChefFeedback"].ToString()) + "</p>");
                 }
                 else
                 {
-                    sb.Append("<p class='muted'>⏳ Waiting for a grown up to check it.</p>");
+                    sb.Append("<p class='muted'>" + Ico.Tag("⏳") + " Waiting for a grown up to check it.</p>");
                 }
                 sb.Append("</div>");
             }
@@ -56,10 +56,7 @@ namespace NomNomLab_WAPP.Kid
         private string Stars(object rating)
         {
             if (rating == DBNull.Value) return "";
-            int r = Convert.ToInt32(rating);
-            string s = "";
-            for (int i = 0; i < 5; i++) s += (i < r) ? "★" : "☆";
-            return s;
+            return Ico.Stars(Convert.ToInt32(rating));
         }
     }
 }

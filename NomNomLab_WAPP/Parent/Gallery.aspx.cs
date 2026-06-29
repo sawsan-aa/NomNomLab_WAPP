@@ -36,13 +36,13 @@ namespace NomNomLab_WAPP.Parent
                 if (row["Status"].ToString() == "verified")
                 {
                     int r = row["ParentRating"] == DBNull.Value ? 0 : Convert.ToInt32(row["ParentRating"]);
-                    string stars = "";
-                    for (int i = 0; i < 5; i++) stars += (i < r) ? "★" : "☆";
+                    string stars = Ico.Stars(r);
+                    
                     sb.Append("<p class='stars'>" + stars + "</p>");
                 }
                 else
                 {
-                    sb.Append("<p class='muted'>⏳ pending</p>");
+                    sb.Append("<p class='muted'>" + Ico.Tag("⏳") + " pending</p>");
                 }
                 sb.Append("</div>");
             }

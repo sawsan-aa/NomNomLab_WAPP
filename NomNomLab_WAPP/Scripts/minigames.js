@@ -14,7 +14,8 @@
     var data = window.MG_DATA;
 
     function win() {
-        msg.textContent = "Great job! 🎉";
+        msg.innerHTML = "Great job! <img src='" + (window.ICON_BASE || "") +
+            "star.png' style='height:1.2em;vertical-align:-0.2em' alt='' />";
         msg.style.color = "green";
         if (typeof miniGameDone === "function") miniGameDone();
     }
@@ -83,6 +84,15 @@
         render();
     }
 
+    // turn an item's icon name into a little <img>, falling back to its emoji
+    function itemIcon(item) {
+        if (item.icon) {
+            return "<img src='" + (window.ICON_BASE || "") + item.icon + ".png' " +
+                   "style='height:1.3em;vertical-align:-0.2em' alt='' /> ";
+        }
+        return item.emoji ? item.emoji + " " : "";
+    }
+
     // ----- tap each item -----
     function tapGame(items) {
         var tapped = 0;
@@ -92,7 +102,7 @@
                 var b = document.createElement("button");
                 b.type = "button"; b.className = "btn grey";
                 b.style.margin = "4px";
-                b.textContent = items[i].emoji + " " + items[i].label;
+                b.innerHTML = itemIcon(items[i]) + items[i].label;
                 b.onclick = function () {
                     if (!b.disabled) {
                         b.disabled = true;

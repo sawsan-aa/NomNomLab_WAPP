@@ -12,10 +12,10 @@
 <body>
     <form id="form1" runat="server">
         <div class="kid-header">
-            <span class="mascot">🦊</span>
+            <span class="mascot"><%= NomNomLab_WAPP.Ico.FilePx("fox", 34) %></span>
             <span>Hi <%= System.Web.HttpUtility.HtmlEncode(KidName) %>!</span>
-            <span class="stat">⭐ <%= Points %></span>
-            <span class="stat">🔥 <%= Streak %></span>
+            <span class="stat"><%= NomNomLab_WAPP.Ico.Tag("⭐") %> <%= Points %></span>
+            <span class="stat"><%= NomNomLab_WAPP.Ico.Tag("🔥") %> <%= Streak %></span>
             <span class="right"><a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a></span>
         </div>
 
@@ -26,10 +26,10 @@
         </div>
 
         <div class="tabbar">
-            <a href='<%= ResolveUrl("~/Kid/Path.aspx") %>'><span class="ico">🗺️</span>Path</a>
-            <a href='<%= ResolveUrl("~/Kid/Gallery.aspx") %>'><span class="ico">🖼️</span>Gallery</a>
-            <a href='<%= ResolveUrl("~/Kid/RecipeBook.aspx") %>'><span class="ico">📖</span>Recipes</a>
-            <a href='<%= ResolveUrl("~/Kid/Profile.aspx") %>'><span class="ico">😀</span>Profile</a>
+            <a href='<%= ResolveUrl("~/Kid/Path.aspx") %>'><span class="ico"><%= NomNomLab_WAPP.Ico.FilePx("map", 24) %></span>Path</a>
+            <a href='<%= ResolveUrl("~/Kid/Gallery.aspx") %>'><span class="ico"><%= NomNomLab_WAPP.Ico.FilePx("Gallery", 24) %></span>Gallery</a>
+            <a href='<%= ResolveUrl("~/Kid/RecipeBook.aspx") %>'><span class="ico"><%= NomNomLab_WAPP.Ico.FilePx("open-book", 24) %></span>Recipes</a>
+            <a href='<%= ResolveUrl("~/Kid/Profile.aspx") %>'><span class="ico"><%= NomNomLab_WAPP.Ico.FilePx("child", 24) %></span>Profile</a>
         </div>
     </form>
 </body>

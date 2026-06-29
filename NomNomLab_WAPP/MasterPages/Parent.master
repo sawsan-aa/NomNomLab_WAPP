@@ -12,7 +12,7 @@
 <body>
     <form id="form1" runat="server">
         <div class="topbar parent">
-            <span class="brand">👪 Parent Hub</span>
+            <span class="brand"><%= NomNomLab_WAPP.Ico.FilePx("child", 22) %> Parent Hub</span>
             <a href='<%= ResolveUrl("~/Parent/Dashboard.aspx") %>'>Dashboard</a>
             <a href='<%= ResolveUrl("~/Parent/Verify.aspx") %>'>Verify<% if (PendingCount > 0) { %><span class="badge-count"><%= PendingCount %></span><% } %></a>
             <a href='<%= ResolveUrl("~/Parent/MessageChef.aspx") %>'>Message Chef</a>

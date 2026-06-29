@@ -12,7 +12,7 @@
 <body>
     <form id="form1" runat="server">
         <div class="topbar chef">
-            <span class="brand">👨‍🍳 Chef Studio</span>
+            <span class="brand"><%= NomNomLab_WAPP.Ico.FilePx("cook_Male", 22) %> Chef Studio</span>
             <a href='<%= ResolveUrl("~/Chef/Dashboard.aspx") %>'>Dashboard</a>
             <a href='<%= ResolveUrl("~/Chef/Review.aspx") %>'>Review Dishes</a>
             <a href='<%= ResolveUrl("~/Chef/Inbox.aspx") %>'>Inbox</a>

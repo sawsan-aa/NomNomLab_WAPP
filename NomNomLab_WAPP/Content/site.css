@@ -18,6 +18,19 @@
     box-sizing: border-box;
 }
 
+/* png icons that replace the emojis */
+.iimg {
+    height: 1.15em;
+    width: auto;
+    vertical-align: -0.18em;
+}
+
+.iimg-lg {
+    height: 1.7em;
+    width: auto;
+    vertical-align: -0.35em;
+}
+
 body {
     margin: 0;
     background: var(--cream);

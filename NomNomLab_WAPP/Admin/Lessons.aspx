@@ -12,7 +12,7 @@
             <asp:BoundField DataField="Title" HeaderText="Title" />
             <asp:BoundField DataField="OrderNo" HeaderText="Order" />
             <asp:TemplateField HeaderText="Locked">
-                <ItemTemplate><%# Convert.ToBoolean(Eval("LockedByAdmin")) ? "🔒 Yes" : "No" %></ItemTemplate>
+                <ItemTemplate><%# Convert.ToBoolean(Eval("LockedByAdmin")) ? NomNomLab_WAPP.Ico.Tag("🔒") + " Yes" : "No" %></ItemTemplate>
             </asp:TemplateField>
             <asp:TemplateField HeaderText="Action">
                 <ItemTemplate>
@@ -61,7 +61,7 @@
             <asp:BoundField DataField="LabTitle" HeaderText="Lab" />
             <asp:BoundField DataField="OrderNo" HeaderText="Order" />
             <asp:TemplateField HeaderText="Locked">
-                <ItemTemplate><%# Convert.ToBoolean(Eval("LockedByAdmin")) ? "🔒 Yes" : "No" %></ItemTemplate>
+                <ItemTemplate><%# Convert.ToBoolean(Eval("LockedByAdmin")) ? NomNomLab_WAPP.Ico.Tag("🔒") + " Yes" : "No" %></ItemTemplate>
             </asp:TemplateField>
             <asp:TemplateField HeaderText="Action">
                 <ItemTemplate>

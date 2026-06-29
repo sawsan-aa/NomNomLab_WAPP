@@ -76,6 +76,7 @@
     <Compile Include="Code\PasswordHelper.cs" />
     <Compile Include="Code\Current.cs" />
     <Compile Include="Code\Gamification.cs" />
+    <Compile Include="Code\Ico.cs" />
     <!-- application + home page -->
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -316,6 +317,68 @@
       </FlavorProperties>
     </VisualStudio>
   </ProjectExtensions>
+  <ItemGroup>
+    <Content Include="Icons\Gallery.png" />
+    <Content Include="Icons\alien.png" />
+    <Content Include="Icons\bar-chart.png" />
+    <Content Include="Icons\brain.png" />
+    <Content Include="Icons\burger.png" />
+    <Content Include="Icons\bust_in_silhouette.png" />
+    <Content Include="Icons\butterfly.png" />
+    <Content Include="Icons\cat.png" />
+    <Content Include="Icons\child.png" />
+    <Content Include="Icons\chocolate-bar.png" />
+    <Content Include="Icons\compass.png" />
+    <Content Include="Icons\cook_Male.png" />
+    <Content Include="Icons\cookie.png" />
+    <Content Include="Icons\cup-with-straw.png" />
+    <Content Include="Icons\cupcake.png" />
+    <Content Include="Icons\curry-rice.png" />
+    <Content Include="Icons\dino.png" />
+    <Content Include="Icons\dog.png" />
+    <Content Include="Icons\envelope.png" />
+    <Content Include="Icons\fire.png" />
+    <Content Include="Icons\fox.png" />
+    <Content Include="Icons\frog.png" />
+    <Content Include="Icons\graduation-cap.png" />
+    <Content Include="Icons\green-salad.png" />
+    <Content Include="Icons\knife.png" />
+    <Content Include="Icons\lion.png" />
+    <Content Include="Icons\lock.png" />
+    <Content Include="Icons\man.png" />
+    <Content Include="Icons\map.png" />
+    <Content Include="Icons\medal.png" />
+    <Content Include="Icons\muted-speaker.png" />
+    <Content Include="Icons\open-book.png" />
+    <Content Include="Icons\pancakes.png" />
+    <Content Include="Icons\panda.png" />
+    <Content Include="Icons\pasta.png" />
+    <Content Include="Icons\penguin.png" />
+    <Content Include="Icons\pizza.png" />
+    <Content Include="Icons\plate.png" />
+    <Content Include="Icons\pot-of-food.png" />
+    <Content Include="Icons\potable-water.png" />
+    <Content Include="Icons\printer.png" />
+    <Content Include="Icons\raised-hand.png" />
+    <Content Include="Icons\robot.png" />
+    <Content Include="Icons\ruler.png" />
+    <Content Include="Icons\sandwich.png" />
+    <Content Include="Icons\shallow-pan-of-food.png" />
+    <Content Include="Icons\snowflake.png" />
+    <Content Include="Icons\soap.png" />
+    <Content Include="Icons\speaker-on-volume.png" />
+    <Content Include="Icons\star.png" />
+    <Content Include="Icons\thermometer.png" />
+    <Content Include="Icons\tick.png" />
+    <Content Include="Icons\tiger.png" />
+    <Content Include="Icons\timer-clock.png" />
+    <Content Include="Icons\trophy.png" />
+    <Content Include="Icons\unicorn.png" />
+    <Content Include="Icons\vest.png" />
+    <Content Include="Icons\woman-cook.png" />
+    <Content Include="Icons\woman.png" />
+    <Content Include="Icons\yogurt.png" />
+  </ItemGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>

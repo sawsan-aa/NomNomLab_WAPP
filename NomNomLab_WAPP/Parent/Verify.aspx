@@ -7,7 +7,7 @@
 
     <asp:GridView ID="gvPending" runat="server" CssClass="grid" AutoGenerateColumns="false"
         DataKeyNames="SubmissionId" OnSelectedIndexChanged="gvPending_SelectedIndexChanged"
-        EmptyDataText="No dishes are waiting to be checked. 🎉">
+        EmptyDataText="No dishes are waiting to be checked.">
         <Columns>
             <asp:CommandField ShowSelectButton="true" SelectText="Open" />
             <asp:BoundField DataField="KidName" HeaderText="Kid" />

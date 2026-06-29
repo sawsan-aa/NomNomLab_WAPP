@@ -14,7 +14,7 @@
             <asp:BoundField DataField="SessionTitle" HeaderText="Dish" />
             <asp:BoundField DataField="ParentRating" HeaderText="Stars" />
             <asp:TemplateField HeaderText="Feedback?">
-                <ItemTemplate><%# (Eval("ChefFeedback") == null || Eval("ChefFeedback").ToString() == "") ? "—" : "✔" %></ItemTemplate>
+                <ItemTemplate><%# (Eval("ChefFeedback") == null || Eval("ChefFeedback").ToString() == "") ? "—" : NomNomLab_WAPP.Ico.Tag("✔") %></ItemTemplate>
             </asp:TemplateField>
         </Columns>
     </asp:GridView>

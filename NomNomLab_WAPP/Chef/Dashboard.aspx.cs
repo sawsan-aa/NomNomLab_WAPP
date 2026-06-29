@@ -32,7 +32,7 @@ namespace NomNomLab_WAPP.Chef
 
             if (dt.Rows.Count == 0)
             {
-                litList.Text = "<p class='muted'>Nothing waiting. Great work! 🎉</p>";
+                litList.Text = "<p class='muted'>Nothing waiting. Great work! " + Ico.Tag("🎉") + "</p>";
                 return;
             }
 

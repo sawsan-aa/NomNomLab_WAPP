@@ -9,5 +9,6 @@
 <script type="text/javascript">
     // the game data for this session (comes from the Interactions table)
     window.MG_DATA = <%= string.IsNullOrEmpty(DataJson) ? "null" : DataJson %>;
+    window.ICON_BASE = '<%= ResolveUrl("~/Icons/") %>';
 </script>
 <script src='<%= ResolveUrl("~/Scripts/minigames.js") %>'></script>

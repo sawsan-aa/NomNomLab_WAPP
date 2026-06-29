@@ -22,7 +22,7 @@ namespace NomNomLab_WAPP.Parent
 
             if (pending > 0)
             {
-                litPending.Text = "<div class='notice'>📸 You have <b>" + pending +
+                litPending.Text = "<div class='notice'>" + Ico.Tag("📸") + " You have <b>" + pending +
                     "</b> dish(es) waiting to be checked. " +
                     "<a class='btn' href='" + ResolveUrl("~/Parent/Verify.aspx") + "'>Verify now</a></div>";
             }
@@ -46,11 +46,11 @@ namespace NomNomLab_WAPP.Parent
                     "WHERE p.KidId=@k AND q.IsLabAssessment=1 AND p.Status='passed'", Db.P("@k", kidId)));
 
                 sb.Append("<div class='card' style='width:240px'>");
-                sb.Append("<div style='font-size:36px'>" + HttpUtility.HtmlEncode(k["AvatarValue"].ToString()) + "</div>");
+                sb.Append("<div>" + Ico.FilePx(k["AvatarValue"].ToString(), 40) + "</div>");
                 sb.Append("<h3>" + HttpUtility.HtmlEncode(k["Name"].ToString()) + "</h3>");
-                sb.Append("<p>⭐ " + k["Points"] + " points</p>");
-                sb.Append("<p>🔥 " + k["StreakDays"] + " day streak</p>");
-                sb.Append("<p>🏅 " + labsPassed + " / 4 labs passed</p>");
+                sb.Append("<p>" + Ico.Tag("⭐") + " " + k["Points"] + " points</p>");
+                sb.Append("<p>" + Ico.Tag("🔥") + " " + k["StreakDays"] + " day streak</p>");
+                sb.Append("<p>" + Ico.Tag("🏅") + " " + labsPassed + " / 4 labs passed</p>");
                 sb.Append("<a class='btn' href='" + ResolveUrl("~/Parent/KidDetail.aspx?id=" + kidId) + "'>See details</a>");
                 sb.Append("</div>");
             }
