@@ -279,7 +279,6 @@
     </Compile>
     <Compile Include="Chef\Author.aspx.cs">
       <DependentUpon>Author.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
