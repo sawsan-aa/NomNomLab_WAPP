@@ -4,7 +4,7 @@
     <h2><asp:Literal ID="litName" runat="server" /></h2>
 
     <div class="card">
-        <p><%= NomNomLab_WAPP.Ico.Tag("⭐") %> <asp:Literal ID="litPoints" runat="server" /> points &nbsp; | &nbsp; <%= NomNomLab_WAPP.Ico.Tag("🔥") %> <asp:Literal ID="litStreak" runat="server" /> day streak</p>
+        <p><%= NomNomLab_WAPP.Ico.File("star") %> <asp:Literal ID="litPoints" runat="server" /> points &nbsp; | &nbsp; <%= NomNomLab_WAPP.Ico.File("fire") %> <asp:Literal ID="litStreak" runat="server" /> day streak</p>
     </div>
 
     <div class="card">

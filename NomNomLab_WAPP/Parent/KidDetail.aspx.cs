@@ -74,7 +74,7 @@ namespace NomNomLab_WAPP.Parent
                 {
                     ds.Append("<div class='session-row'><span style='flex:1'>" +
                         HttpUtility.HtmlEncode(d["Title"].ToString()) + "</span><span>" +
-                        (d["Status"].ToString() == "verified" ? Ico.Tag("✅") + " verified" : Ico.Tag("⏳") + " pending") + "</span></div>");
+                        (d["Status"].ToString() == "verified" ? Ico.File("tick") + " verified" : Ico.File("timer-clock") + " pending") + "</span></div>");
                 }
                 litDishes.Text = ds.ToString();
             }

@@ -22,7 +22,7 @@ namespace NomNomLab_WAPP.Kid
             {
                 litCert.Text =
                     "<div class='card center' style='background:#f3e8ff'>" +
-                    Ico.Tag("🏆") + " You finished every lab! " +
+                    Ico.File("trophy") + " You finished every lab! " +
                     "<a class='btn' href='" + ResolveUrl("~/Kid/Certificate.aspx") + "'>Get my certificate</a>" +
                     "</div>";
             }
@@ -34,7 +34,7 @@ namespace NomNomLab_WAPP.Kid
             if (special.Rows.Count > 0)
             {
                 StringBuilder us = new StringBuilder();
-                us.Append("<div class='card' style='background:#e8fff0'><h3>" + Ico.Tag("🔓") + " Unlocked just for you</h3>");
+                us.Append("<div class='card' style='background:#e8fff0'><h3>" + Ico.File("lock") + " Unlocked just for you</h3>");
                 foreach (DataRow r in special.Rows)
                 {
                     us.Append("<div class='session-row'><span style='flex:1'>" +
@@ -71,7 +71,7 @@ namespace NomNomLab_WAPP.Kid
                 {
                     sb.Append("<div class='lab' style='background:" + colour + "'>");
                     sb.Append("<div class='ico'>" + Ico.FilePx(icon, 44) + "</div>");
-                    sb.Append("<h3>" + title + (passed ? " " + Ico.Tag("⭐") : "") + "</h3>");
+                    sb.Append("<h3>" + title + (passed ? " " + Ico.File("star") : "") + "</h3>");
                     sb.Append("<p>" + desc + "</p>");
                     sb.Append("<p>Sessions done: " + done + " / " + total + "</p>");
                     sb.Append("<a class='btn' href='" + ResolveUrl("~/Kid/Lab.aspx?id=" + labId) + "'>Open lab</a>");
@@ -80,7 +80,7 @@ namespace NomNomLab_WAPP.Kid
                 else
                 {
                     sb.Append("<div class='lab locked'>");
-                    sb.Append("<div class='ico'>" + Ico.Big("🔒") + "</div>");
+                    sb.Append("<div class='ico'>" + Ico.FilePx("lock", 44) + "</div>");
                     sb.Append("<h3>" + title + "</h3>");
                     sb.Append("<p>Finish the lab before this one to unlock it.</p>");
                     sb.Append("</div>");

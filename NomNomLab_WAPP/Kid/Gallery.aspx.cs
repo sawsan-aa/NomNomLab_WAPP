@@ -21,7 +21,7 @@ namespace NomNomLab_WAPP.Kid
 
             if (dt.Rows.Count == 0)
             {
-                litDishes.Text = "<p>You have not made any dishes yet. Go cook something! " + Ico.Tag("🍳") + "</p>";
+                litDishes.Text = "<p>You have not made any dishes yet. Go cook something! " + Ico.File("shallow-pan-of-food") + "</p>";
                 return;
             }
 
@@ -42,11 +42,11 @@ namespace NomNomLab_WAPP.Kid
                     if (row["ParentComment"] != DBNull.Value)
                         sb.Append("<p>" + HttpUtility.HtmlEncode(row["ParentComment"].ToString()) + "</p>");
                     if (row["ChefFeedback"] != DBNull.Value)
-                        sb.Append("<p class='muted'>" + Ico.Tag("👨‍🍳") + " " + HttpUtility.HtmlEncode(row["ChefFeedback"].ToString()) + "</p>");
+                        sb.Append("<p class='muted'>" + Ico.File("cook_Male") + " " + HttpUtility.HtmlEncode(row["ChefFeedback"].ToString()) + "</p>");
                 }
                 else
                 {
-                    sb.Append("<p class='muted'>" + Ico.Tag("⏳") + " Waiting for a grown up to check it.</p>");
+                    sb.Append("<p class='muted'>" + Ico.File("timer-clock") + " Waiting for a grown up to check it.</p>");
                 }
                 sb.Append("</div>");
             }

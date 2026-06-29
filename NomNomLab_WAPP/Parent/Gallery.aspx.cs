@@ -42,7 +42,7 @@ namespace NomNomLab_WAPP.Parent
                 }
                 else
                 {
-                    sb.Append("<p class='muted'>" + Ico.Tag("⏳") + " pending</p>");
+                    sb.Append("<p class='muted'>" + Ico.File("timer-clock") + " pending</p>");
                 }
                 sb.Append("</div>");
             }

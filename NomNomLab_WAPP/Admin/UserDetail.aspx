@@ -61,7 +61,7 @@
                 <asp:BoundField DataField="LabTitle" HeaderText="Lab" />
                 <asp:BoundField DataField="Title" HeaderText="Lesson" />
                 <asp:TemplateField HeaderText="Status for child">
-                    <ItemTemplate><%# Convert.ToBoolean(Eval("CanOpen")) ? "Open" : NomNomLab_WAPP.Ico.Tag("🔒") + " Locked" %></ItemTemplate>
+                    <ItemTemplate><%# Convert.ToBoolean(Eval("CanOpen")) ? "Open" : NomNomLab_WAPP.Ico.File("lock") + " Locked" %></ItemTemplate>
                 </asp:TemplateField>
                 <asp:TemplateField HeaderText="Action">
                     <ItemTemplate>

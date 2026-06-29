@@ -43,7 +43,7 @@
         </div>
 
         <div class="card">
-            <h4><%= NomNomLab_WAPP.Ico.Tag("👩‍🍳") %> Kitchen Helper</h4>
+            <h4><%= NomNomLab_WAPP.Ico.File("woman-cook") %> Kitchen Helper</h4>
             <input type="text" id="helperQ" placeholder="Ask me a cooking question..." style="width:70%;padding:8px;border-radius:8px;border:2px solid #e4d5c6" />
             <button type="button" class="btn" onclick="askHelper()">Ask</button>
             <p id="helperA" class="notice" style="display:none"></p>
@@ -57,7 +57,7 @@
         </div>
 
         <asp:Panel ID="pnlPhoto" runat="server" Visible="false" CssClass="card">
-            <h4><%= NomNomLab_WAPP.Ico.Tag("📸") %> Show your dish!</h4>
+            <h4><%= NomNomLab_WAPP.Ico.File("Gallery") %> Show your dish!</h4>
             <p class="muted">Take a photo of what you made. A grown up will check it.</p>
             <asp:FileUpload ID="fileDish" runat="server" />
             <br /><br />

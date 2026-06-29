@@ -60,7 +60,7 @@ namespace NomNomLab_WAPP.Kid
                 sb.Append("<div class='session-row'>");
                 sb.Append("<span>" + icon + "</span>");
                 sb.Append("<span style='flex:1'>" + title + "</span>");
-                if (done) sb.Append("<span class='done'>" + Ico.Tag("✓") + " done</span> ");
+                if (done) sb.Append("<span class='done'>" + Ico.File("tick") + " done</span> ");
                 if (canOpen)
                 {
                     sb.Append("<a class='btn' href='" + ResolveUrl("~/Kid/Session.aspx?id=" + sid) + "'>" +
@@ -68,7 +68,7 @@ namespace NomNomLab_WAPP.Kid
                 }
                 else
                 {
-                    sb.Append("<span class='lock'>" + Ico.Tag("🔒") + " locked</span>");
+                    sb.Append("<span class='lock'>" + Ico.File("lock") + " locked</span>");
                 }
                 sb.Append("</div>");
             }
@@ -83,8 +83,8 @@ namespace NomNomLab_WAPP.Kid
                 bool passed = Gamification.LabAssessmentPassed(kid, labId);
 
                 sb.Append("<div class='session-row' style='background:#f3e8ff'>");
-                sb.Append("<span>" + Ico.Tag("📝") + "</span>");
-                sb.Append("<span style='flex:1'>Lab Assessment Quiz" + (passed ? " " + Ico.Tag("⭐") : "") + "</span>");
+                sb.Append("<span>" + Ico.File("graduation-cap") + "</span>");
+                sb.Append("<span style='flex:1'>Lab Assessment Quiz" + (passed ? " " + Ico.File("star") : "") + "</span>");
                 if (allDone)
                 {
                     sb.Append("<a class='btn' href='" + ResolveUrl("~/Kid/Quiz.aspx?quiz=" + quizId) + "'>" +
@@ -92,7 +92,7 @@ namespace NomNomLab_WAPP.Kid
                 }
                 else
                 {
-                    sb.Append("<span class='lock'>" + Ico.Tag("🔒") + " finish all sessions first</span>");
+                    sb.Append("<span class='lock'>" + Ico.File("lock") + " finish all sessions first</span>");
                 }
                 sb.Append("</div>");
             }

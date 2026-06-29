@@ -1,12 +1,12 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Kid.master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="NomNomLab_WAPP.Kid.Profile" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h2>My Profile <%= NomNomLab_WAPP.Ico.Tag("😀") %></h2>
+    <h2>My Profile <%= NomNomLab_WAPP.Ico.File("child") %></h2>
 
     <div class="card center">
         <div><asp:Literal ID="litAvatar" runat="server" /></div>
-        <p style="font-size:20px"><%= NomNomLab_WAPP.Ico.Tag("⭐") %> <asp:Literal ID="litPoints" runat="server" /> points</p>
-        <p style="font-size:20px"><%= NomNomLab_WAPP.Ico.Tag("🔥") %> <asp:Literal ID="litStreak" runat="server" /> day streak</p>
+        <p style="font-size:20px"><%= NomNomLab_WAPP.Ico.File("star") %> <asp:Literal ID="litPoints" runat="server" /> points</p>
+        <p style="font-size:20px"><%= NomNomLab_WAPP.Ico.File("fire") %> <asp:Literal ID="litStreak" runat="server" /> day streak</p>
     </div>
 
     <div class="card">

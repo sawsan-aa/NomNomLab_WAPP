@@ -282,12 +282,12 @@ UPDATE Sessions SET IconName='curry-rice' WHERE SessionId=13;
 
 SET IDENTITY_INSERT Interactions ON;
 INSERT INTO Interactions (InteractionId, SessionId, Kind, Prompt, DataJson) VALUES
- (1,1,'dragDrop','Drag the handwashing steps into the right order.','{"items":[{"emoji":"💧","label":"Wet hands"},{"emoji":"🧼","label":"Add soap"},{"emoji":"🤲","label":"Scrub for 20 seconds"},{"emoji":"🚿","label":"Rinse"},{"emoji":"🧻","label":"Dry hands"}]}'),
+ (1,1,'dragDrop','Drag the handwashing steps into the right order.','{"items":[{"icon":"potable-water","label":"Wet hands"},{"icon":"soap","label":"Add soap"},{"icon":"raised-hand","label":"Scrub for 20 seconds"},{"icon":"potable-water","label":"Rinse"},{"icon":"soap","label":"Dry hands"}]}'),
  (2,2,'tapSequence','Tap each tool to hear what it does.','{"items":[{"icon":"knife","label":"Knife - cuts food"},{"icon":"shallow-pan-of-food","label":"Spoon - stirs and scoops"},{"icon":"knife","label":"Fork - holds and mixes"},{"icon":"pot-of-food","label":"Bowl - holds food"}]}'),
  (3,3,'sequencing','Put the safety steps in the correct order.','{"items":["Tie back long hair","Wash your hands","Put on an apron","Ask an adult to help"]}'),
  (4,5,'liquidMeasure','Fill the jug to 250 ml.','{"targetMl":250,"maxMl":500}'),
  (5,8,'ovenDial','Turn the dial to 180 C.','{"targetC":180,"minC":100,"maxC":250}'),
- (6,11,'dragDrop','Drag a food from each group onto the plate.','{"items":[{"emoji":"🍎","label":"Fruit"},{"emoji":"🥦","label":"Vegetable"},{"emoji":"🍞","label":"Grain"},{"emoji":"🍗","label":"Protein"}]}');
+ (6,11,'dragDrop','Drag a food from each group onto the plate.','{"items":[{"icon":"green-salad","label":"Fruit"},{"icon":"green-salad","label":"Vegetable"},{"icon":"sandwich","label":"Grain"},{"icon":"curry-rice","label":"Protein"}]}');
 SET IDENTITY_INSERT Interactions OFF;
 
 SET IDENTITY_INSERT Recipes ON;

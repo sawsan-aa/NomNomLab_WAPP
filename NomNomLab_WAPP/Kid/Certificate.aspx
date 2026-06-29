@@ -12,7 +12,7 @@
     </div>
 
     <p class="center no-print">
-        <button type="button" class="btn big" onclick="window.print()"><%= NomNomLab_WAPP.Ico.Tag("🖨️") %> Print</button>
+        <button type="button" class="btn big" onclick="window.print()"><%= NomNomLab_WAPP.Ico.File("printer") %> Print</button>
         <a class="btn grey" href='<%= ResolveUrl("~/Kid/Path.aspx") %>'>Back</a>
     </p>
 

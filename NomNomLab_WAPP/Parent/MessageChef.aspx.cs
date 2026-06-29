@@ -61,7 +61,7 @@ namespace NomNomLab_WAPP.Parent
                 sb.Append("<p>" + HttpUtility.HtmlEncode(m["Body"].ToString()) + "</p>");
                 if (m["Reply"] != DBNull.Value && m["Reply"].ToString() != "")
                 {
-                    sb.Append("<p class='ok'>" + Ico.Tag("👨‍🍳") + " Chef replied: " + HttpUtility.HtmlEncode(m["Reply"].ToString()) + "</p>");
+                    sb.Append("<p class='ok'>" + Ico.File("cook_Male") + " Chef replied: " + HttpUtility.HtmlEncode(m["Reply"].ToString()) + "</p>");
                 }
                 else
                 {

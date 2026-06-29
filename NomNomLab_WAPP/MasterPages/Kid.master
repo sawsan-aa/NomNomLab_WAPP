@@ -14,8 +14,8 @@
         <div class="kid-header">
             <span class="mascot"><%= NomNomLab_WAPP.Ico.FilePx("fox", 34) %></span>
             <span>Hi <%= System.Web.HttpUtility.HtmlEncode(KidName) %>!</span>
-            <span class="stat"><%= NomNomLab_WAPP.Ico.Tag("⭐") %> <%= Points %></span>
-            <span class="stat"><%= NomNomLab_WAPP.Ico.Tag("🔥") %> <%= Streak %></span>
+            <span class="stat"><%= NomNomLab_WAPP.Ico.File("star") %> <%= Points %></span>
+            <span class="stat"><%= NomNomLab_WAPP.Ico.File("fire") %> <%= Streak %></span>
             <span class="right">
                 <button type="button" id="readBtn" class="btn grey" onclick="toggleRead()" title="Read aloud" style="padding:6px 10px;margin-right:6px">
                     <img id="readIco" src='<%= ResolveUrl("~/Icons/speaker-on-volume.ico") %>' alt="read aloud" style="height:22px;vertical-align:-0.2em" />

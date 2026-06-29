@@ -2,7 +2,7 @@
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
     <div class="card">
-        <h1><%= NomNomLab_WAPP.Ico.Tag("🍽️") %> <asp:Literal ID="litTitle" runat="server" /></h1>
+        <h1><%= NomNomLab_WAPP.Ico.File("shallow-pan-of-food") %> <asp:Literal ID="litTitle" runat="server" /></h1>
         <p class="muted">Serves <asp:Literal ID="litServings" runat="server" /></p>
 
         <h3>Ingredients</h3>
@@ -19,7 +19,7 @@
     </div>
 
     <p class="center no-print">
-        <button type="button" class="btn big" onclick="window.print()"><%= NomNomLab_WAPP.Ico.Tag("🖨️") %> Print</button>
+        <button type="button" class="btn big" onclick="window.print()"><%= NomNomLab_WAPP.Ico.File("printer") %> Print</button>
     </p>
 
 </asp:Content>

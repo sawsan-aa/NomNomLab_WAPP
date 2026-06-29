@@ -140,7 +140,7 @@ namespace NomNomLab_WAPP.Kid
 
                 review.Append("<div class='question'>");
                 review.Append("<p><b>" + HttpUtility.HtmlEncode(row["Text"].ToString()) + "</b></p>");
-                review.Append("<p>" + (right ? Ico.Tag("✅") + " Correct!" : "The answer was: " +
+                review.Append("<p>" + (right ? Ico.File("tick") + " Correct!" : "The answer was: " +
                     HttpUtility.HtmlEncode(options[correctIndex])) + "</p>");
                 if (row["Explanation"] != DBNull.Value)
                 {
@@ -159,7 +159,7 @@ namespace NomNomLab_WAPP.Kid
             // build the result screen
             StringBuilder res = new StringBuilder();
             res.Append("<div class='card center'>");
-            res.Append("<h2>" + (passed ? "You passed! " + Ico.Tag("🎉") : "Keep trying!") + "</h2>");
+            res.Append("<h2>" + (passed ? "You passed! " + Ico.File("star") : "Keep trying!") + "</h2>");
             res.Append("<p style='font-size:24px'>Score: " + score + "%</p>");
             res.Append("</div>");
             res.Append(review.ToString());
