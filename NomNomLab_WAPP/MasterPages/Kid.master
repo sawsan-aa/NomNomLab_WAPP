@@ -16,8 +16,35 @@
             <span>Hi <%= System.Web.HttpUtility.HtmlEncode(KidName) %>!</span>
             <span class="stat"><%= NomNomLab_WAPP.Ico.Tag("⭐") %> <%= Points %></span>
             <span class="stat"><%= NomNomLab_WAPP.Ico.Tag("🔥") %> <%= Streak %></span>
-            <span class="right"><a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a></span>
+            <span class="right">
+                <button type="button" id="readBtn" class="btn grey" onclick="toggleRead()" title="Read aloud" style="padding:6px 10px;margin-right:6px">
+                    <img id="readIco" src='<%= ResolveUrl("~/Icons/speaker-on-volume.ico") %>' alt="read aloud" style="height:22px;vertical-align:-0.2em" />
+                </button>
+                <a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a>
+            </span>
         </div>
+        <script type="text/javascript">
+            // read-aloud / mute toggle for kids (uses the browser's text to speech)
+            var readOn = false;
+            var READ_ICONS = '<%= ResolveUrl("~/Icons/") %>';
+            function toggleRead() {
+                var ico = document.getElementById('readIco');
+                if (!('speechSynthesis' in window)) { alert('Sorry, read aloud is not supported on this browser.'); return; }
+                if (!readOn) {
+                    var main = document.querySelector('.kid-body');
+                    var text = main ? main.innerText : document.body.innerText;
+                    var u = new SpeechSynthesisUtterance(text);
+                    u.rate = 0.9;
+                    u.onend = function () { readOn = false; ico.src = READ_ICONS + 'speaker-on-volume.ico'; };
+                    window.speechSynthesis.cancel();
+                    window.speechSynthesis.speak(u);
+                    readOn = true; ico.src = READ_ICONS + 'muted-speaker.ico';
+                } else {
+                    window.speechSynthesis.cancel();
+                    readOn = false; ico.src = READ_ICONS + 'speaker-on-volume.ico';
+                }
+            }
+        </script>
 
         <div class="kid-body">
             <div class="page">

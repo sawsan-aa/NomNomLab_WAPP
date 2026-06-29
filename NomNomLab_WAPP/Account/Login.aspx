@@ -1,7 +1,7 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Public.master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="NomNomLab_WAPP.Account.Login" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h2 class="center">Log in</h2>
+    <h2 class="center"><%= NomNomLab_WAPP.Ico.FilePx("bust_in_silhouette", 28) %> Log in</h2>
 
     <asp:Label ID="lblMsg" runat="server" CssClass="ok" Visible="false" />
     <asp:Label ID="lblError" runat="server" CssClass="error" />

@@ -382,6 +382,46 @@ INSERT INTO QuizQuestions (QuestionId, QuizId, Text, Options, CorrectIndex, Expl
  (19,8,'A good junior chef always?','Skips safety|Asks an adult when needed|Makes a mess and leaves',1,'Stay safe and tidy.');
 SET IDENTITY_INSERT QuizQuestions OFF;
 
+-- extra fun cooking sessions (these use the remaining food icons)
+SET IDENTITY_INSERT Sessions ON;
+INSERT INTO Sessions (SessionId, LabId, OrderNo, Title, Summary, Type, RequiresParentVerification, AllowsDishPhoto, LockedByAdmin, AuthorChefId, IconName) VALUES
+ (14,2,4,'Fruit Smoothie','Blend a cool fruity drink.','activeCooking',1,1,0,2,'cup-with-straw'),
+ (15,2,5,'No-Bake Cookies','Make cookies with no oven.','activeCooking',1,1,0,2,'cookie'),
+ (16,2,6,'Chocolate Treat','A little chocolate snack.','activeCooking',1,1,0,2,'chocolate-bar'),
+ (17,3,4,'Fluffy Pancakes','Cook pancakes with an adult.','activeCooking',1,1,0,2,'pancakes'),
+ (18,3,5,'Easy Pasta','Boil and mix simple pasta.','activeCooking',1,1,0,2,'pasta'),
+ (19,4,4,'Mini Burger','Build a tiny burger.','activeCooking',1,1,0,2,'burger'),
+ (20,4,5,'Decorate a Cupcake','Decorate a sweet cupcake.','activeCooking',1,1,0,2,'cupcake');
+SET IDENTITY_INSERT Sessions OFF;
+
+SET IDENTITY_INSERT Recipes ON;
+INSERT INTO Recipes (RecipeId, SessionId, Title, Servings) VALUES
+ (8,14,'Fruit Smoothie',1),(9,15,'No-Bake Cookies',2),(10,16,'Chocolate Treat',1),
+ (11,17,'Fluffy Pancakes',2),(12,18,'Easy Pasta',1),(13,19,'Mini Burger',1),(14,20,'Cupcake',1);
+SET IDENTITY_INSERT Recipes OFF;
+
+SET IDENTITY_INSERT RecipeIngredients ON;
+INSERT INTO RecipeIngredients (IngredientId, RecipeId, Name, Amount, Unit) VALUES
+ (22,8,'Banana','1','piece'),(23,8,'Milk','1','cup'),(24,8,'Berries','1','handful'),
+ (25,9,'Oats','1','cup'),(26,9,'Honey','2','spoons'),(27,9,'Cocoa','1','spoon'),
+ (28,10,'Chocolate','2','squares'),(29,10,'Banana','1','piece'),
+ (30,11,'Flour','1','cup'),(31,11,'Egg','1','piece'),(32,11,'Milk','1','cup'),
+ (33,12,'Pasta','1','cup'),(34,12,'Tomato sauce','3','spoons'),
+ (35,13,'Bun','1','piece'),(36,13,'Patty','1','piece'),(37,13,'Lettuce','1','leaf'),
+ (38,14,'Cupcake','1','piece'),(39,14,'Frosting','1','spoon'),(40,14,'Sprinkles','1','pinch');
+SET IDENTITY_INSERT RecipeIngredients OFF;
+
+SET IDENTITY_INSERT StepVideos ON;
+INSERT INTO StepVideos (StepId, SessionId, OrderNo, StepText, VideoUrl, IllustrationRef) VALUES
+ (14,14,1,'Put fruit and milk in a blender.','','green-salad'),(15,14,2,'Ask an adult to blend it.','','cup-with-straw'),
+ (16,15,1,'Mix oats, honey and cocoa.','','pot-of-food'),(17,15,2,'Roll into balls and chill.','','cookie'),
+ (18,16,1,'Melt a little chocolate with an adult.','','fire'),(19,16,2,'Dip a banana and let it set.','','chocolate-bar'),
+ (20,17,1,'Mix flour, egg and milk.','','pot-of-food'),(21,17,2,'Ask an adult to cook the pancakes.','','pancakes'),
+ (22,18,1,'Ask an adult to boil the pasta.','','fire'),(23,18,2,'Mix in the tomato sauce.','','pasta'),
+ (24,19,1,'Cook the patty with an adult.','','fire'),(25,19,2,'Build the burger in the bun.','','burger'),
+ (26,20,1,'Spread frosting on the cupcake.','','cupcake'),(27,20,2,'Add sprinkles on top.','','cupcake');
+SET IDENTITY_INSERT StepVideos OFF;
+
 -- give Kiddo Kim (kid id 4) some progress so the demo looks alive
 INSERT INTO Progress (KidId, SessionId, QuizId, Status, QuizScore, CompletedAt) VALUES
  (4,1,NULL,'completed',NULL,GETDATE()),

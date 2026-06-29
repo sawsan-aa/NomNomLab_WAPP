@@ -15,6 +15,14 @@
             <div class="public-card">
                 <div class="logo"><%= NomNomLab_WAPP.Ico.FilePx("fox", 30) %> Nom Nom Lab</div>
                 <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+                <div class="center" style="margin-top:20px;opacity:0.55">
+                    <%= NomNomLab_WAPP.Ico.FilePx("pizza", 24) %>
+                    <%= NomNomLab_WAPP.Ico.FilePx("burger", 24) %>
+                    <%= NomNomLab_WAPP.Ico.FilePx("pancakes", 24) %>
+                    <%= NomNomLab_WAPP.Ico.FilePx("cupcake", 24) %>
+                    <%= NomNomLab_WAPP.Ico.FilePx("cookie", 24) %>
+                    <%= NomNomLab_WAPP.Ico.FilePx("pasta", 24) %>
+                </div>
             </div>
         </div>
     </form>

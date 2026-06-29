@@ -11,6 +11,9 @@
     <asp:GridView ID="gvUsers" runat="server" CssClass="grid" AutoGenerateColumns="false"
         DataKeyNames="UserId" OnRowCommand="gvUsers_RowCommand">
         <Columns>
+            <asp:TemplateField>
+                <ItemTemplate><%# NomNomLab_WAPP.Ico.FilePx("bust_in_silhouette", 22) %></ItemTemplate>
+            </asp:TemplateField>
             <asp:BoundField DataField="Name" HeaderText="Name" />
             <asp:BoundField DataField="Email" HeaderText="Email" />
             <asp:BoundField DataField="Role" HeaderText="Role" />
