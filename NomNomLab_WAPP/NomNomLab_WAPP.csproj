@@ -277,15 +277,16 @@
       <DependentUpon>Inbox.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="Chef\Author.aspx.cs">
-      <DependentUpon>Author.aspx</DependentUpon>
+    <Compile Include="Chef\Recipes.aspx.cs">
+      <DependentUpon>Recipes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="Chef\Dashboard.aspx" />
     <Content Include="Chef\Review.aspx" />
     <Content Include="Chef\Inbox.aspx" />
-    <Content Include="Chef\Author.aspx" />
+    <Content Include="Chef\Recipes.aspx" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
