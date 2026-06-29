@@ -9,12 +9,6 @@ namespace NomNomLab_WAPP.Account
 {
     public partial class Login : Page
     {
-        protected TextBox txtEmail;
-        protected TextBox txtPassword;
-        protected CheckBox chkRemember;
-        protected Label lblError;
-        protected Label lblMsg;
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)

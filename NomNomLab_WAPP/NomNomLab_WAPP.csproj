@@ -385,6 +385,14 @@
     <Content Include="Icons\woman.ico" />
     <Content Include="Icons\yogurt.ico" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Account\Login.aspx.designer.cs"><DependentUpon>Login.aspx</DependentUpon></Compile>
+    <Compile Include="Account\Register.aspx.designer.cs"><DependentUpon>Register.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Lab.aspx.designer.cs"><DependentUpon>Lab.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Certificate.aspx.designer.cs"><DependentUpon>Certificate.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\PrintRecipe.aspx.designer.cs"><DependentUpon>PrintRecipe.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Gallery.aspx.designer.cs"><DependentUpon>Gallery.aspx</DependentUpon></Compile>
+  </ItemGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>

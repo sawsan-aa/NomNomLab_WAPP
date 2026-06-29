@@ -5,9 +5,9 @@
         <div><%= NomNomLab_WAPP.Ico.FilePx("trophy", 60) %></div>
         <h1 style="color:#D8492B">Junior Chef Certificate</h1>
         <p style="font-size:20px">This certifies that</p>
-        <h2><asp:Literal ID="litName" runat="server" /></h2>
+        <h2><asp:Label ID="lblName" runat="server" /></h2>
         <p style="font-size:20px">has finished all four Labs at Nom Nom Lab!</p>
-        <p class="muted">Date: <asp:Literal ID="litDate" runat="server" /></p>
+        <p class="muted">Date: <asp:Label ID="lblDate" runat="server" /></p>
         <div><%= NomNomLab_WAPP.Ico.FilePx("fox",40) %> <%= NomNomLab_WAPP.Ico.FilePx("star",40) %> <%= NomNomLab_WAPP.Ico.FilePx("shallow-pan-of-food",40) %></div>
     </div>
 

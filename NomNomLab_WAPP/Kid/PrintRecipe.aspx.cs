@@ -8,11 +8,6 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class PrintRecipe : Page
     {
-        protected Literal litTitle;
-        protected Literal litServings;
-        protected Repeater rptIngredients;
-        protected Repeater rptSteps;
-
         protected void Page_Load(object sender, EventArgs e)
         {
             int recipeId;

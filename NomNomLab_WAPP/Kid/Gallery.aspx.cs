@@ -1,16 +1,11 @@
 using System;
 using System.Data;
-using System.Text;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace NomNomLab_WAPP.Kid
 {
     public partial class Gallery : Page
     {
-        protected Literal litDishes;
-
         protected void Page_Load(object sender, EventArgs e)
         {
             DataTable dt = Db.GetTable(
@@ -21,42 +16,31 @@ namespace NomNomLab_WAPP.Kid
 
             if (dt.Rows.Count == 0)
             {
-                litDishes.Text = "<p>You have not made any dishes yet. Go cook something! " + Ico.File("shallow-pan-of-food") + "</p>";
+                lblEmpty.Visible = true;
+                lblEmpty.Text = "You have not made any dishes yet. Go cook something! " + Ico.File("shallow-pan-of-food");
                 return;
             }
 
-            StringBuilder sb = new StringBuilder();
+            // add the bits the page shows so the markup stays simple
+            dt.Columns.Add("PhotoUrl", typeof(string));
+            dt.Columns.Add("Verified", typeof(bool));
+            dt.Columns.Add("Stars", typeof(string));
+            dt.Columns.Add("Comment", typeof(string));
+            dt.Columns.Add("Chef", typeof(string));
+
             foreach (DataRow row in dt.Rows)
             {
-                string title = HttpUtility.HtmlEncode(row["Title"].ToString());
-                string photo = ResolveUrl(row["PhotoPath"].ToString());
-                string status = row["Status"].ToString();
-
-                sb.Append("<div class='dish'>");
-                sb.Append("<img src='" + photo + "' alt='" + title + "' />");
-                sb.Append("<h4>" + title + "</h4>");
-
-                if (status == "verified")
-                {
-                    sb.Append("<p class='stars'>" + Stars(row["ParentRating"]) + "</p>");
-                    if (row["ParentComment"] != DBNull.Value)
-                        sb.Append("<p>" + HttpUtility.HtmlEncode(row["ParentComment"].ToString()) + "</p>");
-                    if (row["ChefFeedback"] != DBNull.Value)
-                        sb.Append("<p class='muted'>" + Ico.File("cook_Male") + " " + HttpUtility.HtmlEncode(row["ChefFeedback"].ToString()) + "</p>");
-                }
-                else
-                {
-                    sb.Append("<p class='muted'>" + Ico.File("timer-clock") + " Waiting for a grown up to check it.</p>");
-                }
-                sb.Append("</div>");
+                row["PhotoUrl"] = ResolveUrl(row["PhotoPath"].ToString());
+                bool verified = row["Status"].ToString() == "verified";
+                row["Verified"] = verified;
+                int rating = row["ParentRating"] == DBNull.Value ? 0 : Convert.ToInt32(row["ParentRating"]);
+                row["Stars"] = verified ? Ico.Stars(rating) : "";
+                row["Comment"] = row["ParentComment"] == DBNull.Value ? "" : row["ParentComment"].ToString();
+                row["Chef"] = row["ChefFeedback"] == DBNull.Value ? "" : row["ChefFeedback"].ToString();
             }
-            litDishes.Text = sb.ToString();
-        }
 
-        private string Stars(object rating)
-        {
-            if (rating == DBNull.Value) return "";
-            return Ico.Stars(Convert.ToInt32(rating));
+            rptDishes.DataSource = dt;
+            rptDishes.DataBind();
         }
     }
 }

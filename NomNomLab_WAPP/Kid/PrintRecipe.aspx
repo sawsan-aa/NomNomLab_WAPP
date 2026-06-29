@@ -2,8 +2,8 @@
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
     <div class="card">
-        <h1><%= NomNomLab_WAPP.Ico.File("shallow-pan-of-food") %> <asp:Literal ID="litTitle" runat="server" /></h1>
-        <p class="muted">Serves <asp:Literal ID="litServings" runat="server" /></p>
+        <h1><%= NomNomLab_WAPP.Ico.File("shallow-pan-of-food") %> <asp:Label ID="litTitle" runat="server" /></h1>
+        <p class="muted">Serves <asp:Label ID="litServings" runat="server" /></p>
 
         <h3>Ingredients</h3>
         <asp:Repeater ID="rptIngredients" runat="server">

@@ -6,16 +6,6 @@ namespace NomNomLab_WAPP.Account
 {
     public partial class Register : Page
     {
-        protected DropDownList ddlRole;
-        protected TextBox txtName;
-        protected TextBox txtEmail;
-        protected TextBox txtPassword;
-        protected TextBox txtConfirm;
-        protected DropDownList ddlAvatar;
-        protected TextBox txtAge;
-        protected TextBox txtParentEmail;
-        protected Label lblError;
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack && User.Identity.IsAuthenticated)
