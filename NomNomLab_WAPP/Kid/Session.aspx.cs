@@ -193,14 +193,13 @@ namespace NomNomLab_WAPP.Kid
             BindChat();
         }
 
-        // kid typed their own message
+        // kid typed their own message - no auto-reply, the real parent answers this one
         protected void btnSend_Click(object sender, EventArgs e)
         {
             string msg = txtChat.Text.Trim();
             if (msg != "")
             {
                 Chat.Send(Current.UserId, "kid", msg);
-                Chat.Send(Current.UserId, "parent", "Thanks for telling me! Be careful and have fun cooking.");
                 txtChat.Text = "";
             }
             BindChat();
