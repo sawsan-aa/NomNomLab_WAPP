@@ -146,6 +146,13 @@ CREATE TABLE Progress (
     CompletedAt DATETIME NOT NULL DEFAULT GETDATE()
 );
 
+-- when an admin unlocks a locked lesson for one specific kid, we add a row here
+CREATE TABLE KidUnlocks (
+    KidId INT NOT NULL,
+    SessionId INT NOT NULL,
+    PRIMARY KEY (KidId, SessionId)
+);
+
 CREATE TABLE DishSubmissions (
     SubmissionId INT IDENTITY(1,1) PRIMARY KEY,
     KidId INT NOT NULL,

@@ -11,6 +11,7 @@ namespace NomNomLab_WAPP.Kid
     {
         protected Literal litLabs;
         protected Literal litCert;
+        protected Literal litUnlocked;
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -24,6 +25,24 @@ namespace NomNomLab_WAPP.Kid
                     "🏆 You finished every lab! " +
                     "<a class='btn' href='" + ResolveUrl("~/Kid/Certificate.aspx") + "'>Get my certificate</a>" +
                     "</div>";
+            }
+
+            // lessons an admin unlocked just for this kid (so they can always be reached)
+            DataTable special = Db.GetTable(
+                "SELECT s.SessionId, s.Title FROM KidUnlocks u JOIN Sessions s ON u.SessionId = s.SessionId " +
+                "WHERE u.KidId=@k ORDER BY s.Title", Db.P("@k", kid));
+            if (special.Rows.Count > 0)
+            {
+                StringBuilder us = new StringBuilder();
+                us.Append("<div class='card' style='background:#e8fff0'><h3>🔓 Unlocked just for you</h3>");
+                foreach (DataRow r in special.Rows)
+                {
+                    us.Append("<div class='session-row'><span style='flex:1'>" +
+                        HttpUtility.HtmlEncode(r["Title"].ToString()) + "</span>" +
+                        "<a class='btn' href='" + ResolveUrl("~/Kid/Session.aspx?id=" + r["SessionId"]) + "'>Start</a></div>");
+                }
+                us.Append("</div>");
+                litUnlocked.Text = us.ToString();
             }
 
             DataTable labs = Db.GetTable(

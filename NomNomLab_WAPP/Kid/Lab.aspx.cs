@@ -24,7 +24,8 @@ namespace NomNomLab_WAPP.Kid
             }
 
             // safety: don't let a kid open a lab that is locked for them
-            if (!Gamification.IsLabUnlocked(kid, labId))
+            // (unless the admin unlocked one of its sessions just for this kid)
+            if (!Gamification.IsLabUnlocked(kid, labId) && !Gamification.KidHasOverrideInLab(kid, labId))
             {
                 Response.Redirect("~/Kid/Path.aspx");
                 return;
@@ -50,20 +51,20 @@ namespace NomNomLab_WAPP.Kid
                 string type = s["Type"].ToString();
                 string icon = type == "activeCooking" ? "🍳" : "🎮";
                 bool done = Gamification.IsSessionDone(kid, sid);
-                bool locked = Convert.ToBoolean(s["LockedByAdmin"]);
+                bool canOpen = Gamification.CanKidOpenSession(kid, sid);
 
                 sb.Append("<div class='session-row'>");
                 sb.Append("<span>" + icon + "</span>");
                 sb.Append("<span style='flex:1'>" + title + "</span>");
                 if (done) sb.Append("<span class='done'>✓ done</span> ");
-                if (locked)
-                {
-                    sb.Append("<span class='lock'>🔒 locked</span>");
-                }
-                else
+                if (canOpen)
                 {
                     sb.Append("<a class='btn' href='" + ResolveUrl("~/Kid/Session.aspx?id=" + sid) + "'>" +
                               (done ? "Play again" : "Start") + "</a>");
+                }
+                else
+                {
+                    sb.Append("<span class='lock'>🔒 locked</span>");
                 }
                 sb.Append("</div>");
             }

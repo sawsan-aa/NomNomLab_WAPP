@@ -109,6 +109,40 @@ namespace NomNomLab_WAPP
             return total > 0 && passed >= total;
         }
 
+        // ---------------- admin per-kid unlocks ----------------
+
+        // has an admin unlocked this exact session just for this kid?
+        public static bool HasSessionOverride(int kidId, int sessionId)
+        {
+            object o = Db.GetValue("SELECT COUNT(*) FROM KidUnlocks WHERE KidId=@k AND SessionId=@s",
+                Db.P("@k", kidId), Db.P("@s", sessionId));
+            return Convert.ToInt32(o) > 0;
+        }
+
+        // can this kid open this session right now?
+        public static bool CanKidOpenSession(int kidId, int sessionId)
+        {
+            // an admin override always wins
+            if (HasSessionOverride(kidId, sessionId)) return true;
+
+            DataTable s = Db.GetTable("SELECT LabId, LockedByAdmin FROM Sessions WHERE SessionId=@s",
+                Db.P("@s", sessionId));
+            if (s.Rows.Count == 0) return false;
+
+            if (Convert.ToBoolean(s.Rows[0]["LockedByAdmin"])) return false;
+            return IsLabUnlocked(kidId, Convert.ToInt32(s.Rows[0]["LabId"]));
+        }
+
+        // does the kid have at least one admin-unlocked session inside this lab?
+        public static bool KidHasOverrideInLab(int kidId, int labId)
+        {
+            object o = Db.GetValue(
+                "SELECT COUNT(*) FROM KidUnlocks u JOIN Sessions s ON u.SessionId = s.SessionId " +
+                "WHERE u.KidId=@k AND s.LabId=@l",
+                Db.P("@k", kidId), Db.P("@l", labId));
+            return Convert.ToInt32(o) > 0;
+        }
+
         // ---------------- writing progress ----------------
 
         public static void CompleteSession(int kidId, int sessionId)

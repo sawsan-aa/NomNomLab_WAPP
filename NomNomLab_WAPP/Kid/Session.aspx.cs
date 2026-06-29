@@ -59,17 +59,11 @@ namespace NomNomLab_WAPP.Kid
             DataRow row = s.Rows[0];
             int labId = Convert.ToInt32(row["LabId"]);
 
-            // safety check - lab must be unlocked for this kid
-            if (!Gamification.IsLabUnlocked(kid, labId))
+            // safety check - the kid must be allowed to open this session
+            // (lab unlocked + not locked, OR the admin unlocked it just for them)
+            if (!Gamification.CanKidOpenSession(kid, sid))
             {
                 Response.Redirect("~/Kid/Path.aspx");
-                return;
-            }
-
-            // admin may have locked this single session
-            if (Convert.ToBoolean(row["LockedByAdmin"]))
-            {
-                Response.Redirect("~/Kid/Lab.aspx?id=" + labId);
                 return;
             }
 

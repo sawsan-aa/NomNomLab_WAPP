@@ -2,5 +2,6 @@
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
     <h2>My Learning Path 🗺️</h2>
     <asp:Literal ID="litCert" runat="server" />
+    <asp:Literal ID="litUnlocked" runat="server" />
     <asp:Literal ID="litLabs" runat="server" />
 </asp:Content>
