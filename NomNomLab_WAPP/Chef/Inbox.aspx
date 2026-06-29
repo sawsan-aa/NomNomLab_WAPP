@@ -1,7 +1,7 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Chef.master" AutoEventWireup="true" CodeBehind="Inbox.aspx.cs" Inherits="NomNomLab_WAPP.Chef.Inbox" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h2>Inbox</h2>
+    <h2><%= NomNomLab_WAPP.Ico.File("envelope") %> Inbox</h2>
 
     <asp:Label ID="lblDone" runat="server" CssClass="ok" Visible="false" Text="Reply sent!" />
 

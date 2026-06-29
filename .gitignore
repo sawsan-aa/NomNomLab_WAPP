@@ -364,3 +364,6 @@ FodyWeavers.xsd
 # Uploaded dish photos are runtime data - keep only the folder readme
 NomNomLab_WAPP/Uploads/*
 !NomNomLab_WAPP/Uploads/readme.txt
+
+# icon source archive
+NomNomLab_WAPP/Icons/*.zip

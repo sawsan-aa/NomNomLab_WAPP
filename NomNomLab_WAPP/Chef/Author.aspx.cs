@@ -64,8 +64,8 @@ namespace NomNomLab_WAPP.Chef
 
             // insert the session and get its new id back
             int sessionId = Convert.ToInt32(Db.GetValue(
-                "INSERT INTO Sessions (LabId, OrderNo, Title, Summary, Type, RequiresParentVerification, AllowsDishPhoto, AuthorChefId) " +
-                "VALUES (@l,@o,@t,@s,'activeCooking',@rv,@ap,@chef); SELECT CAST(SCOPE_IDENTITY() AS INT);",
+                "INSERT INTO Sessions (LabId, OrderNo, Title, Summary, Type, RequiresParentVerification, AllowsDishPhoto, AuthorChefId, IconName) " +
+                "VALUES (@l,@o,@t,@s,'activeCooking',@rv,@ap,@chef,'shallow-pan-of-food'); SELECT CAST(SCOPE_IDENTITY() AS INT);",
                 Db.P("@l", labId),
                 Db.P("@o", nextOrder),
                 Db.P("@t", txtTitle.Text.Trim()),
@@ -110,7 +110,7 @@ namespace NomNomLab_WAPP.Chef
         private int AddStep(int sessionId, TextBox step, int order)
         {
             if (step.Text.Trim() == "") return order;
-            Db.Run("INSERT INTO StepVideos (SessionId, OrderNo, StepText, IllustrationRef) VALUES (@s,@o,@t,'🍳')",
+            Db.Run("INSERT INTO StepVideos (SessionId, OrderNo, StepText, IllustrationRef) VALUES (@s,@o,@t,'shallow-pan-of-food')",
                 Db.P("@s", sessionId), Db.P("@o", order), Db.P("@t", step.Text.Trim()));
             return order + 1;
         }

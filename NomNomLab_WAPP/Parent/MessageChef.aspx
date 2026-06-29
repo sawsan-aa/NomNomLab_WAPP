@@ -1,7 +1,7 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Parent.master" AutoEventWireup="true" CodeBehind="MessageChef.aspx.cs" Inherits="NomNomLab_WAPP.Parent.MessageChef" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h2>Message the Chef</h2>
+    <h2><%= NomNomLab_WAPP.Ico.File("envelope") %> Message the Chef</h2>
 
     <asp:Label ID="lblSent" runat="server" CssClass="ok" Visible="false" Text="Message sent to the chef!" />
 

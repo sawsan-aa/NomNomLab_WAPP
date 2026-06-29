@@ -40,7 +40,7 @@ namespace NomNomLab_WAPP.Kid
             litTitle.Text = HttpUtility.HtmlEncode(lab.Rows[0]["Title"].ToString());
 
             DataTable sessions = Db.GetTable(
-                "SELECT SessionId, Title, Type, LockedByAdmin FROM Sessions WHERE LabId=@l ORDER BY OrderNo",
+                "SELECT SessionId, Title, Type, LockedByAdmin, IconName FROM Sessions WHERE LabId=@l ORDER BY OrderNo",
                 Db.P("@l", labId));
 
             StringBuilder sb = new StringBuilder();
@@ -49,7 +49,11 @@ namespace NomNomLab_WAPP.Kid
                 int sid = Convert.ToInt32(s["SessionId"]);
                 string title = HttpUtility.HtmlEncode(s["Title"].ToString());
                 string type = s["Type"].ToString();
-                string icon = type == "activeCooking" ? Ico.Tag("🍳") : Ico.Tag("🎮");
+                // use the session's own icon, or a sensible default
+                string iconName = s["IconName"] == DBNull.Value
+                    ? (type == "activeCooking" ? "shallow-pan-of-food" : "raised-hand")
+                    : s["IconName"].ToString();
+                string icon = Ico.FilePx(iconName, 26);
                 bool done = Gamification.IsSessionDone(kid, sid);
                 bool canOpen = Gamification.CanKidOpenSession(kid, sid);
 

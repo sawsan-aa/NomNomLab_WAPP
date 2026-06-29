@@ -35,7 +35,7 @@
             <asp:Repeater ID="rptSteps" runat="server">
                 <ItemTemplate>
                     <div class="session-row">
-                        <span style="font-size:22px"><%# NomNomLab_WAPP.Ico.Tag(Eval("IllustrationRef").ToString()) %></span>
+                        <span><%# NomNomLab_WAPP.Ico.File(Eval("IllustrationRef").ToString()) %></span>
                         <span style="flex:1"><%# Server.HtmlEncode(Eval("StepText").ToString()) %></span>
                     </div>
                 </ItemTemplate>

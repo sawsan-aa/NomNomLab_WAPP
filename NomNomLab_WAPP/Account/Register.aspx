@@ -63,6 +63,10 @@
             <asp:ListItem Value="frog">Frog</asp:ListItem>
             <asp:ListItem Value="penguin">Penguin</asp:ListItem>
             <asp:ListItem Value="unicorn">Unicorn</asp:ListItem>
+            <asp:ListItem Value="dino">Dino</asp:ListItem>
+            <asp:ListItem Value="alien">Alien</asp:ListItem>
+            <asp:ListItem Value="robot">Robot</asp:ListItem>
+            <asp:ListItem Value="butterfly">Butterfly</asp:ListItem>
         </asp:DropDownList>
     </div>
 

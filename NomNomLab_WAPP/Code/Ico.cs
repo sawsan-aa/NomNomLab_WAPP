@@ -101,11 +101,13 @@ namespace NomNomLab_WAPP
             { "\U0001F368", "yogurt" },
         };
 
-        private static string Build(string file, string cssClass, int px)
+        // Build an <img>. The height is written inline (in px) so the size never
+        // depends on a stylesheet that might be cached by the browser.
+        private static string Build(string file, int px)
         {
-            string url = VirtualPathUtility.ToAbsolute("~/Icons/" + file + ".png");
-            string style = px > 0 ? " style='height:" + px + "px'" : "";
-            return "<img src='" + url + "' class='" + cssClass + "' alt=''" + style + " />";
+            string url = VirtualPathUtility.ToAbsolute("~/Icons/" + file + ".ico");
+            return "<img src='" + url + "' alt='' style='height:" + px +
+                   "px;width:auto;vertical-align:-0.2em' />";
         }
 
         // emoji -> small inline icon (falls back to the emoji text if unknown)
@@ -113,7 +115,7 @@ namespace NomNomLab_WAPP
         {
             string file = Lookup(emoji);
             if (file == null) return HttpUtility.HtmlEncode(emoji);
-            return Build(file, "iimg", 0);
+            return Build(file, 22);
         }
 
         // emoji -> bigger inline icon
@@ -121,31 +123,32 @@ namespace NomNomLab_WAPP
         {
             string file = Lookup(emoji);
             if (file == null) return HttpUtility.HtmlEncode(emoji);
-            return Build(file, "iimg-lg", 0);
+            return Build(file, 30);
         }
 
-        // when we already store the file name itself (e.g. avatars)
+        // when we already store the file name itself (e.g. avatars, lab/badge icons)
         public static string File(string name)
         {
             if (string.IsNullOrEmpty(name)) return "";
-            return Build(name, "iimg", 0);
+            return Build(name, 22);
         }
 
         public static string FilePx(string name, int px)
         {
             if (string.IsNullOrEmpty(name)) return "";
-            return Build(name, "iimg", px);
+            return Build(name, px);
         }
 
         // a row of 5 star pictures, filled up to 'rating'
         public static string Stars(int rating)
         {
-            string url = VirtualPathUtility.ToAbsolute("~/Icons/star.png");
+            string url = VirtualPathUtility.ToAbsolute("~/Icons/star.ico");
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < 5; i++)
             {
-                string dim = i < rating ? "" : " style='opacity:0.25'";
-                sb.Append("<img src='" + url + "' class='iimg'" + dim + " alt='' />");
+                string dim = i < rating ? "" : "opacity:0.25;";
+                sb.Append("<img src='" + url + "' alt='' style='" + dim +
+                          "height:20px;width:auto;vertical-align:-0.2em' />");
             }
             return sb.ToString();
         }

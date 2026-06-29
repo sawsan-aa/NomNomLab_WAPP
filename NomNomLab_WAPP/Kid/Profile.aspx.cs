@@ -19,7 +19,8 @@ namespace NomNomLab_WAPP.Kid
 
         // the only avatars a kid is allowed to pick (icon file names)
         private static readonly string[] AllowedAvatars =
-            { "fox", "cat", "dog", "panda", "tiger", "lion", "frog", "penguin", "unicorn" };
+            { "fox", "cat", "dog", "panda", "tiger", "lion", "frog", "penguin", "unicorn",
+              "dino", "alien", "robot", "butterfly", "child", "man", "woman" };
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -56,7 +57,7 @@ namespace NomNomLab_WAPP.Kid
                 bool has = Gamification.HasBadge(Current.UserId, badgeId);
 
                 sb.Append("<div class='badge-item" + (has ? "" : " locked") + "'>");
-                sb.Append("<div class='ico'>" + Ico.Big(b["IconName"].ToString()) + "</div>");
+                sb.Append("<div class='ico'>" + Ico.FilePx(b["IconName"].ToString(), 40) + "</div>");
                 sb.Append("<div><b>" + HttpUtility.HtmlEncode(b["Title"].ToString()) + "</b></div>");
                 sb.Append("<div class='muted' style='font-size:12px'>" +
                     HttpUtility.HtmlEncode(b["Description"].ToString()) + "</div>");

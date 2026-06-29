@@ -70,7 +70,7 @@ namespace NomNomLab_WAPP.Kid
                 if (unlocked)
                 {
                     sb.Append("<div class='lab' style='background:" + colour + "'>");
-                    sb.Append("<div class='ico'>" + Ico.Big(icon) + "</div>");
+                    sb.Append("<div class='ico'>" + Ico.FilePx(icon, 44) + "</div>");
                     sb.Append("<h3>" + title + (passed ? " " + Ico.Tag("⭐") : "") + "</h3>");
                     sb.Append("<p>" + desc + "</p>");
                     sb.Append("<p>Sessions done: " + done + " / " + total + "</p>");

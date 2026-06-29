@@ -14,7 +14,7 @@ REM remove old database files so we can make a fresh one
 if exist "%DbPath%\NomNomLab.mdf" del "%DbPath%\NomNomLab.mdf"
 if exist "%DbPath%\NomNomLab_log.ldf" del "%DbPath%\NomNomLab_log.ldf"
 
-sqlcmd -S "(LocalDB)\MSSQLLocalDB" -i "%~dp0App_Data\Database.sql"
+sqlcmd -S "(LocalDB)\MSSQLLocalDB" -f 65001 -i "%~dp0App_Data\Database.sql"
 
 echo.
 echo Done. You can now run the website (press F5 in Visual Studio).

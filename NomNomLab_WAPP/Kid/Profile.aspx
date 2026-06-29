@@ -21,7 +21,23 @@
             <asp:ListItem Value="frog">Frog</asp:ListItem>
             <asp:ListItem Value="penguin">Penguin</asp:ListItem>
             <asp:ListItem Value="unicorn">Unicorn</asp:ListItem>
+            <asp:ListItem Value="dino">Dino</asp:ListItem>
+            <asp:ListItem Value="alien">Alien</asp:ListItem>
+            <asp:ListItem Value="robot">Robot</asp:ListItem>
+            <asp:ListItem Value="butterfly">Butterfly</asp:ListItem>
+            <asp:ListItem Value="child">Kid</asp:ListItem>
+            <asp:ListItem Value="man">Boy</asp:ListItem>
+            <asp:ListItem Value="woman">Girl</asp:ListItem>
         </asp:DropDownList>
+        <img id="avatarPreview" alt="" style="height:40px;vertical-align:middle;margin-left:8px" />
+        <script type="text/javascript">
+            (function () {
+                var dd = document.getElementById('<%= ddlAvatar.ClientID %>');
+                var pv = document.getElementById('avatarPreview');
+                function show() { pv.src = '<%= ResolveUrl("~/Icons/") %>' + dd.value + '.ico'; }
+                dd.onchange = show; show();
+            })();
+        </script>
         <asp:Button ID="btnAvatar" runat="server" CssClass="btn" Text="Save" OnClick="btnAvatar_Click" />
         <asp:Label ID="lblSaved" runat="server" CssClass="ok" Visible="false" Text="Saved!" />
     </div>

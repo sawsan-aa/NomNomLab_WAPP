@@ -53,7 +53,7 @@ namespace NomNomLab_WAPP.Parent
                 StringBuilder bs = new StringBuilder();
                 foreach (DataRow b in badges.Rows)
                 {
-                    bs.Append("<div class='badge-item'><div class='ico'>" + b["IconName"] + "</div><div>" +
+                    bs.Append("<div class='badge-item'><div class='ico'>" + Ico.FilePx(b["IconName"].ToString(), 36) + "</div><div>" +
                         HttpUtility.HtmlEncode(b["Title"].ToString()) + "</div></div>");
                 }
                 litBadges.Text = bs.ToString();

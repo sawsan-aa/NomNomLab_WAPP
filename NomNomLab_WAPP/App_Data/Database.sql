@@ -82,7 +82,8 @@ CREATE TABLE Sessions (
     RequiresParentVerification BIT NOT NULL DEFAULT 0,
     AllowsDishPhoto BIT NOT NULL DEFAULT 0,
     LockedByAdmin BIT NOT NULL DEFAULT 0,
-    AuthorChefId INT NULL
+    AuthorChefId INT NULL,
+    IconName NVARCHAR(40) NULL
 );
 
 CREATE TABLE Interactions (
@@ -224,22 +225,22 @@ SET IDENTITY_INSERT Users OFF;
 
 SET IDENTITY_INSERT Badges ON;
 INSERT INTO Badges (BadgeId, Title, Description, IconName, UnlockCondition) VALUES
- (1,'Safety Star','Finished the Kitchen Safety lessons','⭐','LAB_1'),
- (2,'Quiz Whiz','Got 100% on a quiz','🧠','PERFECT_QUIZ'),
- (3,'First Dish','Submitted your first dish photo','🍽️','FIRST_DISH'),
- (4,'Explorer Badge','Passed the Kitchen Explorer lab','🧭','LAB_1'),
- (5,'Cold Kitchen Badge','Passed the Cold Kitchen lab','❄️','LAB_2'),
- (6,'Warm Kitchen Badge','Passed the Warm Kitchen lab','🔥','LAB_3'),
- (7,'Junior Chef','Finished all four labs','🏆','ALL_LABS'),
- (8,'Streak Star','Kept a 3 day streak','🔥','STREAK_3');
+ (1,'Safety Star','Finished the Kitchen Safety lessons','star','LAB_1'),
+ (2,'Quiz Whiz','Got 100% on a quiz','brain','PERFECT_QUIZ'),
+ (3,'First Dish','Submitted your first dish photo','shallow-pan-of-food','FIRST_DISH'),
+ (4,'Explorer Badge','Passed the Kitchen Explorer lab','compass','LAB_1'),
+ (5,'Cold Kitchen Badge','Passed the Cold Kitchen lab','snowflake','LAB_2'),
+ (6,'Warm Kitchen Badge','Passed the Warm Kitchen lab','fire','LAB_3'),
+ (7,'Junior Chef','Finished all four labs','trophy','ALL_LABS'),
+ (8,'Streak Star','Kept a 3 day streak','fire','STREAK_3');
 SET IDENTITY_INSERT Badges OFF;
 
 SET IDENTITY_INSERT Labs ON;
 INSERT INTO Labs (LabId, Title, Description, OrderNo, ThemeColor, IconName, LockedByAdmin) VALUES
- (1,'Kitchen Explorer','Learn kitchen safety and tools.',1,'#4A90D9','🧭',0),
- (2,'Cold Kitchen','Measuring and no-cook recipes.',2,'#3FB6A8','❄️',0),
- (3,'Warm Kitchen','Using the oven and stove safely.',3,'#F0883E','🔥',0),
- (4,'Junior Chef','Put it all together!',4,'#9B6FD6','🏆',0);
+ (1,'Kitchen Explorer','Learn kitchen safety and tools.',1,'#4A90D9','compass',0),
+ (2,'Cold Kitchen','Measuring and no-cook recipes.',2,'#3FB6A8','snowflake',0),
+ (3,'Warm Kitchen','Using the oven and stove safely.',3,'#F0883E','fire',0),
+ (4,'Junior Chef','Put it all together!',4,'#9B6FD6','trophy',0);
 SET IDENTITY_INSERT Labs OFF;
 
 SET IDENTITY_INSERT Sessions ON;
@@ -262,6 +263,22 @@ INSERT INTO Sessions (SessionId, LabId, OrderNo, Title, Summary, Type, RequiresP
  (12,4,2,'Mini Pizza','Make your own mini pizza.','activeCooking',1,1,0,2),
  (13,4,3,'Final Challenge','Cook a dish all by yourself.','activeCooking',1,1,0,2);
 SET IDENTITY_INSERT Sessions OFF;
+
+-- per session icons
+UPDATE Sessions SET IconName='soap' WHERE SessionId=1;
+UPDATE Sessions SET IconName='knife' WHERE SessionId=2;
+UPDATE Sessions SET IconName='vest' WHERE SessionId=3;
+UPDATE Sessions SET IconName='green-salad' WHERE SessionId=4;
+UPDATE Sessions SET IconName='ruler' WHERE SessionId=5;
+UPDATE Sessions SET IconName='sandwich' WHERE SessionId=6;
+UPDATE Sessions SET IconName='yogurt' WHERE SessionId=7;
+UPDATE Sessions SET IconName='thermometer' WHERE SessionId=8;
+UPDATE Sessions SET IconName='shallow-pan-of-food' WHERE SessionId=9;
+UPDATE Sessions SET IconName='pot-of-food' WHERE SessionId=10;
+UPDATE Sessions SET IconName='compass' WHERE SessionId=11;
+UPDATE Sessions SET IconName='pizza' WHERE SessionId=12;
+UPDATE Sessions SET IconName='curry-rice' WHERE SessionId=13;
+
 
 SET IDENTITY_INSERT Interactions ON;
 INSERT INTO Interactions (InteractionId, SessionId, Kind, Prompt, DataJson) VALUES
@@ -311,19 +328,19 @@ SET IDENTITY_INSERT RecipeIngredients OFF;
 
 SET IDENTITY_INSERT StepVideos ON;
 INSERT INTO StepVideos (StepId, SessionId, OrderNo, StepText, VideoUrl, IllustrationRef) VALUES
- (1,4,1,'Wash all the fruit.','','🚰'),
- (2,4,2,'Ask an adult to help you cut the fruit into small pieces.','','🔪'),
- (3,4,3,'Put all the fruit in a bowl.','','🥣'),
- (4,4,4,'Drizzle a little honey and mix gently.','','🍯'),
- (5,6,1,'Lay out two slices of bread.','','🍞'),
- (6,6,2,'Add cheese, lettuce and tomato.','','🧀'),
- (7,6,3,'Close the sandwich and cut in half.','','🥪'),
- (8,9,1,'Crack the eggs into a bowl and add milk.','','🥚'),
- (9,9,2,'Ask an adult to heat butter in a pan.','','🍳'),
- (10,9,3,'Pour eggs in and stir slowly until soft.','','🥄'),
- (11,12,1,'Spread tomato sauce on the base.','','🍅'),
- (12,12,2,'Add cheese and your favourite toppings.','','🧀'),
- (13,12,3,'Ask an adult to bake until the cheese melts.','','🔥');
+ (1,4,1,'Wash all the fruit.','','potable-water'),
+ (2,4,2,'Ask an adult to help you cut the fruit into small pieces.','','knife'),
+ (3,4,3,'Put all the fruit in a bowl.','','pot-of-food'),
+ (4,4,4,'Drizzle a little honey and mix gently.','','pot-of-food'),
+ (5,6,1,'Lay out two slices of bread.','','sandwich'),
+ (6,6,2,'Add cheese, lettuce and tomato.','','sandwich'),
+ (7,6,3,'Close the sandwich and cut in half.','','sandwich'),
+ (8,9,1,'Crack the eggs into a bowl and add milk.','','shallow-pan-of-food'),
+ (9,9,2,'Ask an adult to heat butter in a pan.','','shallow-pan-of-food'),
+ (10,9,3,'Pour eggs in and stir slowly until soft.','','shallow-pan-of-food'),
+ (11,12,1,'Spread tomato sauce on the base.','','green-salad'),
+ (12,12,2,'Add cheese and your favourite toppings.','','sandwich'),
+ (13,12,3,'Ask an adult to bake until the cheese melts.','','fire');
 SET IDENTITY_INSERT StepVideos OFF;
 
 SET IDENTITY_INSERT Quizzes ON;
