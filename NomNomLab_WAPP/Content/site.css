@@ -662,3 +662,62 @@ table.grid th {
     color: var(--ink);
     border-bottom-left-radius: 4px;
 }
+
+/* ============================================================
+   Recipe Book - flip-through pages
+   ============================================================ */
+
+.book {
+    perspective: 1600px;
+}
+
+.book-page {
+    display: none;
+    background: #fff;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+}
+
+.book-page.show {
+    display: block;
+}
+
+.book-page.flip-next {
+    animation: flipNext 0.55s ease;
+}
+
+.book-page.flip-prev {
+    animation: flipPrev 0.55s ease;
+}
+
+@keyframes flipNext {
+    from { transform: rotateY(-95deg); transform-origin: left center; opacity: 0; }
+    to   { transform: rotateY(0deg);   transform-origin: left center; opacity: 1; }
+}
+
+@keyframes flipPrev {
+    from { transform: rotateY(95deg);  transform-origin: right center; opacity: 0; }
+    to   { transform: rotateY(0deg);   transform-origin: right center; opacity: 1; }
+}
+
+.book-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.book-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.book-nav button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}

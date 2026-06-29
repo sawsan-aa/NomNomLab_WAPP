@@ -121,6 +121,7 @@
     <Content Include="Default.aspx" />
     <Content Include="Error.aspx" />
     <Content Include="Content\site.css" />
+    <Content Include="soundEffects\pageFlip.mp3" />
     <Content Include="Setup-Database.bat" />
     <Content Include="App_Data\Database.sql" />
     <Content Include="MasterPages\Public.master" />
