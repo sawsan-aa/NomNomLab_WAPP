@@ -125,7 +125,9 @@
     <Content Include="soundEffects\button_v1.mp3" />
     <Content Include="soundEffects\button_v2.mp3" />
     <Content Include="Setup-Database.bat" />
+    <Content Include="Add-DemoKid.bat" />
     <Content Include="App_Data\Database.sql" />
+    <Content Include="App_Data\Add-DemoKid.sql" />
     <Content Include="MasterPages\Public.master" />
     <Content Include="MasterPages\Kid.master" />
     <Content Include="MasterPages\Parent.master" />
