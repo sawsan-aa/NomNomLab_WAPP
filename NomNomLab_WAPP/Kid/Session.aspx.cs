@@ -32,6 +32,12 @@ namespace NomNomLab_WAPP.Kid
         protected Label lblPhotoErr;
         protected Button btnFinish;
 
+        // chat with parent
+        protected Literal litChat;
+        protected TextBox txtChat;
+        protected Button btnSend;
+        protected string ParentName = "your grown-up";
+
         // little values the cooking markup reads
         protected string SessionTitle = "";
         protected string RecipeTitle = "";
@@ -151,7 +157,53 @@ namespace NomNomLab_WAPP.Kid
                 rptSteps.DataBind();
                 rptRecipeSteps.DataSource = steps;
                 rptRecipeSteps.DataBind();
+
+                // who the kid is chatting with (their linked parent)
+                object pid = Db.GetValue("SELECT LinkedParentId FROM Users WHERE UserId=@k", Db.P("@k", kid));
+                if (pid != null && pid != DBNull.Value)
+                {
+                    object pname = Db.GetValue("SELECT Name FROM Users WHERE UserId=@p", Db.P("@p", pid));
+                    if (pname != null) ParentName = pname.ToString();
+                }
+                BindChat();
             }
+        }
+
+        private void BindChat()
+        {
+            litChat.Text = Chat.Render(Current.UserId, Current.Name, ParentName);
+        }
+
+        // a quick-message chip: send it and add the matching parent auto-reply
+        protected void Chip_Command(object sender, CommandEventArgs e)
+        {
+            string code = e.CommandArgument.ToString();
+            string q = "", reply = "";
+            if (code == "burn") { q = "It's burning!"; reply = "Oh no! Turn the heat down and call me right away."; }
+            else if (code == "salt") { q = "Too salty"; reply = "Add a little water or more food to balance it out."; }
+            else if (code == "set") { q = "It's not setting"; reply = "Pop it in the fridge a bit longer, it will set."; }
+            else if (code == "swap") { q = "Can I swap an ingredient?"; reply = "Sure! Use something similar we have at home."; }
+            else if (code == "ml") { q = "How much is 250 ml?"; reply = "About one cup, sweetie."; }
+
+            if (q != "")
+            {
+                Chat.Send(Current.UserId, "kid", q);
+                Chat.Send(Current.UserId, "parent", reply);
+            }
+            BindChat();
+        }
+
+        // kid typed their own message
+        protected void btnSend_Click(object sender, EventArgs e)
+        {
+            string msg = txtChat.Text.Trim();
+            if (msg != "")
+            {
+                Chat.Send(Current.UserId, "kid", msg);
+                Chat.Send(Current.UserId, "parent", "Thanks for telling me! Be careful and have fun cooking.");
+                txtChat.Text = "";
+            }
+            BindChat();
         }
 
         // ---- instruction session finished ----

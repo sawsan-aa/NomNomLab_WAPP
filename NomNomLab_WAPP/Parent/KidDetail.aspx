@@ -16,4 +16,18 @@
         <h3>Dish submissions</h3>
         <asp:Literal ID="litDishes" runat="server" />
     </div>
+
+    <div class="helper">
+        <div class="helper-head"><%= NomNomLab_WAPP.Ico.File("envelope") %> Chat with <asp:Literal ID="litChatWho" runat="server" /></div>
+        <div class="helper-body">
+            <div class="chat-thread" id="chatThread"><asp:Literal ID="litChat" runat="server" /></div>
+            <div class="helper-input">
+                <asp:TextBox ID="txtChat" runat="server" placeholder="Write a reply..." />
+                <asp:Button ID="btnSend" runat="server" CssClass="btn" Text="Send" OnClick="btnSend_Click" />
+            </div>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function () { var c = document.getElementById('chatThread'); if (c) c.scrollTop = c.scrollHeight; })();
+    </script>
 </asp:Content>

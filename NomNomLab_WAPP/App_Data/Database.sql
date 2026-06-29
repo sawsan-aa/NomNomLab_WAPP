@@ -194,6 +194,15 @@ CREATE TABLE Messages (
     CreatedAt DATETIME NOT NULL DEFAULT GETDATE(),
     Status NVARCHAR(20) NOT NULL DEFAULT 'unread'     -- unread / read / replied
 );
+
+-- a simple chat thread between a kid and their parent
+CREATE TABLE ChatMessages (
+    ChatId INT IDENTITY(1,1) PRIMARY KEY,
+    KidId INT NOT NULL,
+    FromRole NVARCHAR(20),        -- 'kid' or 'parent'
+    Body NVARCHAR(500),
+    CreatedAt DATETIME NOT NULL DEFAULT GETDATE()
+);
 GO
 
 -- ---------- SEED DATA ----------
@@ -442,6 +451,14 @@ INSERT INTO UserBadges (UserId, BadgeId) VALUES (4,1);
 -- a message from the parent to the chef
 INSERT INTO Messages (FromUserId, FromRole, ToRole, Kind, Subject, Body, Status) VALUES
  (3,'parent','chef','question','Can my kid do Lab 2 early?','Hi Chef, my child is excited - can Lab 2 be unlocked sooner?','unread');
+GO
+
+-- a little demo chat between Kiddo (4) and Parent (3)
+INSERT INTO ChatMessages (KidId, FromRole, Body) VALUES
+ (4,'kid','Mum, I am making a fruit salad!'),
+ (4,'parent','That is wonderful! Be careful with the knife.'),
+ (4,'kid','Okay! Can I add honey?'),
+ (4,'parent','Yes, just a little. Have fun!');
 GO
 
 -- detach so the website can attach the .mdf file itself

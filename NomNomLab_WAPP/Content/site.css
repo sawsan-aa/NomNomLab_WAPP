@@ -621,3 +621,44 @@ table.grid th {
 }
 
 .btn-submit:hover { background: #37a85b; }
+
+/* kid <-> parent chat */
+.chat-thread {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 6px;
+    margin-bottom: 12px;
+    background: #faf6f1;
+    border-radius: 12px;
+}
+
+.msg {
+    max-width: 78%;
+    padding: 8px 12px;
+    border-radius: 14px;
+    line-height: 1.3;
+}
+
+.msg .who {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-bottom: 2px;
+}
+
+.msg.kid {
+    align-self: flex-end;
+    background: var(--coral);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.msg.parent {
+    align-self: flex-start;
+    background: #e9e4dd;
+    color: var(--ink);
+    border-bottom-left-radius: 4px;
+}

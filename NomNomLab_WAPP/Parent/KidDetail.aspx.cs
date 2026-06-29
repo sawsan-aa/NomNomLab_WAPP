@@ -14,6 +14,13 @@ namespace NomNomLab_WAPP.Parent
         protected Literal litStreak;
         protected Literal litBadges;
         protected Literal litDishes;
+        protected Literal litChatWho;
+        protected Literal litChat;
+        protected TextBox txtChat;
+        protected Button btnSend;
+
+        private int _kidId;
+        private string _kidName = "";
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -36,7 +43,10 @@ namespace NomNomLab_WAPP.Parent
                 return;
             }
 
-            litName.Text = HttpUtility.HtmlEncode(kid.Rows[0]["Name"].ToString());
+            _kidId = kidId;
+            _kidName = kid.Rows[0]["Name"].ToString();
+            litName.Text = HttpUtility.HtmlEncode(_kidName);
+            litChatWho.Text = HttpUtility.HtmlEncode(_kidName);
             litPoints.Text = kid.Rows[0]["Points"].ToString();
             litStreak.Text = kid.Rows[0]["StreakDays"].ToString();
 
@@ -78,6 +88,25 @@ namespace NomNomLab_WAPP.Parent
                 }
                 litDishes.Text = ds.ToString();
             }
+
+            BindChat();
+        }
+
+        private void BindChat()
+        {
+            litChat.Text = Chat.Render(_kidId, _kidName, Current.Name);
+        }
+
+        protected void btnSend_Click(object sender, EventArgs e)
+        {
+            // Page_Load already checked this kid belongs to this parent, so _kidId is safe
+            string msg = txtChat.Text.Trim();
+            if (msg != "" && _kidId > 0)
+            {
+                Chat.Send(_kidId, "parent", msg);
+                txtChat.Text = "";
+            }
+            BindChat();
         }
     }
 }

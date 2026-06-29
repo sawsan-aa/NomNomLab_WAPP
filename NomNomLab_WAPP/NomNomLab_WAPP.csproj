@@ -77,6 +77,7 @@
     <Compile Include="Code\Current.cs" />
     <Compile Include="Code\Gamification.cs" />
     <Compile Include="Code\Ico.cs" />
+    <Compile Include="Code\Chat.cs" />
     <!-- application + home page -->
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>

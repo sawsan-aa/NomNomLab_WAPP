@@ -87,21 +87,21 @@
             </asp:Repeater>
         </div>
 
-        <!-- kitchen helper -->
+        <!-- chat with your parent -->
         <div class="helper">
-            <div class="helper-head"><%= NomNomLab_WAPP.Ico.File("woman-cook") %> Kitchen Helper</div>
+            <div class="helper-head"><%= NomNomLab_WAPP.Ico.File("envelope") %> Chat with <%= System.Web.HttpUtility.HtmlEncode(ParentName) %></div>
             <div class="helper-body">
-                <div id="helperA" class="bubble">Hi chef! I'm your Kitchen Helper for <%= System.Web.HttpUtility.HtmlEncode(RecipeTitle) %>. Ask me anything!</div>
+                <div class="chat-thread" id="chatThread"><asp:Literal ID="litChat" runat="server" /></div>
                 <div class="chips">
-                    <span class="chip" onclick="helperSay('It is burning!')">It's burning!</span>
-                    <span class="chip" onclick="helperSay('Too salty')">Too salty</span>
-                    <span class="chip" onclick="helperSay('It is not setting')">It's not setting</span>
-                    <span class="chip" onclick="helperSay('Can I swap an ingredient?')">Can I swap an ingredient?</span>
-                    <span class="chip" onclick="helperSay('How much is 250 ml?')">How much is 250 ml?</span>
+                    <asp:LinkButton runat="server" CssClass="chip" Text="It's burning!" CommandArgument="burn" OnCommand="Chip_Command" CausesValidation="false" />
+                    <asp:LinkButton runat="server" CssClass="chip" Text="Too salty" CommandArgument="salt" OnCommand="Chip_Command" CausesValidation="false" />
+                    <asp:LinkButton runat="server" CssClass="chip" Text="It's not setting" CommandArgument="set" OnCommand="Chip_Command" CausesValidation="false" />
+                    <asp:LinkButton runat="server" CssClass="chip" Text="Can I swap an ingredient?" CommandArgument="swap" OnCommand="Chip_Command" CausesValidation="false" />
+                    <asp:LinkButton runat="server" CssClass="chip" Text="How much is 250 ml?" CommandArgument="ml" OnCommand="Chip_Command" CausesValidation="false" />
                 </div>
                 <div class="helper-input">
-                    <input type="text" id="helperQ" placeholder="Type a question..." />
-                    <button type="button" class="btn" onclick="helperAsk()">Send</button>
+                    <asp:TextBox ID="txtChat" runat="server" placeholder="Type a message to your grown-up..." />
+                    <asp:Button ID="btnSend" runat="server" CssClass="btn" Text="Send" OnClick="btnSend_Click" CausesValidation="false" />
                 </div>
             </div>
         </div>
@@ -130,18 +130,11 @@
                 window.speechSynthesis.cancel();
                 window.speechSynthesis.speak(new SpeechSynthesisUtterance(t.innerText));
             }
-            function helperSay(q) { document.getElementById('helperQ').value = q; helperAsk(); }
-            function helperAsk() {
-                var q = document.getElementById('helperQ').value.toLowerCase();
-                var a = document.getElementById('helperA');
-                var ans = "Take your time, keep clean, and ask an adult when you use heat or sharp tools.";
-                if (q.indexOf('burn') >= 0) ans = "Turn the heat down and ask an adult to help right away.";
-                else if (q.indexOf('salt') >= 0) ans = "Add a little water or more ingredients to balance it out.";
-                else if (q.indexOf('set') >= 0) ans = "Pop it in the fridge a bit longer so it can set.";
-                else if (q.indexOf('swap') >= 0) ans = "Sure! Swap it for something similar you have at home.";
-                else if (q.indexOf('ml') >= 0 || q.indexOf('250') >= 0) ans = "250 ml is about one cup.";
-                a.textContent = ans;
-            }
+            // always show the newest chat message
+            (function () {
+                var c = document.getElementById('chatThread');
+                if (c) c.scrollTop = c.scrollHeight;
+            })();
         </script>
     </asp:Panel>
 
