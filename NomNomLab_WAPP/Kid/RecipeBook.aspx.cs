@@ -9,9 +9,9 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class RecipeBook : Page
     {
-        int RecipeCount = 0;
+        public int RecipeCount = 0;
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             // every recipe, with its session + lab so we can colour the page
             DataTable recs = Db.GetTable(

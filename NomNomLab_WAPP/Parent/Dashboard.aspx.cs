@@ -10,7 +10,7 @@ namespace NomNomLab_WAPP.Parent
     public partial class Dashboard : Page
     {
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             int parentId = Current.UserId;
 

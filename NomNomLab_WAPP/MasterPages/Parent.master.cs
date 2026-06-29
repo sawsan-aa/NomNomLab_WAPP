@@ -5,9 +5,9 @@ namespace NomNomLab_WAPP.MasterPages
 {
     public partial class Parent : MasterPage
     {
-        int PendingCount = 0;
+        public int PendingCount = 0;
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             // count the dishes from this parent's kids that are still waiting
             object o = Db.GetValue(

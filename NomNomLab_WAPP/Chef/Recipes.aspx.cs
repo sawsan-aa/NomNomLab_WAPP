@@ -11,7 +11,7 @@ namespace NomNomLab_WAPP.Chef
     public partial class Recipes : Page
     {
 
-        string CurrentIcon = "shallow-pan-of-food";
+        public string CurrentIcon = "shallow-pan-of-food";
 
         private static readonly string[] IconChoices =
         {
@@ -20,7 +20,7 @@ namespace NomNomLab_WAPP.Chef
             "chocolate-bar", "cup-with-straw"
         };
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";   // for the step videos
 
@@ -68,7 +68,7 @@ namespace NomNomLab_WAPP.Chef
             gvRecipes.DataBind();
         }
 
-        void gvRecipes_RowCommand(object sender, GridViewCommandEventArgs e)
+        public void gvRecipes_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "Del")
             {
@@ -163,7 +163,7 @@ namespace NomNomLab_WAPP.Chef
         }
 
         // ---------- save (insert new or update existing) ----------
-        void btnSave_Click(object sender, EventArgs e)
+        public void btnSave_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 
@@ -269,7 +269,7 @@ namespace NomNomLab_WAPP.Chef
             Response.Redirect("~/Chef/Recipes.aspx?saved=1");
         }
 
-        void btnNew_Click(object sender, EventArgs e)
+        public void btnNew_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/Chef/Recipes.aspx");
         }

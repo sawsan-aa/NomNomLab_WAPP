@@ -8,7 +8,7 @@ namespace NomNomLab_WAPP.Parent
     public partial class Verify : Page
     {
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -37,7 +37,7 @@ namespace NomNomLab_WAPP.Parent
             return n > 0;
         }
 
-        void gvPending_SelectedIndexChanged(object sender, EventArgs e)
+        public void gvPending_SelectedIndexChanged(object sender, EventArgs e)
         {
             int subId = Convert.ToInt32(gvPending.SelectedDataKey.Value);
             if (!OwnsSubmission(subId)) return;
@@ -50,7 +50,7 @@ namespace NomNomLab_WAPP.Parent
             pnlVerify.Visible = true;
         }
 
-        void btnApprove_Click(object sender, EventArgs e)
+        public void btnApprove_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

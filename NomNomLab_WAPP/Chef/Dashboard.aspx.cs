@@ -10,7 +10,7 @@ namespace NomNomLab_WAPP.Chef
     public partial class Dashboard : Page
     {
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             // dishes that the parent verified but the chef has not commented on yet
             litQueue.Text = Db.GetValue(

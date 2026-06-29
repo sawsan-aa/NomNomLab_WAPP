@@ -8,7 +8,7 @@ namespace NomNomLab_WAPP.Admin
     public partial class UserDetail : Page
     {
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -95,7 +95,7 @@ namespace NomNomLab_WAPP.Admin
             gvLessons.DataBind();
         }
 
-        void btnSave_Click(object sender, EventArgs e)
+        public void btnSave_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 
@@ -124,7 +124,7 @@ namespace NomNomLab_WAPP.Admin
         }
 
         // unlock / remove-unlock one lesson for this specific child
-        void gvLessons_RowCommand(object sender, GridViewCommandEventArgs e)
+        public void gvLessons_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             int sid;
             if (!int.TryParse(Convert.ToString(e.CommandArgument), out sid)) return;

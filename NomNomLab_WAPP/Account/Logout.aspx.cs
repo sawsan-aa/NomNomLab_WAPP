@@ -6,7 +6,7 @@ namespace NomNomLab_WAPP.Account
 {
     public partial class Logout : Page
     {
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             // clear the login cookie and the session, then go back to login
             FormsAuthentication.SignOut();

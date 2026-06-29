@@ -10,7 +10,7 @@ namespace NomNomLab_WAPP.Parent
     public partial class MessageChef : Page
     {
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -18,7 +18,7 @@ namespace NomNomLab_WAPP.Parent
             }
         }
 
-        void btnSend_Click(object sender, EventArgs e)
+        public void btnSend_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

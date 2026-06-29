@@ -6,7 +6,7 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class Gallery : Page
     {
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             DataTable dt = Db.GetTable(
                 "SELECT d.PhotoPath, d.Status, d.ParentRating, d.ParentComment, d.ChefFeedback, s.Title " +

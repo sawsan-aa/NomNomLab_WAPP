@@ -9,7 +9,7 @@ namespace NomNomLab_WAPP.Account
 {
     public partial class Login : Page
     {
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -29,7 +29,7 @@ namespace NomNomLab_WAPP.Account
             }
         }
 
-        void btnLogin_Click(object sender, EventArgs e)
+        public void btnLogin_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

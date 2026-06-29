@@ -13,7 +13,7 @@ namespace NomNomLab_WAPP.Parent
         private int _kidId;
         private string _kidName = "";
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";   // for the voice messages
             int parentId = Current.UserId;
@@ -89,7 +89,7 @@ namespace NomNomLab_WAPP.Parent
             litChat.Text = Chat.Render(_kidId, _kidName, Current.Name);
         }
 
-        void btnSend_Click(object sender, EventArgs e)
+        public void btnSend_Click(object sender, EventArgs e)
         {
             // Page_Load already checked this kid belongs to this parent, so _kidId is safe
             string msg = txtChat.Text.Trim();
@@ -101,7 +101,7 @@ namespace NomNomLab_WAPP.Parent
             BindChat();
         }
 
-        void btnVoice_Click(object sender, EventArgs e)
+        public void btnVoice_Click(object sender, EventArgs e)
         {
             if (_kidId > 0 && fileVoice.HasFile)
             {

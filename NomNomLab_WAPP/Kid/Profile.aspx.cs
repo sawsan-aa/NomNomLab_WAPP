@@ -18,7 +18,7 @@ namespace NomNomLab_WAPP.Kid
             "bust_in_silhouette", "star"
         };
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";   // so a photo can upload
             LoadProfile();
@@ -114,7 +114,7 @@ namespace NomNomLab_WAPP.Kid
             if (atype == "icon" && !IsPostBack) hidAvatar.Value = aval;
         }
 
-        void btnDone_Click(object sender, EventArgs e)
+        public void btnDone_Click(object sender, EventArgs e)
         {
             int kid = Current.UserId;
 

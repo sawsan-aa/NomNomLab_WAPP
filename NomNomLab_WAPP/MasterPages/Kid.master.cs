@@ -6,13 +6,13 @@ namespace NomNomLab_WAPP.MasterPages
 {
     public partial class Kid : MasterPage
     {
-        string KidName = "";
-        int Points = 0;
-        int Streak = 0;
-        string AvatarType = "icon";
-        string AvatarValue = "fox";
+        public string KidName = "";
+        public int Points = 0;
+        public int Streak = 0;
+        public string AvatarType = "icon";
+        public string AvatarValue = "fox";
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             // grab the kid's name, points, streak and avatar for the header
             DataTable dt = Db.GetTable(

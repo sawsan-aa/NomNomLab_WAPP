@@ -9,7 +9,7 @@ namespace NomNomLab_WAPP
     // their role. (Anonymous visitors are sent to login by web.config.)
     public partial class Default : Page
     {
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             if (!User.Identity.IsAuthenticated)
             {

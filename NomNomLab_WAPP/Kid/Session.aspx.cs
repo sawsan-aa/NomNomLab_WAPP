@@ -14,19 +14,19 @@ namespace NomNomLab_WAPP.Kid
         // cooking panel
 
         // chat with parent
-        string ParentName = "your grown-up";
+        public string ParentName = "your grown-up";
 
         // little values the cooking markup reads
-        string SessionTitle = "";
-        string RecipeTitle = "";
-        string LabTitle = "";
-        string HeroColor = "#3FB6A8";
-        string SessionIcon = "shallow-pan-of-food";
-        string ServingsText = "1";
-        string TimeText = "~15 min";
-        int StepCount = 0;
+        public string SessionTitle = "";
+        public string RecipeTitle = "";
+        public string LabTitle = "";
+        public string HeroColor = "#3FB6A8";
+        public string SessionIcon = "shallow-pan-of-food";
+        public string ServingsText = "1";
+        public string TimeText = "~15 min";
+        public int StepCount = 0;
 
-        void Page_Load(object sender, EventArgs e)
+        public void Page_Load(object sender, EventArgs e)
         {
             // we load on every load so the page still shows the recipe if the
             // photo check fails and we come back with an error message.
@@ -153,7 +153,7 @@ namespace NomNomLab_WAPP.Kid
         }
 
         // a step shows its real video if the chef uploaded one, else a play picture
-        string StepMedia(object videoUrl, object illus)
+        public string StepMedia(object videoUrl, object illus)
         {
             string vid = videoUrl == null ? "" : videoUrl.ToString();
             if (!string.IsNullOrEmpty(vid))
@@ -165,7 +165,7 @@ namespace NomNomLab_WAPP.Kid
         }
 
         // a quick-message chip: send it and add the matching parent auto-reply
-        void Chip_Command(object sender, CommandEventArgs e)
+        public void Chip_Command(object sender, CommandEventArgs e)
         {
             string code = e.CommandArgument.ToString();
             string q = "", reply = "";
@@ -184,7 +184,7 @@ namespace NomNomLab_WAPP.Kid
         }
 
         // kid typed their own message - no auto-reply, the real parent answers this one
-        void btnSend_Click(object sender, EventArgs e)
+        public void btnSend_Click(object sender, EventArgs e)
         {
             string msg = txtChat.Text.Trim();
             if (msg != "")
@@ -196,7 +196,7 @@ namespace NomNomLab_WAPP.Kid
         }
 
         // kid recorded a voice message
-        void btnVoice_Click(object sender, EventArgs e)
+        public void btnVoice_Click(object sender, EventArgs e)
         {
             if (fileVoice.HasFile)
             {
@@ -213,21 +213,21 @@ namespace NomNomLab_WAPP.Kid
         }
 
         // ---- instruction session finished ----
-        void btnDone_Click(object sender, EventArgs e)
+        public void btnDone_Click(object sender, EventArgs e)
         {
             Gamification.CompleteSession(Current.UserId, SessionId);
             GoNext();
         }
 
         // ---- "use a sample dish" instead of a real photo ----
-        void btnSample_Click(object sender, EventArgs e)
+        public void btnSample_Click(object sender, EventArgs e)
         {
             hidUseSample.Value = "1";
             lblSample.Visible = true;
         }
 
         // ---- cooking session finished ----
-        void btnFinish_Click(object sender, EventArgs e)
+        public void btnFinish_Click(object sender, EventArgs e)
         {
             int sid = SessionId;
             bool allowsPhoto = Convert.ToBoolean(Db.GetValue(
