@@ -7,17 +7,8 @@ namespace NomNomLab_WAPP.Admin
 {
     public partial class Lessons : Page
     {
-        protected GridView gvLabs;
-        protected GridView gvSessions;
-        protected HiddenField hidLabId;
-        protected Label lblPick;
-        protected TextBox txtLabTitle;
-        protected TextBox txtLabOrder;
-        protected CustomValidator cvOrder;
-        protected Button btnSaveLab;
-        protected Label lblLabSaved;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -41,7 +32,7 @@ namespace NomNomLab_WAPP.Admin
         }
 
         // ----- labs -----
-        protected void gvLabs_RowCommand(object sender, GridViewCommandEventArgs e)
+        void gvLabs_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "ToggleLab")
             {
@@ -52,7 +43,7 @@ namespace NomNomLab_WAPP.Admin
             }
         }
 
-        protected void gvLabs_SelectedIndexChanged(object sender, EventArgs e)
+        void gvLabs_SelectedIndexChanged(object sender, EventArgs e)
         {
             int labId = Convert.ToInt32(gvLabs.SelectedDataKey.Value);
             DataTable l = Db.GetTable("SELECT Title, OrderNo FROM Labs WHERE LabId=@id", Db.P("@id", labId));
@@ -65,7 +56,7 @@ namespace NomNomLab_WAPP.Admin
         }
 
         // unique order check (a different lab must not already use this order)
-        protected void cvOrder_ServerValidate(object source, ServerValidateEventArgs args)
+        void cvOrder_ServerValidate(object source, ServerValidateEventArgs args)
         {
             int order;
             if (!int.TryParse(txtLabOrder.Text, out order)) { args.IsValid = true; return; }
@@ -77,7 +68,7 @@ namespace NomNomLab_WAPP.Admin
             args.IsValid = clash == 0;
         }
 
-        protected void btnSaveLab_Click(object sender, EventArgs e)
+        void btnSaveLab_Click(object sender, EventArgs e)
         {
             if (hidLabId.Value == "")
             {
@@ -96,7 +87,7 @@ namespace NomNomLab_WAPP.Admin
         }
 
         // ----- sessions -----
-        protected void gvSessions_RowCommand(object sender, GridViewCommandEventArgs e)
+        void gvSessions_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "ToggleSession")
             {

@@ -8,7 +8,7 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class PrintRecipe : Page
     {
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             int recipeId;
             if (!int.TryParse(Request.QueryString["id"], out recipeId))

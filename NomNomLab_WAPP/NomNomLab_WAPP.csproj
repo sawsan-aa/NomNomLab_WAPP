@@ -393,6 +393,27 @@
     <Compile Include="Kid\PrintRecipe.aspx.designer.cs"><DependentUpon>PrintRecipe.aspx</DependentUpon></Compile>
     <Compile Include="Kid\Gallery.aspx.designer.cs"><DependentUpon>Gallery.aspx</DependentUpon></Compile>
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Admin\Dashboard.aspx.designer.cs"><DependentUpon>Dashboard.aspx</DependentUpon></Compile>
+    <Compile Include="Admin\Lessons.aspx.designer.cs"><DependentUpon>Lessons.aspx</DependentUpon></Compile>
+    <Compile Include="Admin\Roles.aspx.designer.cs"><DependentUpon>Roles.aspx</DependentUpon></Compile>
+    <Compile Include="Admin\UserDetail.aspx.designer.cs"><DependentUpon>UserDetail.aspx</DependentUpon></Compile>
+    <Compile Include="Admin\Users.aspx.designer.cs"><DependentUpon>Users.aspx</DependentUpon></Compile>
+    <Compile Include="Chef\Dashboard.aspx.designer.cs"><DependentUpon>Dashboard.aspx</DependentUpon></Compile>
+    <Compile Include="Chef\Inbox.aspx.designer.cs"><DependentUpon>Inbox.aspx</DependentUpon></Compile>
+    <Compile Include="Chef\Recipes.aspx.designer.cs"><DependentUpon>Recipes.aspx</DependentUpon></Compile>
+    <Compile Include="Chef\Review.aspx.designer.cs"><DependentUpon>Review.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Path.aspx.designer.cs"><DependentUpon>Path.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Profile.aspx.designer.cs"><DependentUpon>Profile.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Quiz.aspx.designer.cs"><DependentUpon>Quiz.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\RecipeBook.aspx.designer.cs"><DependentUpon>RecipeBook.aspx</DependentUpon></Compile>
+    <Compile Include="Kid\Session.aspx.designer.cs"><DependentUpon>Session.aspx</DependentUpon></Compile>
+    <Compile Include="Parent\Dashboard.aspx.designer.cs"><DependentUpon>Dashboard.aspx</DependentUpon></Compile>
+    <Compile Include="Parent\Gallery.aspx.designer.cs"><DependentUpon>Gallery.aspx</DependentUpon></Compile>
+    <Compile Include="Parent\KidDetail.aspx.designer.cs"><DependentUpon>KidDetail.aspx</DependentUpon></Compile>
+    <Compile Include="Parent\MessageChef.aspx.designer.cs"><DependentUpon>MessageChef.aspx</DependentUpon></Compile>
+    <Compile Include="Parent\Verify.aspx.designer.cs"><DependentUpon>Verify.aspx</DependentUpon></Compile>
+  </ItemGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>

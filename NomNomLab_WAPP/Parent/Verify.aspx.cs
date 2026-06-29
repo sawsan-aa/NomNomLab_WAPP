@@ -7,17 +7,8 @@ namespace NomNomLab_WAPP.Parent
 {
     public partial class Verify : Page
     {
-        protected GridView gvPending;
-        protected Label lblDone;
-        protected Panel pnlVerify;
-        protected HiddenField hidSub;
-        protected Image imgDish;
-        protected DropDownList ddlRating;
-        protected TextBox txtComment;
-        protected Button btnApprove;
-        protected Label lblErr;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -46,7 +37,7 @@ namespace NomNomLab_WAPP.Parent
             return n > 0;
         }
 
-        protected void gvPending_SelectedIndexChanged(object sender, EventArgs e)
+        void gvPending_SelectedIndexChanged(object sender, EventArgs e)
         {
             int subId = Convert.ToInt32(gvPending.SelectedDataKey.Value);
             if (!OwnsSubmission(subId)) return;
@@ -59,7 +50,7 @@ namespace NomNomLab_WAPP.Parent
             pnlVerify.Visible = true;
         }
 
-        protected void btnApprove_Click(object sender, EventArgs e)
+        void btnApprove_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

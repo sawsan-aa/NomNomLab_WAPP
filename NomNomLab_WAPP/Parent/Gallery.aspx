@@ -3,6 +3,6 @@
     <h2>Kids' Gallery</h2>
     <p class="muted">All the dishes your kids have made.</p>
     <div class="gallery-grid">
-        <asp:Literal ID="litDishes" runat="server" />
+        <asp:Label ID="litDishes" runat="server" />
     </div>
 </asp:Content>

@@ -9,14 +9,8 @@ namespace NomNomLab_WAPP.Parent
 {
     public partial class MessageChef : Page
     {
-        protected DropDownList ddlKind;
-        protected TextBox txtSubject;
-        protected TextBox txtBody;
-        protected Button btnSend;
-        protected Label lblSent;
-        protected Literal litHistory;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -24,7 +18,7 @@ namespace NomNomLab_WAPP.Parent
             }
         }
 
-        protected void btnSend_Click(object sender, EventArgs e)
+        void btnSend_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

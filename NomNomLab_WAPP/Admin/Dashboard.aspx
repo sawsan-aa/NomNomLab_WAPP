@@ -5,12 +5,12 @@
 
     <h3 class="sect"><%= NomNomLab_WAPP.Ico.File("open-book") %> Overview</h3>
     <div class="gallery-grid">
-        <asp:Literal ID="litOverview" runat="server" />
+        <asp:Label ID="litOverview" runat="server" />
     </div>
 
     <h3 class="sect"><%= NomNomLab_WAPP.Ico.File("child") %> Children &amp; Parents</h3>
     <div class="gallery-grid">
-        <asp:Literal ID="litFamily" runat="server" />
+        <asp:Label ID="litFamily" runat="server" />
     </div>
 
 </asp:Content>

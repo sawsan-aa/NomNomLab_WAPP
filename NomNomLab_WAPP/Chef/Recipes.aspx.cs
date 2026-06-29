@@ -10,26 +10,8 @@ namespace NomNomLab_WAPP.Chef
 {
     public partial class Recipes : Page
     {
-        protected DropDownList ddlLab;
-        protected TextBox txtTitle;
-        protected TextBox txtSummary;
-        protected TextBox txtRecipe;
-        protected TextBox txtServings;
-        protected CheckBox chkPhoto;
-        protected CheckBox chkVerify;
-        protected HiddenField hidIcon;
-        protected HiddenField hidEditId;
-        protected Literal litMode;
-        protected Literal litIng;
-        protected Literal litSteps;
-        protected Literal litIcons;
-        protected GridView gvRecipes;
-        protected Button btnSave;
-        protected Button btnNew;
-        protected Label lblDone;
-        protected Label lblError;
 
-        protected string CurrentIcon = "shallow-pan-of-food";
+        string CurrentIcon = "shallow-pan-of-food";
 
         private static readonly string[] IconChoices =
         {
@@ -38,7 +20,7 @@ namespace NomNomLab_WAPP.Chef
             "chocolate-bar", "cup-with-straw"
         };
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";   // for the step videos
 
@@ -86,7 +68,7 @@ namespace NomNomLab_WAPP.Chef
             gvRecipes.DataBind();
         }
 
-        protected void gvRecipes_RowCommand(object sender, GridViewCommandEventArgs e)
+        void gvRecipes_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "Del")
             {
@@ -181,7 +163,7 @@ namespace NomNomLab_WAPP.Chef
         }
 
         // ---------- save (insert new or update existing) ----------
-        protected void btnSave_Click(object sender, EventArgs e)
+        void btnSave_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 
@@ -287,7 +269,7 @@ namespace NomNomLab_WAPP.Chef
             Response.Redirect("~/Chef/Recipes.aspx?saved=1");
         }
 
-        protected void btnNew_Click(object sender, EventArgs e)
+        void btnNew_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/Chef/Recipes.aspx");
         }

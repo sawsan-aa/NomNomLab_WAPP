@@ -11,7 +11,7 @@ namespace NomNomLab_WAPP.Controls
         public string Prompt { get; set; }
         public string DataJson { get; set; }
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
         }
     }

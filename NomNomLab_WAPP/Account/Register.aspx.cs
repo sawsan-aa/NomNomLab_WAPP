@@ -6,7 +6,7 @@ namespace NomNomLab_WAPP.Account
 {
     public partial class Register : Page
     {
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack && User.Identity.IsAuthenticated)
             {
@@ -15,14 +15,14 @@ namespace NomNomLab_WAPP.Account
         }
 
         // Custom validator - make sure the email is not already taken
-        protected void cvEmail_ServerValidate(object source, ServerValidateEventArgs args)
+        void cvEmail_ServerValidate(object source, ServerValidateEventArgs args)
         {
             object count = Db.GetValue("SELECT COUNT(*) FROM Users WHERE Email=@e",
                 Db.P("@e", txtEmail.Text.Trim()));
             args.IsValid = Convert.ToInt32(count) == 0;
         }
 
-        protected void btnRegister_Click(object sender, EventArgs e)
+        void btnRegister_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

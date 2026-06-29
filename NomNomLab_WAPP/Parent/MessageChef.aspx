@@ -34,6 +34,6 @@
     <asp:Button ID="btnSend" runat="server" CssClass="btn big" Text="Send" OnClick="btnSend_Click" ValidationGroup="m" />
 
     <h3 style="margin-top:24px">My past messages</h3>
-    <asp:Literal ID="litHistory" runat="server" />
+    <asp:Label ID="litHistory" runat="server" />
 
 </asp:Content>

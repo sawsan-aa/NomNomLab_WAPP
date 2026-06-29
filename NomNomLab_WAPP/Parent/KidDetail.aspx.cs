@@ -9,22 +9,11 @@ namespace NomNomLab_WAPP.Parent
 {
     public partial class KidDetail : Page
     {
-        protected Literal litName;
-        protected Literal litPoints;
-        protected Literal litStreak;
-        protected Literal litBadges;
-        protected Literal litDishes;
-        protected Literal litChatWho;
-        protected Literal litChat;
-        protected TextBox txtChat;
-        protected Button btnSend;
-        protected FileUpload fileVoice;
-        protected Button btnVoice;
 
         private int _kidId;
         private string _kidName = "";
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";   // for the voice messages
             int parentId = Current.UserId;
@@ -100,7 +89,7 @@ namespace NomNomLab_WAPP.Parent
             litChat.Text = Chat.Render(_kidId, _kidName, Current.Name);
         }
 
-        protected void btnSend_Click(object sender, EventArgs e)
+        void btnSend_Click(object sender, EventArgs e)
         {
             // Page_Load already checked this kid belongs to this parent, so _kidId is safe
             string msg = txtChat.Text.Trim();
@@ -112,7 +101,7 @@ namespace NomNomLab_WAPP.Parent
             BindChat();
         }
 
-        protected void btnVoice_Click(object sender, EventArgs e)
+        void btnVoice_Click(object sender, EventArgs e)
         {
             if (_kidId > 0 && fileVoice.HasFile)
             {

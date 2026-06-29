@@ -9,9 +9,8 @@ namespace NomNomLab_WAPP.Parent
 {
     public partial class Gallery : Page
     {
-        protected Literal litDishes;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             DataTable dt = Db.GetTable(
                 "SELECT k.Name AS KidName, s.Title, d.PhotoPath, d.Status, d.ParentRating " +

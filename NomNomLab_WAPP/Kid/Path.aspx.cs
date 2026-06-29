@@ -9,11 +9,8 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class Path : Page
     {
-        protected Literal litLabs;
-        protected Literal litCert;
-        protected Literal litUnlocked;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             int kid = Current.UserId;
 

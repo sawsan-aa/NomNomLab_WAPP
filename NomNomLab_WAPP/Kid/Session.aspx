@@ -5,8 +5,8 @@
     <!-- ============ INSTRUCTION SESSION (mini-game) ============ -->
     <asp:Panel ID="pnlInstruction" runat="server" Visible="false">
         <p><a id="backLink" runat="server" href="#">&larr; Back to lab</a></p>
-        <h2><asp:Literal ID="litTitle" runat="server" /></h2>
-        <p class="muted"><asp:Literal ID="litSummary" runat="server" /></p>
+        <h2><asp:Label ID="litTitle" runat="server" /></h2>
+        <p class="muted"><asp:Label ID="litSummary" runat="server" /></p>
 
         <uc:MiniGame ID="ucGame" runat="server" />
         <asp:Button ID="btnDone" runat="server" CssClass="btn big" Text="I finished! Continue"
@@ -88,7 +88,7 @@
         <div class="helper">
             <div class="helper-head"><%= NomNomLab_WAPP.Ico.File("envelope") %> Chat with <%= System.Web.HttpUtility.HtmlEncode(ParentName) %></div>
             <div class="helper-body">
-                <div class="chat-thread" id="chatThread"><asp:Literal ID="litChat" runat="server" /></div>
+                <div class="chat-thread" id="chatThread"><asp:Label ID="litChat" runat="server" /></div>
                 <div class="chips">
                     <asp:LinkButton runat="server" CssClass="chip" Text="It's burning!" CommandArgument="burn" OnCommand="Chip_Command" CausesValidation="false" />
                     <asp:LinkButton runat="server" CssClass="chip" Text="Too salty" CommandArgument="salt" OnCommand="Chip_Command" CausesValidation="false" />

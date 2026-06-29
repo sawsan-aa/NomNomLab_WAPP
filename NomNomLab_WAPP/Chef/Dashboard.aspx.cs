@@ -9,12 +9,8 @@ namespace NomNomLab_WAPP.Chef
 {
     public partial class Dashboard : Page
     {
-        protected Literal litQueue;
-        protected Literal litUnread;
-        protected Literal litRecipes;
-        protected Literal litList;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             // dishes that the parent verified but the chef has not commented on yet
             litQueue.Text = Db.GetValue(

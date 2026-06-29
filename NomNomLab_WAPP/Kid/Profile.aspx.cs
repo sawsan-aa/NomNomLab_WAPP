@@ -9,15 +9,6 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class Profile : Page
     {
-        protected Literal litHero;
-        protected Literal litProgress;
-        protected Literal litCert;
-        protected Literal litBadges;
-        protected Literal litAvatars;
-        protected HiddenField hidAvatar;
-        protected FileUpload fileAvatar;
-        protected Button btnDone;
-        protected Label lblAvatarErr;
 
         // the icon avatars a kid can choose from
         private static readonly string[] AvatarChoices =
@@ -27,7 +18,7 @@ namespace NomNomLab_WAPP.Kid
             "bust_in_silhouette", "star"
         };
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             Page.Form.Enctype = "multipart/form-data";   // so a photo can upload
             LoadProfile();
@@ -123,7 +114,7 @@ namespace NomNomLab_WAPP.Kid
             if (atype == "icon" && !IsPostBack) hidAvatar.Value = aval;
         }
 
-        protected void btnDone_Click(object sender, EventArgs e)
+        void btnDone_Click(object sender, EventArgs e)
         {
             int kid = Current.UserId;
 

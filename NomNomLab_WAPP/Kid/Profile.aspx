@@ -1,13 +1,13 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Kid.master" AutoEventWireup="true" CodeBehind="Profile.aspx.cs" Inherits="NomNomLab_WAPP.Kid.Profile" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <asp:Literal ID="litHero" runat="server" />
-    <asp:Literal ID="litProgress" runat="server" />
-    <asp:Literal ID="litCert" runat="server" />
+    <asp:Label ID="litHero" runat="server" />
+    <asp:Label ID="litProgress" runat="server" />
+    <asp:Label ID="litCert" runat="server" />
 
     <h3 class="sect"><%= NomNomLab_WAPP.Ico.File("medal") %> Badge shelf</h3>
     <div class="badge-grid">
-        <asp:Literal ID="litBadges" runat="server" />
+        <asp:Label ID="litBadges" runat="server" />
     </div>
 
     <!-- ===== avatar picker modal ===== -->
@@ -15,7 +15,7 @@
         <div class="modal-card">
             <h2>Pick your avatar</h2>
             <div class="avatar-grid">
-                <asp:Literal ID="litAvatars" runat="server" />
+                <asp:Label ID="litAvatars" runat="server" />
             </div>
             <hr class="dashed" />
             <p><b>...or upload a photo</b></p>

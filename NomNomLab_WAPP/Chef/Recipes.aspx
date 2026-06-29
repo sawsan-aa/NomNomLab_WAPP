@@ -9,7 +9,7 @@
     <asp:HiddenField ID="hidEditId" runat="server" />
 
     <div class="card">
-        <h3><asp:Literal ID="litMode" runat="server" /></h3>
+        <h3><asp:Label ID="litMode" runat="server" /></h3>
 
         <div class="field">
             <label>Lab</label>
@@ -55,7 +55,7 @@
 
     <div class="card">
         <h3>Ingredients</h3>
-        <div id="ingList"><asp:Literal ID="litIng" runat="server" /></div>
+        <div id="ingList"><asp:Label ID="litIng" runat="server" /></div>
         <button type="button" class="btn grey" onclick="addRow('ingList','ingTpl')">+ Add ingredient</button>
         <template id="ingTpl"><div class="row-ing"><input type="text" name="ingName" placeholder="Name (e.g. Banana)" /><input type="text" name="ingAmount" placeholder="Amount" /><input type="text" name="ingUnit" placeholder="Unit" /><button type="button" class="btn grey" onclick="delRow(this)">Remove</button></div></template>
     </div>
@@ -63,7 +63,7 @@
     <div class="card">
         <h3>Steps</h3>
         <p class="muted">Write each step, then upload or record a short video for it.</p>
-        <div id="stepList"><asp:Literal ID="litSteps" runat="server" /></div>
+        <div id="stepList"><asp:Label ID="litSteps" runat="server" /></div>
         <button type="button" class="btn grey" onclick="addRow('stepList','stepTpl')">+ Add step</button>
         <template id="stepTpl"><div class="row-step"><input type="text" name="stepText" placeholder="Step instruction" /><input type="file" name="stepVid" accept="video/*" capture="environment" /><input type="hidden" name="stepOldVid" value="" /><button type="button" class="btn grey" onclick="toggleRec(this)">Record</button><button type="button" class="btn grey" onclick="delRow(this)">Remove</button><span class="rec-note"></span></div></template>
     </div>
@@ -91,7 +91,7 @@
     <div id="iconModal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeIcon()">
         <div class="modal-card">
             <h2>Pick a recipe icon</h2>
-            <div class="avatar-grid"><asp:Literal ID="litIcons" runat="server" /></div>
+            <div class="avatar-grid"><asp:Label ID="litIcons" runat="server" /></div>
             <button type="button" class="btn-submit" onclick="closeIcon()">Done</button>
         </div>
     </div>

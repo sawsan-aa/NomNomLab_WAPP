@@ -9,10 +9,8 @@ namespace NomNomLab_WAPP.Parent
 {
     public partial class Dashboard : Page
     {
-        protected Literal litPending;
-        protected Literal litKids;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             int parentId = Current.UserId;
 

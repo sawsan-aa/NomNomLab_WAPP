@@ -6,10 +6,8 @@ namespace NomNomLab_WAPP.Admin
 {
     public partial class Dashboard : Page
     {
-        protected Literal litOverview;
-        protected Literal litFamily;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             // --- overview ---
             int users = Count("SELECT COUNT(*) FROM Users");

@@ -7,20 +7,8 @@ namespace NomNomLab_WAPP.Admin
 {
     public partial class UserDetail : Page
     {
-        protected Label lblSaved;
-        protected TextBox txtName;
-        protected TextBox txtEmail;
-        protected DropDownList ddlRole;
-        protected TextBox txtPoints;
-        protected CheckBox chkActive;
-        protected Panel pnlParent;
-        protected DropDownList ddlParent;
-        protected Panel pnlLessons;
-        protected Label lblLessonMsg;
-        protected GridView gvLessons;
-        protected Button btnSave;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -107,7 +95,7 @@ namespace NomNomLab_WAPP.Admin
             gvLessons.DataBind();
         }
 
-        protected void btnSave_Click(object sender, EventArgs e)
+        void btnSave_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 
@@ -136,7 +124,7 @@ namespace NomNomLab_WAPP.Admin
         }
 
         // unlock / remove-unlock one lesson for this specific child
-        protected void gvLessons_RowCommand(object sender, GridViewCommandEventArgs e)
+        void gvLessons_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             int sid;
             if (!int.TryParse(Convert.ToString(e.CommandArgument), out sid)) return;

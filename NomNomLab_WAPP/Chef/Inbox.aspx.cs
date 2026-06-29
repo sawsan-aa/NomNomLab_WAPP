@@ -8,16 +8,8 @@ namespace NomNomLab_WAPP.Chef
 {
     public partial class Inbox : Page
     {
-        protected GridView gvMsgs;
-        protected Label lblDone;
-        protected Panel pnlMsg;
-        protected Literal litSubject;
-        protected Literal litBody;
-        protected HiddenField hidMsg;
-        protected TextBox txtReply;
-        protected Button btnReply;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -34,7 +26,7 @@ namespace NomNomLab_WAPP.Chef
             gvMsgs.DataBind();
         }
 
-        protected void gvMsgs_SelectedIndexChanged(object sender, EventArgs e)
+        void gvMsgs_SelectedIndexChanged(object sender, EventArgs e)
         {
             int msgId = Convert.ToInt32(gvMsgs.SelectedDataKey.Value);
             DataTable m = Db.GetTable("SELECT Subject, Body, Reply FROM Messages WHERE MessageId=@m", Db.P("@m", msgId));
@@ -50,7 +42,7 @@ namespace NomNomLab_WAPP.Chef
             Db.Run("UPDATE Messages SET Status='read' WHERE MessageId=@m AND Status='unread'", Db.P("@m", msgId));
         }
 
-        protected void btnReply_Click(object sender, EventArgs e)
+        void btnReply_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

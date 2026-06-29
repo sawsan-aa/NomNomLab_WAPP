@@ -7,15 +7,8 @@ namespace NomNomLab_WAPP.Admin
 {
     public partial class Roles : Page
     {
-        protected GridView gvRoles;
-        protected HiddenField hidRoleId;
-        protected TextBox txtRoleName;
-        protected TextBox txtPerms;
-        protected Button btnSaveRole;
-        protected Button btnNewRole;
-        protected Label lblSaved;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -29,7 +22,7 @@ namespace NomNomLab_WAPP.Admin
             gvRoles.DataBind();
         }
 
-        protected void gvRoles_SelectedIndexChanged(object sender, EventArgs e)
+        void gvRoles_SelectedIndexChanged(object sender, EventArgs e)
         {
             int roleId = Convert.ToInt32(gvRoles.SelectedDataKey.Value);
             DataTable r = Db.GetTable("SELECT Name, PermissionsJson FROM Roles WHERE RoleId=@id", Db.P("@id", roleId));
@@ -41,7 +34,7 @@ namespace NomNomLab_WAPP.Admin
             }
         }
 
-        protected void btnSaveRole_Click(object sender, EventArgs e)
+        void btnSaveRole_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 
@@ -65,7 +58,7 @@ namespace NomNomLab_WAPP.Admin
             BindRoles();
         }
 
-        protected void btnNewRole_Click(object sender, EventArgs e)
+        void btnNewRole_Click(object sender, EventArgs e)
         {
             ClearForm();
         }

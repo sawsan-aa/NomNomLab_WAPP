@@ -9,15 +9,8 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class Quiz : Page
     {
-        protected Literal litTitle;
-        protected Panel pnlQuiz;
-        protected Literal litQuestions;
-        protected Label lblErr;
-        protected Button btnSubmit;
-        protected Panel pnlResult;
-        protected Literal litResult;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -105,7 +98,7 @@ namespace NomNomLab_WAPP.Kid
             litQuestions.Text = sb.ToString();
         }
 
-        protected void btnSubmit_Click(object sender, EventArgs e)
+        void btnSubmit_Click(object sender, EventArgs e)
         {
             int kid = Current.UserId;
 

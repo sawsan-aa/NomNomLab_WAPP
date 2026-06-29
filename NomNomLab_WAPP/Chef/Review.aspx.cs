@@ -7,15 +7,8 @@ namespace NomNomLab_WAPP.Chef
 {
     public partial class Review : Page
     {
-        protected GridView gvDishes;
-        protected Label lblDone;
-        protected Panel pnlReview;
-        protected HiddenField hidSub;
-        protected Image imgDish;
-        protected TextBox txtFeedback;
-        protected Button btnSave;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -32,7 +25,7 @@ namespace NomNomLab_WAPP.Chef
             gvDishes.DataBind();
         }
 
-        protected void gvDishes_SelectedIndexChanged(object sender, EventArgs e)
+        void gvDishes_SelectedIndexChanged(object sender, EventArgs e)
         {
             int subId = Convert.ToInt32(gvDishes.SelectedDataKey.Value);
             DataTable d = Db.GetTable("SELECT PhotoPath, ChefFeedback FROM DishSubmissions WHERE SubmissionId=@s",
@@ -45,7 +38,7 @@ namespace NomNomLab_WAPP.Chef
             pnlReview.Visible = true;
         }
 
-        protected void btnSave_Click(object sender, EventArgs e)
+        void btnSave_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid) return;
 

@@ -18,8 +18,8 @@
     </asp:GridView>
 
     <asp:Panel ID="pnlMsg" runat="server" Visible="false" CssClass="card">
-        <h3><asp:Literal ID="litSubject" runat="server" /></h3>
-        <p><asp:Literal ID="litBody" runat="server" /></p>
+        <h3><asp:Label ID="litSubject" runat="server" /></h3>
+        <p><asp:Label ID="litBody" runat="server" /></p>
         <asp:HiddenField ID="hidMsg" runat="server" />
         <div class="field">
             <label>Your reply</label>

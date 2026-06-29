@@ -8,7 +8,7 @@ namespace NomNomLab_WAPP.Kid
 {
     public partial class Certificate : Page
     {
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             // only show the certificate if all four labs are really passed
             if (!Gamification.AllLabsPassed(Current.UserId))

@@ -6,10 +6,8 @@ namespace NomNomLab_WAPP.Admin
 {
     public partial class Users : Page
     {
-        protected TextBox txtSearch;
-        protected GridView gvUsers;
 
-        protected void Page_Load(object sender, EventArgs e)
+        void Page_Load(object sender, EventArgs e)
         {
             if (!IsPostBack)
             {
@@ -26,12 +24,12 @@ namespace NomNomLab_WAPP.Admin
             gvUsers.DataBind();
         }
 
-        protected void btnSearch_Click(object sender, EventArgs e)
+        void btnSearch_Click(object sender, EventArgs e)
         {
             BindUsers(txtSearch.Text.Trim());
         }
 
-        protected void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)
+        void gvUsers_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             if (e.CommandName == "ToggleActive")
             {

@@ -5,7 +5,7 @@
     <p class="muted">Recipe <span id="pageNum">1</span> of <%= RecipeCount %></p>
 
     <div class="book">
-        <asp:Literal ID="litPages" runat="server" />
+        <asp:Label ID="litPages" runat="server" />
     </div>
 
     <div class="book-nav">
