@@ -1,7 +1,7 @@
 // ============================================================
 // Nom Nom Lab mini-games
-// Five little games run here in the browser. When the kid wins we call
-// miniGameDone() so the Session page can show the Continue button.
+// Little games that run in the browser. When the kid wins we call
+// miniGameDone() so the Session page shows the Continue button.
 // The game data comes from window.MG_DATA (set on the page).
 // ============================================================
 
@@ -13,9 +13,14 @@
     var kind = box.getAttribute("data-kind");
     var data = window.MG_DATA;
 
+    // a little <img> for one of our icons
+    function icon(name, px) {
+        return "<img src='" + (window.ICON_BASE || "") + name + ".png' style='height:" +
+               (px || 18) + "px;vertical-align:-0.2em' alt='' /> ";
+    }
+
     function win() {
-        msg.innerHTML = "Great job! <img src='" + (window.ICON_BASE || "") +
-            "star.png' style='height:1.2em;vertical-align:-0.2em' alt='' />";
+        msg.innerHTML = "Great job! " + icon("star", 20);
         msg.style.color = "green";
         if (typeof miniGameDone === "function") miniGameDone();
     }
@@ -32,7 +37,6 @@
     // ----- ordering games (dragDrop + sequencing) -----
     function orderingGame(displayList, correctList) {
         var current = shuffle(displayList);
-        // make sure it does not start already correct
         if (current.join("|") === correctList.join("|") && current.length > 1) {
             current = shuffle(current);
         }
@@ -64,7 +68,7 @@
             }
 
             var check = document.createElement("button");
-            check.type = "button"; check.className = "btn"; check.textContent = "Check my order";
+            check.type = "button"; check.className = "mg-action"; check.textContent = "Check my order";
             check.onclick = function () {
                 if (current.join("|") === correctList.join("|")) {
                     win();
@@ -84,12 +88,8 @@
         render();
     }
 
-    // turn an item's icon name into a little <img>, falling back to its emoji
     function itemIcon(item) {
-        if (item.icon) {
-            return "<img src='" + (window.ICON_BASE || "") + item.icon + ".png' " +
-                   "style='height:1.3em;vertical-align:-0.2em' alt='' /> ";
-        }
+        if (item.icon) { return icon(item.icon, 20); }
         return item.emoji ? item.emoji + " " : "";
     }
 
@@ -97,52 +97,153 @@
     function tapGame(items) {
         var tapped = 0;
         box.innerHTML = "";
+        var grid = document.createElement("div");
+        grid.className = "mg-amts";
         for (var i = 0; i < items.length; i++) {
             (function (i) {
                 var b = document.createElement("button");
-                b.type = "button"; b.className = "btn grey";
-                b.style.margin = "4px";
+                b.type = "button"; b.className = "mg-amt";
                 b.innerHTML = itemIcon(items[i]) + items[i].label;
                 b.onclick = function () {
                     if (!b.disabled) {
                         b.disabled = true;
-                        b.className = "btn";
+                        b.style.background = "#dff3e6";
                         tapped++;
                         if (tapped === items.length) win();
                     }
                 };
-                box.appendChild(b);
+                grid.appendChild(b);
             })(i);
         }
+        box.appendChild(grid);
     }
 
-    // ----- slider games (liquidMeasure + ovenDial) -----
-    function sliderGame(min, max, target, tolerance, unit) {
+    // small target pill shown above a game
+    function targetPill(text, iconName) {
+        var pill = document.createElement("div");
+        pill.className = "mg-target";
+        pill.innerHTML = icon(iconName, 18) + text;
+        return pill;
+    }
+
+    // big yellow action button at the bottom of a game
+    function actionButton(text, onClick) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "mg-action"; b.textContent = text;
+        b.onclick = onClick;
+        return b;
+    }
+
+    // ----- oven dial (ovenDial) -----
+    function ovenGame(min, max, target, tol) {
         box.innerHTML = "";
+        var wrap = document.createElement("div");
+        wrap.className = "mg-game";
+        wrap.appendChild(targetPill("Target: " + target + "&deg;C", "thermometer"));
+
+        var dial = document.createElement("div");
+        dial.className = "mg-dial";
+        var needle = document.createElement("div");
+        needle.className = "mg-needle";
+        var face = document.createElement("div");
+        face.className = "mg-dial-face";
+        var tag = document.createElement("div");
+        tag.className = "mg-dial-tag";
+        tag.textContent = "OVEN";
+        var val = document.createElement("div");
+        val.className = "mg-dial-val";
+        face.appendChild(tag);
+        face.appendChild(val);
+        dial.appendChild(needle);
+        dial.appendChild(face);
+        wrap.appendChild(dial);
+
+        var value = min;
+        function draw() {
+            var f = (value - min) / (max - min);
+            val.innerHTML = value + "&deg;C";
+            needle.style.transform = "rotate(" + (225 + f * 270) + "deg)";
+            dial.style.setProperty("--fill", (f * 270) + "deg");
+        }
+
         var slider = document.createElement("input");
         slider.type = "range";
-        slider.min = min; slider.max = max; slider.value = min;
-        slider.style.width = "100%";
+        slider.min = min; slider.max = max; slider.value = min; slider.step = 5;
+        slider.className = "mg-slider";
+        slider.oninput = function () { value = parseInt(slider.value, 10); draw(); };
+        wrap.appendChild(slider);
 
-        var readout = document.createElement("p");
-        readout.textContent = min + " " + unit;
-        slider.oninput = function () { readout.textContent = slider.value + " " + unit; };
+        var scale = document.createElement("div");
+        scale.className = "mg-scale";
+        scale.innerHTML = "<span>" + min + "&deg;C</span><span>" + max + "&deg;C</span>";
+        wrap.appendChild(scale);
 
-        var check = document.createElement("button");
-        check.type = "button"; check.className = "btn"; check.textContent = "Check";
-        check.onclick = function () {
-            var v = parseInt(slider.value, 10);
-            if (Math.abs(v - target) <= tolerance) {
-                win();
-            } else {
-                msg.textContent = "Close! Try to get it to " + target + " " + unit + ".";
-                msg.style.color = "";
-            }
-        };
+        wrap.appendChild(actionButton("Set temperature", function () {
+            if (Math.abs(value - target) <= tol) { win(); }
+            else { msg.innerHTML = "Not yet! Set it to " + target + "&deg;C."; msg.style.color = ""; }
+        }));
 
-        box.appendChild(slider);
-        box.appendChild(readout);
-        box.appendChild(check);
+        box.appendChild(wrap);
+        draw();
+    }
+
+    // ----- measuring jug (liquidMeasure) -----
+    function jugGame(max, target, tol) {
+        box.innerHTML = "";
+        var wrap = document.createElement("div");
+        wrap.className = "mg-game";
+        wrap.appendChild(targetPill("Target: " + target + " ml", "potable-water"));
+
+        var jug = document.createElement("div");
+        jug.className = "mg-jug";
+        var water = document.createElement("div");
+        water.className = "mg-jug-water";
+        var val = document.createElement("div");
+        val.className = "mg-jug-val";
+        jug.appendChild(water);
+        jug.appendChild(val);
+        wrap.appendChild(jug);
+
+        var value = 0;
+        function draw() {
+            var f = value / max; if (f > 1) { f = 1; }
+            water.style.height = (f * 100) + "%";
+            val.textContent = value + " ml";
+        }
+
+        var amounts = [
+            { add: 10, ic: "potable-water" },
+            { add: 50, ic: "cup-with-straw" },
+            { add: 100, ic: "cup-with-straw" }
+        ];
+        var row = document.createElement("div");
+        row.className = "mg-amts";
+        for (var i = 0; i < amounts.length; i++) {
+            (function (a) {
+                var b = document.createElement("button");
+                b.type = "button"; b.className = "mg-amt";
+                b.innerHTML = icon(a.ic, 18) + "+" + a.add;
+                b.onclick = function () {
+                    value = value + a.add; if (value > max) { value = max; }
+                    draw();
+                };
+                row.appendChild(b);
+            })(amounts[i]);
+        }
+        var empty = document.createElement("button");
+        empty.type = "button"; empty.className = "mg-amt empty";
+        empty.textContent = "empty";
+        empty.onclick = function () { value = 0; draw(); };
+        row.appendChild(empty);
+        wrap.appendChild(row);
+
+        wrap.appendChild(actionButton("Pour it!", function () {
+            if (Math.abs(value - target) <= tol) { win(); }
+            else { msg.textContent = "Not yet! Fill it to exactly " + target + " ml."; msg.style.color = ""; }
+        }));
+
+        box.appendChild(wrap);
+        draw();
     }
 
     // ----- decide which game to build -----
@@ -154,9 +255,9 @@
     } else if (kind === "tapSequence") {
         tapGame(data.items);
     } else if (kind === "liquidMeasure") {
-        sliderGame(0, data.maxMl, data.targetMl, 20, "ml");
+        jugGame(data.maxMl, data.targetMl, 0);
     } else if (kind === "ovenDial") {
-        sliderGame(data.minC, data.maxC, data.targetC, 10, "C");
+        ovenGame(data.minC, data.maxC, data.targetC, 5);
     } else {
         box.textContent = "(This mini-game is coming soon.)";
         if (typeof miniGameDone === "function") miniGameDone();

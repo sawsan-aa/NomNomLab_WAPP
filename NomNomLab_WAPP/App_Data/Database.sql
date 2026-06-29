@@ -229,9 +229,11 @@ INSERT INTO Users (UserId, Name, Email, PasswordHash, Salt, Role, Age, AvatarTyp
  (2,'Chef Ramy','chef@nomnomlab.com','4f75b22676069379f6ed7c2b784ae64e35114603ab2a3410b74c29111a34e5aa','d4e5f6','chef',NULL,'emoji','cook_Male',0,0,NULL,1,GETDATE()),
  (3,'Parent Pat','parent@nomnomlab.com','19e1436835b8d041e4dde33e56cdd0c2f38fc08d7a33d9886511eec51cd187ae','11aa22','parent',NULL,'emoji','child',0,0,NULL,1,GETDATE()),
  (4,'Kiddo Kim','kid@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',9,'emoji','cat',150,3,3,1,GETDATE()),
- (5,'Sammy Sam','sam@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',11,'emoji','tiger',50,1,3,1,GETDATE());
+ (5,'Sammy Sam','sam@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',11,'emoji','tiger',50,1,3,1,GETDATE()),
+ (6,'Chef Mia','mia@nomnomlab.com','8cd51b1c2300e44f51a19ebb44c5d4f89b156f28746242f70e227086330f12fb','99zz88','kid',10,'emoji','woman-cook',2380,24,3,1,GETDATE());
 SET IDENTITY_INSERT Users OFF;
--- note: Sammy uses the same password as Kiddo just for easy testing (Kid123!)
+-- note: Sammy and Mia use the same password as Kiddo just for easy testing (Kid123!)
+-- Chef Mia (id 6) is a finished-everything demo account, ready to claim the certificate
 
 SET IDENTITY_INSERT Badges ON;
 INSERT INTO Badges (BadgeId, Title, Description, IconName, UnlockCondition) VALUES
@@ -295,8 +297,8 @@ INSERT INTO Interactions (InteractionId, SessionId, Kind, Prompt, DataJson) VALU
  (1,1,'dragDrop','Drag the handwashing steps into the right order.','{"items":[{"icon":"potable-water","label":"Wet hands"},{"icon":"soap","label":"Add soap"},{"icon":"raised-hand","label":"Scrub for 20 seconds"},{"icon":"potable-water","label":"Rinse"},{"icon":"soap","label":"Dry hands"}]}'),
  (2,2,'tapSequence','Tap each tool to hear what it does.','{"items":[{"icon":"knife","label":"Knife - cuts food"},{"icon":"shallow-pan-of-food","label":"Spoon - stirs and scoops"},{"icon":"knife","label":"Fork - holds and mixes"},{"icon":"pot-of-food","label":"Bowl - holds food"}]}'),
  (3,3,'sequencing','Put the safety steps in the correct order.','{"items":["Tie back long hair","Wash your hands","Put on an apron","Ask an adult to help"]}'),
- (4,5,'liquidMeasure','Fill the jug to 250 ml.','{"targetMl":250,"maxMl":500}'),
- (5,8,'ovenDial','Turn the dial to 180 C.','{"targetC":180,"minC":100,"maxC":250}'),
+ (4,5,'liquidMeasure','Fill the jug to the target!','{"targetMl":250,"maxMl":500}'),
+ (5,8,'ovenDial','Set the oven to the baking temperature!','{"targetC":180,"minC":100,"maxC":250}'),
  (6,11,'dragDrop','Drag a food from each group onto the plate.','{"items":[{"icon":"green-salad","label":"Fruit"},{"icon":"green-salad","label":"Vegetable"},{"icon":"sandwich","label":"Grain"},{"icon":"curry-rice","label":"Protein"}]}');
 SET IDENTITY_INSERT Interactions OFF;
 
@@ -448,6 +450,15 @@ UPDATE DishSubmissions SET VerifiedAt = GETDATE() WHERE Status = 'verified';
 
 -- Kiddo already earned the Safety Star
 INSERT INTO UserBadges (UserId, BadgeId) VALUES (4,1);
+
+-- Chef Mia (id 6): finished every session and passed every lab assessment,
+-- so her path is fully done and the Junior Chef certificate is ready to claim
+INSERT INTO Progress (KidId, SessionId, Status, CompletedAt)
+ SELECT 6, SessionId, 'completed', GETDATE() FROM Sessions;
+INSERT INTO Progress (KidId, QuizId, Status, QuizScore, CompletedAt)
+ SELECT 6, QuizId, 'passed', 100, GETDATE() FROM Quizzes WHERE IsLabAssessment = 1;
+-- and give her all the badges (8 medals)
+INSERT INTO UserBadges (UserId, BadgeId) SELECT 6, BadgeId FROM Badges;
 
 -- a message from the parent to the chef
 INSERT INTO Messages (FromUserId, FromRole, ToRole, Kind, Subject, Body, Status) VALUES
