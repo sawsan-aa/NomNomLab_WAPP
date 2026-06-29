@@ -49,7 +49,7 @@ namespace NomNomLab_WAPP
                 {
                     // a recorded voice message
                     string url = VirtualPathUtility.ToAbsolute(audio);
-                    sb.Append("<audio controls src='" + url + "' style='max-width:400px'></audio>");
+                    sb.Append("<audio controls src='" + url + "' style='max-width:200px'></audio>");
                 }
                 else
                 {

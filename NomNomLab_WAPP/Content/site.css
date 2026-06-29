@@ -643,6 +643,12 @@ table.grid th {
     border-radius: 12px;
 }
 
+/* the chat label renders a <span> wrapper; let its message bubbles act as
+   direct children of the flex thread so left/right alignment still works */
+.chat-thread > span {
+    display: contents;
+}
+
 .msg {
     max-width: 78%;
     padding: 8px 12px;
