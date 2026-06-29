@@ -23,6 +23,8 @@
         <div class="print-page">
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />
         </div>
+        <audio id="btnSound" src='<%= ResolveUrl("~/soundEffects/button_v2.mp3") %>' preload="auto" class="no-print"></audio>
+        <script src='<%= ResolveUrl("~/Scripts/sounds.js") %>'></script>
     </form>
 </body>
 </html>
