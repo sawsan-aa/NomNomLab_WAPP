@@ -18,7 +18,7 @@
             <a href='<%= ResolveUrl("~/Admin/Roles.aspx") %>'>Roles</a>
             <a href='<%= ResolveUrl("~/Admin/Lessons.aspx") %>'>Lessons</a>
             <span class="right">
-                <%= System.Web.HttpUtility.HtmlEncode(Current.Name) %> |
+                <%= System.Web.HttpUtility.HtmlEncode(NomNomLab_WAPP.Current.Name) %> |
                 <a href='<%= ResolveUrl("~/Account/Logout.aspx") %>'>Log out</a>
             </span>
         </div>
