@@ -6,6 +6,6 @@ namespace NomNomLab_WAPP.Kid {
 
     public partial class RecipeBook {
 
-        protected global::System.Web.UI.WebControls.Label litPages;
+        protected global::System.Web.UI.WebControls.Repeater rptPages;
     }
 }

@@ -1,7 +1,5 @@
 using System;
 using System.Data;
-using System.Text;
-using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -22,66 +20,57 @@ namespace NomNomLab_WAPP.Kid
 
             RecipeCount = recs.Rows.Count;
 
-            StringBuilder sb = new StringBuilder();
+            recs.Columns.Add("PageClass", typeof(string));
+            recs.Columns.Add("PrintUrl", typeof(string));
+            recs.Columns.Add("MakeUrl", typeof(string));
+            recs.Columns.Add("ThemeClass", typeof(string));
+            recs.Columns.Add("TimeMin", typeof(int));
+
             bool first = true;
             foreach (DataRow r in recs.Rows)
             {
                 int recipeId = Convert.ToInt32(r["RecipeId"]);
                 int sessionId = Convert.ToInt32(r["SessionId"]);
-                string title = HttpUtility.HtmlEncode(r["RTitle"].ToString());
-                string servings = r["Servings"].ToString();
-                string labTitle = HttpUtility.HtmlEncode(r["LabTitle"].ToString());
-                string icon = r["IconName"] == DBNull.Value ? "shallow-pan-of-food" : r["IconName"].ToString();
                 int order = Convert.ToInt32(r["OrderNo"]);
-                string themeClass = "lab-" + (((order - 1) % 4) + 1);   // soft colour per lab
 
-                DataTable ing = Db.GetTable(
-                    "SELECT Name, Amount, Unit FROM RecipeIngredients WHERE RecipeId=@r", Db.P("@r", recipeId));
-                DataTable steps = Db.GetTable(
-                    "SELECT StepText FROM StepVideos WHERE SessionId=@s ORDER BY OrderNo", Db.P("@s", sessionId));
-                int timeMin = 5 + steps.Rows.Count * 2;
+                if (r["IconName"] == DBNull.Value || r["IconName"].ToString() == "")
+                    r["IconName"] = "shallow-pan-of-food";
 
-                string printUrl = ResolveUrl("~/Kid/PrintRecipe.aspx?id=" + recipeId);
-                string makeUrl = ResolveUrl("~/Kid/Session.aspx?id=" + sessionId);
+                r["ThemeClass"] = "lab-" + (((order - 1) % 4) + 1);   // soft colour per lab
+                r["PageClass"] = first ? "book-page show" : "book-page";
+                r["PrintUrl"] = ResolveUrl("~/Kid/PrintRecipe.aspx?id=" + recipeId);
+                r["MakeUrl"] = ResolveUrl("~/Kid/Session.aspx?id=" + sessionId);
 
-                sb.Append("<div class='book-page" + (first ? " show" : "") + "' data-print='" + printUrl + "' data-make='" + makeUrl + "'>");
+                int stepCount = Convert.ToInt32(Db.GetValue(
+                    "SELECT COUNT(*) FROM StepVideos WHERE SessionId=@s", Db.P("@s", sessionId)));
+                r["TimeMin"] = 5 + stepCount * 2;
 
-                // hero banner in the soft lab colour
-                sb.Append("<div class='sess-hero " + themeClass + "'>");
-                sb.Append("<div>" + Ico.FilePx(icon, 30) + "</div>");
-                sb.Append("<h2>" + title + "</h2>");
-                sb.Append("<p>" + labTitle + " &bull; Serves " + servings + "</p>");
-                sb.Append("<span class='hero-big'>" + Ico.FilePx(icon, 96) + "</span>");
-                sb.Append("</div>");
-
-                // inner recipe card
-                sb.Append("<div class='card'>");
-                sb.Append("<span class='pill'>" + Ico.File("knife") + " Serves " + servings + "</span>");
-                sb.Append("<span class='pill'>" + Ico.File("timer-clock") + " ~" + timeMin + " min</span>");
-
-                sb.Append("<h4 class='rc-h'>INGREDIENTS</h4>");
-                foreach (DataRow i in ing.Rows)
-                {
-                    sb.Append("<div class='ing-row'><span>" + HttpUtility.HtmlEncode(i["Name"].ToString()) +
-                        "</span><span class='amt'>" + HttpUtility.HtmlEncode(i["Amount"].ToString()) + " " +
-                        HttpUtility.HtmlEncode(i["Unit"].ToString()) + "</span></div>");
-                }
-
-                sb.Append("<h4 class='rc-h'>STEPS</h4>");
-                int n = 1;
-                foreach (DataRow st in steps.Rows)
-                {
-                    sb.Append("<div class='rstep'><span class='num'>" + n + "</span><span>" +
-                        HttpUtility.HtmlEncode(st["StepText"].ToString()) + "</span></div>");
-                    n++;
-                }
-                sb.Append("</div>");   // card
-
-                sb.Append("</div>");   // book-page
                 first = false;
             }
 
-            litPages.Text = sb.ToString();
+            rptPages.DataSource = recs;
+            rptPages.DataBind();
+        }
+
+        // fill the ingredients + steps lists for one recipe page
+        protected void rptPages_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
+                return;
+
+            DataRowView r = (DataRowView)e.Item.DataItem;
+            int recipeId = Convert.ToInt32(r["RecipeId"]);
+            int sessionId = Convert.ToInt32(r["SessionId"]);
+
+            Repeater rptIng = (Repeater)e.Item.FindControl("rptIng");
+            rptIng.DataSource = Db.GetTable(
+                "SELECT Name, Amount, Unit FROM RecipeIngredients WHERE RecipeId=@r", Db.P("@r", recipeId));
+            rptIng.DataBind();
+
+            Repeater rptSteps = (Repeater)e.Item.FindControl("rptSteps");
+            rptSteps.DataSource = Db.GetTable(
+                "SELECT StepText FROM StepVideos WHERE SessionId=@s ORDER BY OrderNo", Db.P("@s", sessionId));
+            rptSteps.DataBind();
         }
     }
 }
