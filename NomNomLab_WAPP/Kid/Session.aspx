@@ -28,8 +28,8 @@
             <span class="right"><%= NomNomLab_WAPP.Ico.FilePx(SessionIcon, 26) %></span>
         </div>
 
-        <!-- hero banner (uses the lab colour) -->
-        <div class="sess-hero" style="background:<%= HeroColor %>">
+        <!-- hero banner (soft lab colour) -->
+        <div class="sess-hero <%= HeroClass %>">
             <div><%= NomNomLab_WAPP.Ico.FilePx(SessionIcon, 30) %></div>
             <h2><%= System.Web.HttpUtility.HtmlEncode(RecipeTitle) %></h2>
             <p>Serves <%= ServingsText %> &bull; metric units</p>

@@ -20,7 +20,7 @@ namespace NomNomLab_WAPP.Kid
         public string SessionTitle = "";
         public string RecipeTitle = "";
         public string LabTitle = "";
-        public string HeroColor = "#3FB6A8";
+        public string HeroClass = "lab-2";
         public string SessionIcon = "shallow-pan-of-food";
         public string ServingsText = "1";
         public string TimeText = "~15 min";
@@ -96,13 +96,13 @@ namespace NomNomLab_WAPP.Kid
 
                 backLink2.HRef = ResolveUrl("~/Kid/Lab.aspx?id=" + labId);
 
-                // lab name + colour for the hero banner
-                DataTable lab = Db.GetTable("SELECT Title, ThemeColor FROM Labs WHERE LabId=@l", Db.P("@l", labId));
+                // lab name + soft colour theme for the hero banner
+                DataTable lab = Db.GetTable("SELECT Title, OrderNo FROM Labs WHERE LabId=@l", Db.P("@l", labId));
                 if (lab.Rows.Count > 0)
                 {
                     LabTitle = lab.Rows[0]["Title"].ToString();
-                    if (lab.Rows[0]["ThemeColor"] != DBNull.Value && lab.Rows[0]["ThemeColor"].ToString() != "")
-                        HeroColor = lab.Rows[0]["ThemeColor"].ToString();
+                    int order = Convert.ToInt32(lab.Rows[0]["OrderNo"]);
+                    HeroClass = "lab-" + (((order - 1) % 4) + 1);
                 }
 
                 // recipe + ingredients

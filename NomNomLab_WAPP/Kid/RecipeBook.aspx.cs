@@ -16,7 +16,7 @@ namespace NomNomLab_WAPP.Kid
             // every recipe, with its session + lab so we can colour the page
             DataTable recs = Db.GetTable(
                 "SELECT r.RecipeId, r.Title AS RTitle, r.Servings, s.SessionId, s.IconName, " +
-                "l.Title AS LabTitle, l.ThemeColor " +
+                "l.Title AS LabTitle, l.OrderNo " +
                 "FROM Recipes r JOIN Sessions s ON r.SessionId = s.SessionId " +
                 "JOIN Labs l ON s.LabId = l.LabId ORDER BY l.OrderNo, s.OrderNo");
 
@@ -32,7 +32,8 @@ namespace NomNomLab_WAPP.Kid
                 string servings = r["Servings"].ToString();
                 string labTitle = HttpUtility.HtmlEncode(r["LabTitle"].ToString());
                 string icon = r["IconName"] == DBNull.Value ? "shallow-pan-of-food" : r["IconName"].ToString();
-                string colour = r["ThemeColor"] == DBNull.Value ? "#3FB6A8" : r["ThemeColor"].ToString();
+                int order = Convert.ToInt32(r["OrderNo"]);
+                string themeClass = "lab-" + (((order - 1) % 4) + 1);   // soft colour per lab
 
                 DataTable ing = Db.GetTable(
                     "SELECT Name, Amount, Unit FROM RecipeIngredients WHERE RecipeId=@r", Db.P("@r", recipeId));
@@ -45,8 +46,8 @@ namespace NomNomLab_WAPP.Kid
 
                 sb.Append("<div class='book-page" + (first ? " show" : "") + "' data-print='" + printUrl + "' data-make='" + makeUrl + "'>");
 
-                // hero banner in the lab colour
-                sb.Append("<div class='sess-hero' style='background:" + colour + "'>");
+                // hero banner in the soft lab colour
+                sb.Append("<div class='sess-hero " + themeClass + "'>");
                 sb.Append("<div>" + Ico.FilePx(icon, 30) + "</div>");
                 sb.Append("<h2>" + title + "</h2>");
                 sb.Append("<p>" + labTitle + " &bull; Serves " + servings + "</p>");

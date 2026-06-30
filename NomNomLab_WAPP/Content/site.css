@@ -4,14 +4,30 @@
    ============================================================ */
 
 :root {
-    --cream: #FFF3E6;
-    --coral: #FF6F4E;
-    --coral-dark: #D8492B;
-    --ink: #3a2a20;
-    --lab1: #4A90D9;
-    --lab2: #3FB6A8;
-    --lab3: #F0883E;
-    --lab4: #9B6FD6;
+    --cream: #FFF6EC;
+    --ink: #34261D;
+    --muted: #8A7A6C;
+
+    /* one hero action colour (white button text passes on this) */
+    --coral: #EE5A37;
+    --coral-dark: #C8431F;
+
+    /* lab accent colours - used for icons, headings, borders (dark text) */
+    --lab1: #2A6CB0;   /* sky   */
+    --lab2: #18897A;   /* teal  */
+    --lab3: #B5701C;   /* amber */
+    --lab4: #6A49C0;   /* grape */
+
+    /* matching soft card backgrounds - dark ink text sits on these */
+    --lab1-soft: #E4EEF9;
+    --lab2-soft: #DDF1ED;
+    --lab3-soft: #FBEAD2;
+    --lab4-soft: #ECE4FA;
+
+    /* shared accents */
+    --green: #1E9A52;
+    --green-soft: #E5F6EC;
+    --sunny: #F2B33C;
 }
 
 * {
@@ -127,9 +143,9 @@ h1, h2, h3 {
     gap: 6px;
 }
 
-.topbar.parent { background: #6aa9e0; }
-.topbar.chef { background: #e0a32f; }
-.topbar.admin { background: #6d6f7a; }
+.topbar.parent { background: #3F7CB8; }
+.topbar.chef { background: #B5781C; }
+.topbar.admin { background: #565863; }
 
 .topbar .brand {
     font-size: 20px;
@@ -219,15 +235,31 @@ h1, h2, h3 {
     border-radius: 18px;
     padding: 20px;
     margin-bottom: 16px;
-    color: #fff;
+    background: #fff;
+    color: var(--ink);
+    border-left: 8px solid #ddd;
 }
 
 .lab .ico { font-size: 30px; }
+.lab p { color: #5d5248; }
+
+/* soft per-lab theming: pale background + coloured accent + coloured heading */
+.lab-1 { background: var(--lab1-soft); border-left-color: var(--lab1); }
+.lab-2 { background: var(--lab2-soft); border-left-color: var(--lab2); }
+.lab-3 { background: var(--lab3-soft); border-left-color: var(--lab3); }
+.lab-4 { background: var(--lab4-soft); border-left-color: var(--lab4); }
+.lab-1 h3, .lab-1 .ico { color: var(--lab1); }
+.lab-2 h3, .lab-2 .ico { color: var(--lab2); }
+.lab-3 h3, .lab-3 .ico { color: var(--lab3); }
+.lab-4 h3, .lab-4 .ico { color: var(--lab4); }
 
 .lab.locked {
-    background: #cabcae !important;
-    opacity: 0.85;
+    background: #ece6df !important;
+    border-left-color: #c9bdb0 !important;
+    color: #7d7065;
+    opacity: 1;
 }
+.lab.locked p { color: #8a7e72; }
 
 .session-row {
     background: #fff;
@@ -395,14 +427,16 @@ table.grid th {
     position: relative;
     overflow: hidden;
     border-radius: 18px;
+    border-left: 8px solid #ddd;
     padding: 22px 24px;
-    color: #fff;
+    background: #fff;
+    color: var(--ink);
     margin-bottom: 18px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
 }
 
 .sess-hero h2 { margin: 8px 0 2px; }
-.sess-hero p { margin: 0; opacity: 0.95; }
+.sess-hero p { margin: 0; color: #5d5248; }
 
 .sess-hero .hero-big {
     position: absolute;
@@ -502,7 +536,7 @@ table.grid th {
 }
 
 .rc-h {
-    color: #3FB6A8;
+    color: var(--lab2);
     margin: 16px 0 8px;
     letter-spacing: 0.5px;
 }
@@ -531,7 +565,7 @@ table.grid th {
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: #3FB6A8;
+    background: var(--lab2);
     color: #fff;
     display: flex;
     align-items: center;
@@ -549,7 +583,7 @@ table.grid th {
 }
 
 .helper-head {
-    background: #43c06a;
+    background: var(--green);
     color: #fff;
     font-weight: bold;
     padding: 12px 16px;
@@ -617,7 +651,7 @@ table.grid th {
 .btn-submit {
     display: block;
     width: 100%;
-    background: #43c06a;
+    background: var(--green);
     color: #fff;
     border: none;
     border-radius: 14px;
@@ -628,7 +662,7 @@ table.grid th {
     margin-top: 16px;
 }
 
-.btn-submit:hover { background: #37a85b; }
+.btn-submit:hover { background: #268B4B; }
 
 /* kid <-> parent chat */
 .chat-thread {
@@ -670,8 +704,8 @@ table.grid th {
 
 .msg.kid {
     align-self: flex-end;
-    background: var(--coral);
-    color: #fff;
+    background: #FBE0D6;
+    color: var(--ink);
     border-bottom-right-radius: 4px;
 }
 
@@ -792,7 +826,7 @@ table.grid th {
 
 .pbar-fill {
     height: 100%;
-    background: #43c06a;
+    background: var(--green);
     border-radius: 10px;
 }
 
@@ -806,21 +840,22 @@ table.grid th {
     font-size: 14px;
 }
 
-.lab-chip.done { border-color: #43c06a; background: #eafaef; }
+.lab-chip.done { border-color: var(--green); background: var(--green-soft); }
 
 /* certificate banner */
 .cert-banner {
     display: block;
-    background: linear-gradient(135deg, #ffb15c, #ff8a4c);
-    color: #fff;
+    background: var(--lab3-soft);
+    color: var(--ink);
+    border: 2px solid var(--lab3);
     border-radius: 16px;
     padding: 16px 18px;
     margin: 16px 0;
     text-decoration: none;
 }
 
-.cert-banner:hover { text-decoration: none; color: #fff; opacity: 0.95; }
-.cert-banner b { font-size: 18px; }
+.cert-banner:hover { text-decoration: none; color: var(--ink); background: #f8ddbd; }
+.cert-banner b { font-size: 18px; color: var(--lab3); }
 
 /* avatar picker modal */
 .modal-overlay {
@@ -898,7 +933,7 @@ hr.dashed {
 .row-ing input { flex: 1; min-width: 120px; }
 .row-step input[type=text] { flex: 1; min-width: 200px; }
 
-.rec-note { color: green; font-size: 13px; }
+.rec-note { color: var(--green); font-size: 13px; }
 
 /* uploaded step video fills the step card */
 .step-video {
@@ -1031,7 +1066,7 @@ hr.dashed {
 .mg-slider {
     width: 100%;
     margin-top: 6px;
-    accent-color: #ff6f4e;
+    accent-color: var(--coral);
 }
 .mg-scale {
     display: flex;

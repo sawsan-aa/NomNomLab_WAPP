@@ -46,12 +46,14 @@ namespace NomNomLab_WAPP.Kid
                 "SELECT LabId, Title, Description, ThemeColor, IconName FROM Labs ORDER BY OrderNo");
 
             StringBuilder sb = new StringBuilder();
+            int n = 0;
             foreach (DataRow lab in labs.Rows)
             {
+                n++;
+                string themeClass = "lab-" + (((n - 1) % 4) + 1);   // soft colour per lab
                 int labId = Convert.ToInt32(lab["LabId"]);
                 string title = HttpUtility.HtmlEncode(lab["Title"].ToString());
                 string desc = HttpUtility.HtmlEncode(lab["Description"].ToString());
-                string colour = lab["ThemeColor"].ToString();
                 string icon = lab["IconName"].ToString();
 
                 bool unlocked = Gamification.IsLabUnlocked(kid, labId);
@@ -66,7 +68,7 @@ namespace NomNomLab_WAPP.Kid
 
                 if (unlocked)
                 {
-                    sb.Append("<div class='lab' style='background:" + colour + "'>");
+                    sb.Append("<div class='lab " + themeClass + "'>");
                     sb.Append("<div class='ico'>" + Ico.FilePx(icon, 44) + "</div>");
                     sb.Append("<h3>" + title + (passed ? " " + Ico.File("star") : "") + "</h3>");
                     sb.Append("<p>" + desc + "</p>");

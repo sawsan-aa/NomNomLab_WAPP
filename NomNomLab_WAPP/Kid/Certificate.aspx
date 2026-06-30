@@ -1,9 +1,9 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Print.master" AutoEventWireup="true" CodeBehind="Certificate.aspx.cs" Inherits="NomNomLab_WAPP.Kid.Certificate" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <div class="card center" style="border:6px solid #FF6F4E">
+    <div class="card center" style="border:6px solid #EE5A37">
         <div><%= NomNomLab_WAPP.Ico.FilePx("trophy", 60) %></div>
-        <h1 style="color:#D8492B">Junior Chef Certificate</h1>
+        <h1 style="color:#C8431F">Junior Chef Certificate</h1>
         <p style="font-size:20px">This certifies that</p>
         <h2><asp:Label ID="lblName" runat="server" /></h2>
         <p style="font-size:20px">has finished all four Labs at Nom Nom Lab!</p>
