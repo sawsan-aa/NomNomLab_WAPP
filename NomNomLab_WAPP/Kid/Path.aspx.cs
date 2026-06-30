@@ -1,61 +1,43 @@
 using System;
 using System.Data;
-using System.Text;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace NomNomLab_WAPP.Kid
 {
     public partial class Path : Page
     {
-
         public void Page_Load(object sender, EventArgs e)
         {
             int kid = Current.UserId;
 
             // certificate banner if all four labs are done
-            if (Gamification.AllLabsPassed(kid))
-            {
-                litCert.Text =
-                    "<div class='card center' style='background:#f3e8ff'>" +
-                    Ico.File("trophy") + " You finished every lab! " +
-                    "<a class='btn' href='" + ResolveUrl("~/Kid/Certificate.aspx") + "'>Get my certificate</a>" +
-                    "</div>";
-            }
+            pnlCert.Visible = Gamification.AllLabsPassed(kid);
 
-            // lessons an admin unlocked just for this kid (so they can always be reached)
+            // lessons an admin unlocked just for this kid
             DataTable special = Db.GetTable(
                 "SELECT s.SessionId, s.Title FROM KidUnlocks u JOIN Sessions s ON u.SessionId = s.SessionId " +
                 "WHERE u.KidId=@k ORDER BY s.Title", Db.P("@k", kid));
             if (special.Rows.Count > 0)
             {
-                StringBuilder us = new StringBuilder();
-                us.Append("<div class='card' style='background:#e8fff0'><h3>" + Ico.File("lock") + " Unlocked just for you</h3>");
-                foreach (DataRow r in special.Rows)
-                {
-                    us.Append("<div class='session-row'><span style='flex:1'>" +
-                        HttpUtility.HtmlEncode(r["Title"].ToString()) + "</span>" +
-                        "<a class='btn' href='" + ResolveUrl("~/Kid/Session.aspx?id=" + r["SessionId"]) + "'>Start</a></div>");
-                }
-                us.Append("</div>");
-                litUnlocked.Text = us.ToString();
+                pnlUnlocked.Visible = true;
+                rptUnlocked.DataSource = special;
+                rptUnlocked.DataBind();
             }
 
+            // the four labs, with the extra columns the page shows
             DataTable labs = Db.GetTable(
-                "SELECT LabId, Title, Description, ThemeColor, IconName FROM Labs ORDER BY OrderNo");
+                "SELECT LabId, Title, Description, IconName FROM Labs ORDER BY OrderNo");
+            labs.Columns.Add("Unlocked", typeof(bool));
+            labs.Columns.Add("Passed", typeof(bool));
+            labs.Columns.Add("CardClass", typeof(string));
+            labs.Columns.Add("Progress", typeof(string));
+            labs.Columns.Add("LabUrl", typeof(string));
 
-            StringBuilder sb = new StringBuilder();
             int n = 0;
             foreach (DataRow lab in labs.Rows)
             {
                 n++;
-                string themeClass = "lab-" + (((n - 1) % 4) + 1);   // soft colour per lab
                 int labId = Convert.ToInt32(lab["LabId"]);
-                string title = HttpUtility.HtmlEncode(lab["Title"].ToString());
-                string desc = HttpUtility.HtmlEncode(lab["Description"].ToString());
-                string icon = lab["IconName"].ToString();
-
                 bool unlocked = Gamification.IsLabUnlocked(kid, labId);
 
                 int total = Convert.ToInt32(Db.GetValue(
@@ -64,29 +46,25 @@ namespace NomNomLab_WAPP.Kid
                     "SELECT COUNT(DISTINCT p.SessionId) FROM Progress p JOIN Sessions s ON p.SessionId=s.SessionId " +
                     "WHERE p.KidId=@k AND s.LabId=@l AND p.Status='completed'",
                     Db.P("@k", kid), Db.P("@l", labId)));
-                bool passed = Gamification.LabAssessmentPassed(kid, labId);
+
+                lab["Unlocked"] = unlocked;
+                lab["Passed"] = Gamification.LabAssessmentPassed(kid, labId);
+                lab["Progress"] = done + " / " + total;
+                lab["LabUrl"] = ResolveUrl("~/Kid/Lab.aspx?id=" + labId);
 
                 if (unlocked)
                 {
-                    sb.Append("<div class='lab " + themeClass + "'>");
-                    sb.Append("<div class='ico'>" + Ico.FilePx(icon, 44) + "</div>");
-                    sb.Append("<h3>" + title + (passed ? " " + Ico.File("star") : "") + "</h3>");
-                    sb.Append("<p>" + desc + "</p>");
-                    sb.Append("<p>Sessions done: " + done + " / " + total + "</p>");
-                    sb.Append("<a class='btn' href='" + ResolveUrl("~/Kid/Lab.aspx?id=" + labId) + "'>Open lab</a>");
-                    sb.Append("</div>");
+                    lab["CardClass"] = "lab lab-" + (((n - 1) % 4) + 1);   // soft colour per lab
                 }
                 else
                 {
-                    sb.Append("<div class='lab locked'>");
-                    sb.Append("<div class='ico'>" + Ico.FilePx("lock", 44) + "</div>");
-                    sb.Append("<h3>" + title + "</h3>");
-                    sb.Append("<p>Finish the lab before this one to unlock it.</p>");
-                    sb.Append("</div>");
+                    lab["CardClass"] = "lab locked";
+                    lab["IconName"] = "lock";   // show a padlock instead of the lab icon
                 }
             }
 
-            litLabs.Text = sb.ToString();
+            rptLabs.DataSource = labs;
+            rptLabs.DataBind();
         }
     }
 }
