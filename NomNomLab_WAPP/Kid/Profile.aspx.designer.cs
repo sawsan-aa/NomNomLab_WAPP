@@ -6,15 +6,27 @@ namespace NomNomLab_WAPP.Kid {
 
     public partial class Profile {
 
-        protected global::System.Web.UI.WebControls.Label litHero;
+        protected global::System.Web.UI.WebControls.Image imgAvatar;
 
-        protected global::System.Web.UI.WebControls.Label litProgress;
+        protected global::System.Web.UI.WebControls.Label lblName;
 
-        protected global::System.Web.UI.WebControls.Label litCert;
+        protected global::System.Web.UI.WebControls.Label lblAge;
 
-        protected global::System.Web.UI.WebControls.Label litBadges;
+        protected global::System.Web.UI.WebControls.Label lblXp;
 
-        protected global::System.Web.UI.WebControls.Label litAvatars;
+        protected global::System.Web.UI.WebControls.Label lblStreak;
+
+        protected global::System.Web.UI.WebControls.Label lblBadges;
+
+        protected global::System.Web.UI.WebControls.Label lblSessCount;
+
+        protected global::System.Web.UI.WebControls.Repeater rptLabChips;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkCert;
+
+        protected global::System.Web.UI.WebControls.Repeater rptBadges;
+
+        protected global::System.Web.UI.WebControls.Repeater rptAvatars;
 
         protected global::System.Web.UI.WebControls.FileUpload fileAvatar;
 
@@ -23,5 +35,7 @@ namespace NomNomLab_WAPP.Kid {
         protected global::System.Web.UI.WebControls.Label lblAvatarErr;
 
         protected global::System.Web.UI.WebControls.Button btnDone;
+
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl progFill;
     }
 }

@@ -1,9 +1,7 @@
 using System;
 using System.Data;
-using System.Text;
 using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace NomNomLab_WAPP.Kid
 {
@@ -40,77 +38,64 @@ namespace NomNomLab_WAPP.Kid
             int points = Convert.ToInt32(r["Points"]);
             int streak = Convert.ToInt32(r["StreakDays"]);
             int badges = Convert.ToInt32(Db.GetValue("SELECT COUNT(*) FROM UserBadges WHERE UserId=@k", Db.P("@k", kid)));
-            string age = r["Age"] == DBNull.Value ? "" : " &bull; age " + r["Age"];
 
             // ---- hero card ----
-            StringBuilder h = new StringBuilder();
-            h.Append("<div class='card profile-hero'>");
-            h.Append("<div class='avatar-big'>" + Ico.Avatar(atype, aval, 84) + "</div>");
-            h.Append("<h2>" + HttpUtility.HtmlEncode(name) + "</h2>");
-            h.Append("<p class='muted'>Lab Chef" + age + "</p>");
-            h.Append("<button type='button' class='btn grey' onclick='openAvatar()'>" +
-                     Ico.File("woman-cook") + " Change avatar</button>");
-            h.Append("<div class='hero-stats'>");
-            h.Append("<div class='stat'>" + Ico.FilePx("star", 26) + "<b>" + points + "</b><span>XP</span></div>");
-            h.Append("<div class='stat'>" + Ico.FilePx("fire", 26) + "<b>" + streak + "</b><span>streak</span></div>");
-            h.Append("<div class='stat'>" + Ico.FilePx("medal", 26) + "<b>" + badges + "</b><span>badges</span></div>");
-            h.Append("</div></div>");
-            litHero.Text = h.ToString();
+            if (atype == "photo")
+            {
+                imgAvatar.ImageUrl = ResolveUrl(aval);
+                imgAvatar.CssClass = "avatar-photo";
+            }
+            else
+            {
+                imgAvatar.ImageUrl = ResolveUrl("~/Icons/" + aval + ".ico");
+                imgAvatar.CssClass = "avatar-icon";
+            }
+            lblName.Text = HttpUtility.HtmlEncode(name);
+            lblAge.Text = r["Age"] == DBNull.Value ? "" : " &bull; age " + r["Age"];
+            lblXp.Text = points.ToString();
+            lblStreak.Text = streak.ToString();
+            lblBadges.Text = badges.ToString();
 
             // ---- progress ----
             int total = Convert.ToInt32(Db.GetValue("SELECT COUNT(*) FROM Sessions"));
             int done = Convert.ToInt32(Db.GetValue(
                 "SELECT COUNT(DISTINCT SessionId) FROM Progress WHERE KidId=@k AND Status='completed'", Db.P("@k", kid)));
             int pct = total > 0 ? done * 100 / total : 0;
+            progFill.Style["width"] = pct + "%";
+            lblSessCount.Text = done + "/" + total + " sessions";
 
-            StringBuilder p = new StringBuilder();
-            p.Append("<div class='card'>");
-            p.Append("<div style='display:flex;justify-content:space-between;align-items:center'>" +
-                     "<b>Progress</b><span class='muted'>" + done + "/" + total + " sessions</span></div>");
-            p.Append("<div class='pbar'><div class='pbar-fill' style='width:" + pct + "%'></div></div>");
-            p.Append("<div class='lab-chips'>");
             DataTable labs = Db.GetTable("SELECT LabId, Title FROM Labs ORDER BY OrderNo");
+            labs.Columns.Add("Done", typeof(bool));
             foreach (DataRow lab in labs.Rows)
-            {
-                bool passed = Gamification.LabAssessmentPassed(kid, Convert.ToInt32(lab["LabId"]));
-                p.Append("<span class='lab-chip" + (passed ? " done" : "") + "'>" +
-                         (passed ? Ico.File("tick") + " " : "") +
-                         HttpUtility.HtmlEncode(lab["Title"].ToString()) + "</span>");
-            }
-            p.Append("</div></div>");
-            litProgress.Text = p.ToString();
+                lab["Done"] = Gamification.LabAssessmentPassed(kid, Convert.ToInt32(lab["LabId"]));
+            rptLabChips.DataSource = labs;
+            rptLabChips.DataBind();
 
             // ---- certificate banner ----
-            if (Gamification.AllLabsPassed(kid))
-            {
-                litCert.Text =
-                    "<a class='cert-banner' href='" + ResolveUrl("~/Kid/Certificate.aspx") + "'>" +
-                    Ico.FilePx("graduation-cap", 30) + " <b>Junior Chef Certificate</b>" +
-                    "<div>Tap to claim &amp; celebrate!</div></a>";
-            }
+            lnkCert.Visible = Gamification.AllLabsPassed(kid);
 
             // ---- badge shelf ----
             DataTable bd = Db.GetTable("SELECT BadgeId, Title, IconName FROM Badges ORDER BY BadgeId");
-            StringBuilder b = new StringBuilder();
+            bd.Columns.Add("Has", typeof(bool));
             foreach (DataRow row in bd.Rows)
-            {
-                bool has = Gamification.HasBadge(kid, Convert.ToInt32(row["BadgeId"]));
-                b.Append("<div class='badge-item" + (has ? "" : " locked") + "'>");
-                b.Append("<div class='ico'>" + Ico.FilePx(row["IconName"].ToString(), 40) + "</div>");
-                b.Append("<div><b>" + HttpUtility.HtmlEncode(row["Title"].ToString()) + "</b></div>");
-                b.Append("</div>");
-            }
-            litBadges.Text = b.ToString();
+                row["Has"] = Gamification.HasBadge(kid, Convert.ToInt32(row["BadgeId"]));
+            rptBadges.DataSource = bd;
+            rptBadges.DataBind();
 
             // ---- avatar picker grid ----
-            StringBuilder av = new StringBuilder();
+            DataTable avs = new DataTable();
+            avs.Columns.Add("Name", typeof(string));
+            avs.Columns.Add("Sel", typeof(bool));
             foreach (string nm in AvatarChoices)
             {
-                bool sel = atype == "icon" && aval == nm;
-                av.Append("<div class='avatar-opt" + (sel ? " sel" : "") + "' data-name='" + nm +
-                          "' onclick='pickAvatar(this)'>" + Ico.FilePx(nm, 40) + "</div>");
+                DataRow ar = avs.NewRow();
+                ar["Name"] = nm;
+                ar["Sel"] = atype == "icon" && aval == nm;
+                avs.Rows.Add(ar);
             }
-            litAvatars.Text = av.ToString();
+            rptAvatars.DataSource = avs;
+            rptAvatars.DataBind();
+
             if (atype == "icon" && !IsPostBack) hidAvatar.Value = aval;
         }
 

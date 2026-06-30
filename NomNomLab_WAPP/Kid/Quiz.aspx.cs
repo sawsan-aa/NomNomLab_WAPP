@@ -1,6 +1,5 @@
 using System;
 using System.Data;
-using System.Text;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
@@ -78,24 +77,23 @@ namespace NomNomLab_WAPP.Kid
             DataTable qs = Db.GetTable(
                 "SELECT QuestionId, Text, Options FROM QuizQuestions WHERE QuizId=@q ORDER BY QuestionId",
                 Db.P("@q", QuizId));
+            rptQuestions.DataSource = qs;
+            rptQuestions.DataBind();
+        }
 
-            StringBuilder sb = new StringBuilder();
-            foreach (DataRow row in qs.Rows)
+        // fill one question's radio buttons from its pipe-separated Options
+        protected void rptQuestions_ItemDataBound(object sender, RepeaterItemEventArgs e)
+        {
+            if (e.Item.ItemType != ListItemType.Item && e.Item.ItemType != ListItemType.AlternatingItem)
+                return;
+
+            DataRowView row = (DataRowView)e.Item.DataItem;
+            string[] options = row["Options"].ToString().Split('|');
+            RadioButtonList rbl = (RadioButtonList)e.Item.FindControl("rblOptions");
+            for (int i = 0; i < options.Length; i++)
             {
-                int qid = Convert.ToInt32(row["QuestionId"]);
-                string text = HttpUtility.HtmlEncode(row["Text"].ToString());
-                string[] options = row["Options"].ToString().Split('|');
-
-                sb.Append("<div class='question'>");
-                sb.Append("<p><b>" + text + "</b></p>");
-                for (int i = 0; i < options.Length; i++)
-                {
-                    string opt = HttpUtility.HtmlEncode(options[i]);
-                    sb.Append("<label><input type='radio' name='q" + qid + "' value='" + i + "' /> " + opt + "</label>");
-                }
-                sb.Append("</div>");
+                rbl.Items.Add(new ListItem(options[i], i.ToString()));
             }
-            litQuestions.Text = sb.ToString();
         }
 
         public void btnSubmit_Click(object sender, EventArgs e)
@@ -107,10 +105,10 @@ namespace NomNomLab_WAPP.Kid
                 Db.P("@q", QuizId));
 
             // first check every question was answered
-            foreach (DataRow row in qs.Rows)
+            foreach (RepeaterItem item in rptQuestions.Items)
             {
-                int qid = Convert.ToInt32(row["QuestionId"]);
-                if (string.IsNullOrEmpty(Request.Form["q" + qid]))
+                RadioButtonList rbl = (RadioButtonList)item.FindControl("rblOptions");
+                if (rbl.SelectedIndex < 0)
                 {
                     lblErr.Text = "Please answer every question before submitting.";
                     return;
@@ -119,55 +117,52 @@ namespace NomNomLab_WAPP.Kid
 
             int total = qs.Rows.Count;
             int correct = 0;
-            StringBuilder review = new StringBuilder();
 
-            foreach (DataRow row in qs.Rows)
+            DataTable review = new DataTable();
+            review.Columns.Add("QText", typeof(string));
+            review.Columns.Add("Right", typeof(bool));
+            review.Columns.Add("Answer", typeof(string));
+            review.Columns.Add("Explanation", typeof(string));
+
+            for (int i = 0; i < total; i++)
             {
-                int qid = Convert.ToInt32(row["QuestionId"]);
+                DataRow row = qs.Rows[i];
+                RadioButtonList rbl = (RadioButtonList)rptQuestions.Items[i].FindControl("rblOptions");
+                int chosen = rbl.SelectedIndex;
                 int correctIndex = Convert.ToInt32(row["CorrectIndex"]);
-                int chosen = Convert.ToInt32(Request.Form["q" + qid]);
                 string[] options = row["Options"].ToString().Split('|');
 
                 bool right = chosen == correctIndex;
                 if (right) correct++;
 
-                review.Append("<div class='question'>");
-                review.Append("<p><b>" + HttpUtility.HtmlEncode(row["Text"].ToString()) + "</b></p>");
-                review.Append("<p>" + (right ? Ico.File("tick") + " Correct!" : "The answer was: " +
-                    HttpUtility.HtmlEncode(options[correctIndex])) + "</p>");
-                if (row["Explanation"] != DBNull.Value)
-                {
-                    review.Append("<p class='muted'>" + HttpUtility.HtmlEncode(row["Explanation"].ToString()) + "</p>");
-                }
-                review.Append("</div>");
+                DataRow rr = review.NewRow();
+                rr["QText"] = row["Text"].ToString();
+                rr["Right"] = right;
+                rr["Answer"] = options[correctIndex];
+                rr["Explanation"] = row["Explanation"] == DBNull.Value ? "" : row["Explanation"].ToString();
+                review.Rows.Add(rr);
             }
 
             int score = (int)Math.Round(100.0 * correct / total);
-
             int passMark = Convert.ToInt32(Db.GetValue("SELECT PassMark FROM Quizzes WHERE QuizId=@q", Db.P("@q", QuizId)));
             bool passed = score >= passMark;
 
             Gamification.RecordQuiz(kid, QuizId, score, passed);
 
-            // build the result screen
-            StringBuilder res = new StringBuilder();
-            res.Append("<div class='card center'>");
-            res.Append("<h2>" + (passed ? "You passed! " + Ico.File("star") : "Keep trying!") + "</h2>");
-            res.Append("<p style='font-size:24px'>Score: " + score + "%</p>");
-            res.Append("</div>");
-            res.Append(review.ToString());
+            // result screen
+            lblResultHead.Text = passed ? "You passed!" : "Keep trying!";
+            imgPassStar.Visible = passed;
+            lblScore.Text = score.ToString();
+            rptReview.DataSource = review;
+            rptReview.DataBind();
 
-            // where to go next
-            string back = NextLink();
-            res.Append("<p>");
             if (!passed)
             {
-                res.Append("<a class='btn' href='" + ResolveUrl("~/Kid/Quiz.aspx?quiz=" + QuizId) + "'>Try again</a> ");
+                lnkTryAgain.Visible = true;
+                lnkTryAgain.NavigateUrl = ResolveUrl("~/Kid/Quiz.aspx?quiz=" + QuizId);
             }
-            res.Append("<a class='btn grey' href='" + back + "'>Continue</a>");
-            res.Append("</p>");
+            lnkContinue.NavigateUrl = NextLink();
 
-            litResult.Text = res.ToString();
             pnlQuiz.Visible = false;
             pnlResult.Visible = true;
         }

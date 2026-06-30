@@ -10,7 +10,7 @@ namespace NomNomLab_WAPP.Kid {
 
         protected global::System.Web.UI.WebControls.Panel pnlQuiz;
 
-        protected global::System.Web.UI.WebControls.Label litQuestions;
+        protected global::System.Web.UI.WebControls.Repeater rptQuestions;
 
         protected global::System.Web.UI.WebControls.Label lblErr;
 
@@ -18,6 +18,16 @@ namespace NomNomLab_WAPP.Kid {
 
         protected global::System.Web.UI.WebControls.Panel pnlResult;
 
-        protected global::System.Web.UI.WebControls.Label litResult;
+        protected global::System.Web.UI.WebControls.Label lblResultHead;
+
+        protected global::System.Web.UI.WebControls.Image imgPassStar;
+
+        protected global::System.Web.UI.WebControls.Label lblScore;
+
+        protected global::System.Web.UI.WebControls.Repeater rptReview;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkTryAgain;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkContinue;
     }
 }
