@@ -1109,3 +1109,96 @@ hr.dashed {
     color: #1c3a4f;
     z-index: 2;
 }
+
+/* ============================================================
+   Kid learning path (daily goal + lab banners + session cards)
+   ============================================================ */
+.daily-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.streak-box { text-align: center; flex: 0 0 auto; }
+.streak-ico { width: 34px; height: 34px; }
+.streak-num { font-size: 22px; font-weight: 800; color: var(--coral-dark); line-height: 1; }
+.streak-lbl { font-size: 11px; color: var(--muted); }
+.goal-main { flex: 1; }
+.goal-main b { display: block; margin-bottom: 4px; }
+.goal-main .pbar { margin: 6px 0; }
+
+.cert-ready {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: linear-gradient(135deg, #F7C948, #F0972E);
+    color: #3a2a00;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+    text-decoration: none;
+}
+.cert-ready:hover { text-decoration: none; color: #3a2a00; filter: brightness(1.03); }
+.cert-ico { width: 40px; height: 40px; }
+.cert-text b { font-size: 18px; }
+
+.lab-banner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin: 16px 0 10px;
+    color: #fff;
+}
+.lab-banner.locked { background: #cabcae !important; }
+.lab-badge {
+    flex: 0 0 auto;
+    width: 46px; height: 46px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center;
+}
+.lab-badge-ico { width: 28px; height: 28px; }
+.lab-info { flex: 1; display: flex; flex-direction: column; line-height: 1.2; }
+.lab-tag { font-size: 11px; letter-spacing: 1px; opacity: 0.85; }
+.lab-title { font-size: 19px; }
+.lab-desc { font-size: 13px; opacity: 0.9; }
+.lab-check { flex: 0 0 auto; width: 34px; height: 34px; background: #fff; border-radius: 10px; padding: 5px; }
+
+.sess-row { display: flex; flex-wrap: wrap; gap: 10px; padding: 0 4px 4px; }
+.sess-card {
+    position: relative;
+    width: 92px;
+    min-height: 104px;
+    border-radius: 14px;
+    padding: 12px 6px 8px;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+.sess-card:hover { text-decoration: none; color: #fff; filter: brightness(1.05); }
+.sess-card.locked { background: #cabcae !important; pointer-events: none; opacity: 0.7; }
+.sess-star { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; }
+.sess-ico { width: 40px; height: 40px; }
+.sess-name { font-size: 12px; font-weight: 700; line-height: 1.15; }
+
+.sess-card.test { background: linear-gradient(160deg, #F7C948, #F0B429); color: #3a2a00; }
+.sess-card.test .sess-name { color: #3a2a00; }
+.test-score { font-size: 12px; font-weight: 800; }
+.test-tick { width: 14px; height: 14px; vertical-align: -0.15em; }
+.sess-card.test.locked { background: #e7ddc9 !important; color: #9b8e72; }
+
+/* saturated theme colours for banners + session cards (white text passes here) */
+.theme-1 { background: var(--lab1); }
+.theme-2 { background: var(--lab2); }
+.theme-3 { background: var(--lab3); }
+.theme-4 { background: var(--lab4); }

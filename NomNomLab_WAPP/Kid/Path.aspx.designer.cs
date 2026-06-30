@@ -6,12 +6,16 @@ namespace NomNomLab_WAPP.Kid {
 
     public partial class Path {
 
-        protected global::System.Web.UI.WebControls.Panel pnlCert;
+        protected global::System.Web.UI.WebControls.Label lblStreak;
 
-        protected global::System.Web.UI.WebControls.Panel pnlUnlocked;
+        protected global::System.Web.UI.WebControls.Label lblGoal;
 
-        protected global::System.Web.UI.WebControls.Repeater rptUnlocked;
+        protected global::System.Web.UI.WebControls.Label lblGoalMsg;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkCert;
 
         protected global::System.Web.UI.WebControls.Repeater rptLabs;
+
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl goalFill;
     }
 }

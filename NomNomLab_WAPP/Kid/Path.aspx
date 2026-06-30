@@ -1,51 +1,66 @@
 <%@ Page Title="" Language="C#" MasterPageFile="~/MasterPages/Kid.master" AutoEventWireup="true" CodeBehind="Path.aspx.cs" Inherits="NomNomLab_WAPP.Kid.Path" %>
 <asp:Content ID="c1" ContentPlaceHolderID="MainContent" runat="server">
 
-    <h2>My Learning Path <asp:Image runat="server" ImageUrl="~/Icons/map.ico" CssClass="iimg" /></h2>
+    <!-- daily goal -->
+    <div class="daily-card">
+        <div class="streak-box">
+            <asp:Image runat="server" ImageUrl="~/Icons/fire.ico" CssClass="streak-ico" />
+            <div class="streak-num"><asp:Label ID="lblStreak" runat="server" /></div>
+            <div class="streak-lbl">day streak</div>
+        </div>
+        <div class="goal-main">
+            <b>Daily goal: <asp:Label ID="lblGoal" runat="server" /> sessions</b>
+            <div class="pbar"><div id="goalFill" runat="server" class="pbar-fill"></div></div>
+            <span class="muted"><asp:Label ID="lblGoalMsg" runat="server" /></span>
+        </div>
+    </div>
 
-    <!-- certificate banner when every lab is finished -->
-    <asp:Panel ID="pnlCert" runat="server" Visible="false" CssClass="card center" style="background:var(--lab4-soft)">
-        <asp:Image runat="server" ImageUrl="~/Icons/trophy.ico" CssClass="iimg" />
-        You finished every lab!
-        <asp:HyperLink runat="server" CssClass="btn" NavigateUrl="~/Kid/Certificate.aspx" Text="Get my certificate" />
-    </asp:Panel>
+    <!-- certificate ready banner -->
+    <asp:HyperLink ID="lnkCert" runat="server" Visible="false" CssClass="cert-ready" NavigateUrl="~/Kid/Certificate.aspx">
+        <asp:Image runat="server" ImageUrl="~/Icons/graduation-cap.ico" CssClass="cert-ico" />
+        <span class="cert-text"><b>Certificate ready!</b><br />Tap to claim your Junior Chef award</span>
+    </asp:HyperLink>
 
-    <!-- sessions an admin unlocked just for this kid -->
-    <asp:Panel ID="pnlUnlocked" runat="server" Visible="false" CssClass="card" style="background:var(--green-soft)">
-        <h3><asp:Image runat="server" ImageUrl="~/Icons/lock.ico" CssClass="iimg" /> Unlocked just for you</h3>
-        <asp:Repeater ID="rptUnlocked" runat="server">
-            <ItemTemplate>
-                <div class="session-row">
-                    <span style="flex:1"><%# Server.HtmlEncode(Eval("Title").ToString()) %></span>
-                    <asp:HyperLink runat="server" CssClass="btn" Text="Start"
-                        NavigateUrl='<%# "~/Kid/Session.aspx?id=" + Eval("SessionId") %>' />
-                </div>
-            </ItemTemplate>
-        </asp:Repeater>
-    </asp:Panel>
-
-    <!-- the four labs -->
-    <asp:Repeater ID="rptLabs" runat="server">
+    <!-- labs, each with its sessions and a lab test -->
+    <asp:Repeater ID="rptLabs" runat="server" OnItemDataBound="rptLabs_ItemDataBound">
         <ItemTemplate>
-            <div class='<%# Eval("CardClass") %>'>
-                <div class="ico">
-                    <asp:Image runat="server" CssClass="lab-ico"
+            <div class='lab-banner <%# Eval("ThemeClass") %><%# (bool)Eval("Unlocked") ? "" : " locked" %>'>
+                <span class="lab-badge">
+                    <asp:Image runat="server" CssClass="lab-badge-ico"
                         ImageUrl='<%# "~/Icons/" + Eval("IconName") + ".ico" %>' />
-                </div>
-                <h3>
-                    <%# Server.HtmlEncode(Eval("Title").ToString()) %>
-                    <asp:Image runat="server" ImageUrl="~/Icons/star.ico" CssClass="iimg"
-                        Visible='<%# (bool)Eval("Passed") %>' />
-                </h3>
-                <asp:Panel runat="server" Visible='<%# (bool)Eval("Unlocked") %>'>
-                    <p><%# Server.HtmlEncode(Eval("Description").ToString()) %></p>
-                    <p>Sessions done: <%# Eval("Progress") %></p>
-                    <asp:HyperLink runat="server" CssClass="btn" Text="Open lab"
-                        NavigateUrl='<%# Eval("LabUrl") %>' />
-                </asp:Panel>
-                <asp:Panel runat="server" Visible='<%# !(bool)Eval("Unlocked") %>'>
-                    <p>Finish the lab before this one to unlock it.</p>
-                </asp:Panel>
+                </span>
+                <span class="lab-info">
+                    <span class="lab-tag">LAB <%# Eval("OrderNo") %></span>
+                    <b class="lab-title"><%# Server.HtmlEncode(Eval("Title").ToString()) %></b>
+                    <span class="lab-desc"><%# Server.HtmlEncode(Eval("Description").ToString()) %></span>
+                </span>
+                <asp:Image runat="server" CssClass="lab-check" ImageUrl="~/Icons/tick.ico"
+                    Visible='<%# (bool)Eval("Completed") %>' />
+            </div>
+
+            <div class="sess-row">
+                <asp:Repeater ID="rptSessions" runat="server">
+                    <ItemTemplate>
+                        <asp:HyperLink runat="server" CssClass='<%# Eval("CardClass") %>' NavigateUrl='<%# Eval("Url") %>'>
+                            <asp:Image runat="server" CssClass="sess-star" ImageUrl="~/Icons/star.ico"
+                                Visible='<%# (bool)Eval("Done") %>' />
+                            <asp:Image runat="server" CssClass="sess-ico"
+                                ImageUrl='<%# "~/Icons/" + Eval("IconName") + ".ico" %>' />
+                            <span class="sess-name"><%# Server.HtmlEncode(Eval("Title").ToString()) %></span>
+                        </asp:HyperLink>
+                    </ItemTemplate>
+                </asp:Repeater>
+
+                <asp:HyperLink runat="server" Visible='<%# (bool)Eval("HasAssess") %>'
+                    CssClass='<%# Eval("AssessClass") %>' NavigateUrl='<%# Eval("AssessUrl") %>'>
+                    <asp:Image runat="server" CssClass="sess-ico" ImageUrl="~/Icons/trophy.ico" />
+                    <span class="sess-name">Lab Test</span>
+                    <span class="test-score">
+                        <%# Eval("AssessLabel") %>
+                        <asp:Image runat="server" CssClass="test-tick" ImageUrl="~/Icons/tick.ico"
+                            Visible='<%# (bool)Eval("AssessPassed") %>' />
+                    </span>
+                </asp:HyperLink>
             </div>
         </ItemTemplate>
     </asp:Repeater>
