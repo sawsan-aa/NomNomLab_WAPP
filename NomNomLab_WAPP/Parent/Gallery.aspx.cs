@@ -1,15 +1,11 @@
 using System;
 using System.Data;
-using System.Text;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace NomNomLab_WAPP.Parent
 {
     public partial class Gallery : Page
     {
-
         public void Page_Load(object sender, EventArgs e)
         {
             DataTable dt = Db.GetTable(
@@ -21,31 +17,25 @@ namespace NomNomLab_WAPP.Parent
 
             if (dt.Rows.Count == 0)
             {
-                litDishes.Text = "<p class='muted'>No dishes yet.</p>";
+                lblEmpty.Visible = true;
                 return;
             }
 
-            StringBuilder sb = new StringBuilder();
+            dt.Columns.Add("PhotoUrl", typeof(string));
+            dt.Columns.Add("Verified", typeof(bool));
+            dt.Columns.Add("Rating", typeof(int));
+
             foreach (DataRow row in dt.Rows)
             {
-                sb.Append("<div class='dish'>");
-                sb.Append("<img src='" + ResolveUrl(row["PhotoPath"].ToString()) + "' alt='dish' />");
-                sb.Append("<h4>" + HttpUtility.HtmlEncode(row["Title"].ToString()) + "</h4>");
-                sb.Append("<p class='muted'>by " + HttpUtility.HtmlEncode(row["KidName"].ToString()) + "</p>");
-                if (row["Status"].ToString() == "verified")
-                {
-                    int r = row["ParentRating"] == DBNull.Value ? 0 : Convert.ToInt32(row["ParentRating"]);
-                    string stars = Ico.Stars(r);
-                    
-                    sb.Append("<p class='stars'>" + stars + "</p>");
-                }
-                else
-                {
-                    sb.Append("<p class='muted'>" + Ico.File("timer-clock") + " pending</p>");
-                }
-                sb.Append("</div>");
+                row["PhotoUrl"] = ResolveUrl(row["PhotoPath"].ToString());
+                bool verified = row["Status"].ToString() == "verified";
+                row["Verified"] = verified;
+                row["Rating"] = (verified && row["ParentRating"] != DBNull.Value)
+                    ? Convert.ToInt32(row["ParentRating"]) : 0;
             }
-            litDishes.Text = sb.ToString();
+
+            rptDishes.DataSource = dt;
+            rptDishes.DataBind();
         }
     }
 }

@@ -34,6 +34,22 @@
     <asp:Button ID="btnSend" runat="server" CssClass="btn big" Text="Send" OnClick="btnSend_Click" ValidationGroup="m" />
 
     <h3 style="margin-top:24px">My past messages</h3>
-    <asp:Label ID="litHistory" runat="server" />
+    <asp:Label ID="lblNoMsgs" runat="server" Visible="false" CssClass="muted"
+        Text="You have not sent any messages yet." />
+    <asp:Repeater ID="rptHistory" runat="server">
+        <ItemTemplate>
+            <div class="card">
+                <b><%# Server.HtmlEncode(Eval("Subject").ToString()) %></b>
+                <p><%# Server.HtmlEncode(Eval("Body").ToString()) %></p>
+                <asp:Panel runat="server" CssClass="ok" Visible='<%# Eval("Reply").ToString() != "" %>'>
+                    <asp:Image runat="server" ImageUrl="~/Icons/cook_Male.ico" CssClass="iimg" />
+                    Chef replied: <%# Server.HtmlEncode(Eval("Reply").ToString()) %>
+                </asp:Panel>
+                <asp:Panel runat="server" CssClass="muted" Visible='<%# Eval("Reply").ToString() == "" %>'>
+                    No reply yet.
+                </asp:Panel>
+            </div>
+        </ItemTemplate>
+    </asp:Repeater>
 
 </asp:Content>

@@ -12,6 +12,10 @@ namespace NomNomLab_WAPP.Chef {
 
         protected global::System.Web.UI.WebControls.Label litRecipes;
 
-        protected global::System.Web.UI.WebControls.Label litList;
+        protected global::System.Web.UI.WebControls.Panel pnlEmpty;
+
+        protected global::System.Web.UI.WebControls.Repeater rptQueue;
+
+        protected global::System.Web.UI.WebControls.HyperLink lnkReviews;
     }
 }

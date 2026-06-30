@@ -16,6 +16,8 @@ namespace NomNomLab_WAPP.Parent {
 
         protected global::System.Web.UI.WebControls.Button btnSend;
 
-        protected global::System.Web.UI.WebControls.Label litHistory;
+        protected global::System.Web.UI.WebControls.Label lblNoMsgs;
+
+        protected global::System.Web.UI.WebControls.Repeater rptHistory;
     }
 }

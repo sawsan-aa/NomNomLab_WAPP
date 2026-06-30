@@ -6,8 +6,12 @@ namespace NomNomLab_WAPP.Parent {
 
     public partial class Dashboard {
 
-        protected global::System.Web.UI.WebControls.Label litPending;
+        protected global::System.Web.UI.WebControls.Panel pnlPending;
 
-        protected global::System.Web.UI.WebControls.Label litKids;
+        protected global::System.Web.UI.WebControls.Label lblPending;
+
+        protected global::System.Web.UI.WebControls.Label lblNoKids;
+
+        protected global::System.Web.UI.WebControls.Repeater rptKids;
     }
 }

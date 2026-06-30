@@ -6,6 +6,8 @@ namespace NomNomLab_WAPP.Parent {
 
     public partial class Gallery {
 
-        protected global::System.Web.UI.WebControls.Label litDishes;
+        protected global::System.Web.UI.WebControls.Label lblEmpty;
+
+        protected global::System.Web.UI.WebControls.Repeater rptDishes;
     }
 }

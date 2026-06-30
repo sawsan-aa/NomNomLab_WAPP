@@ -156,6 +156,13 @@
       <DependentUpon>MiniGame.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
+    <Compile Include="Controls\Stars.ascx.cs">
+      <DependentUpon>Stars.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controls\Stars.ascx.designer.cs">
+      <DependentUpon>Stars.ascx</DependentUpon>
+    </Compile>
     <Compile Include="Kid\Path.aspx.cs">
       <DependentUpon>Path.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -218,6 +225,7 @@
     <Content Include="Account\Register.aspx" />
     <Content Include="Account\Logout.aspx" />
     <Content Include="Controls\MiniGame.ascx" />
+    <Content Include="Controls\Stars.ascx" />
     <Content Include="Scripts\minigames.js" />
     <Content Include="Scripts\sounds.js" />
     <Content Include="Kid\Path.aspx" />

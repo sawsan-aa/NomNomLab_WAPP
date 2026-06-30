@@ -1202,3 +1202,9 @@ hr.dashed {
 .theme-2 { background: var(--lab2); }
 .theme-3 { background: var(--lab3); }
 .theme-4 { background: var(--lab4); }
+
+/* icon sizes for converted server-control images */
+.stat-ico { width: 34px; height: 34px; }
+.avatar-ico { width: 40px; height: 40px; }
+.star-on  { width: 20px; height: 20px; vertical-align: -0.2em; }
+.star-off { width: 20px; height: 20px; vertical-align: -0.2em; opacity: 0.25; }

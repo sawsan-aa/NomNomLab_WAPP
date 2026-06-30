@@ -1,9 +1,6 @@
 using System;
 using System.Data;
-using System.Text;
-using System.Web;
 using System.Web.UI;
-using System.Web.UI.WebControls;
 
 namespace NomNomLab_WAPP.Parent
 {
@@ -43,27 +40,15 @@ namespace NomNomLab_WAPP.Parent
 
             if (msgs.Rows.Count == 0)
             {
-                litHistory.Text = "<p class='muted'>You have not sent any messages yet.</p>";
+                lblNoMsgs.Visible = true;
+                rptHistory.Visible = false;
                 return;
             }
 
-            StringBuilder sb = new StringBuilder();
-            foreach (DataRow m in msgs.Rows)
-            {
-                sb.Append("<div class='card'>");
-                sb.Append("<b>" + HttpUtility.HtmlEncode(m["Subject"].ToString()) + "</b>");
-                sb.Append("<p>" + HttpUtility.HtmlEncode(m["Body"].ToString()) + "</p>");
-                if (m["Reply"] != DBNull.Value && m["Reply"].ToString() != "")
-                {
-                    sb.Append("<p class='ok'>" + Ico.File("cook_Male") + " Chef replied: " + HttpUtility.HtmlEncode(m["Reply"].ToString()) + "</p>");
-                }
-                else
-                {
-                    sb.Append("<p class='muted'>No reply yet.</p>");
-                }
-                sb.Append("</div>");
-            }
-            litHistory.Text = sb.ToString();
+            lblNoMsgs.Visible = false;
+            rptHistory.Visible = true;
+            rptHistory.DataSource = msgs;
+            rptHistory.DataBind();
         }
     }
 }
