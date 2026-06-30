@@ -50,6 +50,7 @@ namespace NomNomLab_WAPP.Kid
 
                 lab["ThemeClass"] = "theme-" + (((order - 1) % 4) + 1);
                 lab["Unlocked"] = Gamification.IsLabUnlocked(kid, labId);
+                lab["AssessPassed"] = false;   // set true below only when the test is passed
 
                 bool allDone = Gamification.AllSessionsDone(kid, labId);
                 bool passed = Gamification.LabAssessmentPassed(kid, labId);
